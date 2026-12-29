@@ -6,7 +6,7 @@
 
 | ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Ảnh | Status | Link |
 |---|---|---|---|---|---|---|---|---|
-| AG-01 | 1 | 23 | 36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim | Carousel kể chuyện | Thuyền phóng nhanh, cả nhóm tự chụp | 8 | ⬜ chưa làm | [brief](contents/AG-01/brief.md) |
+| AG-01 | 1 | 23 | 36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim | Carousel kể chuyện | Thuyền phóng nhanh, cả nhóm tự chụp | 8 | ✅ đã duyệt | [brief](contents/AG-01/brief.md) |
 | AG-04 | 2 | 21 | Xuống dốc: khoác tay một hồi thành ba người níu nhau | Video dọc | Đi bộ xuống đường dốc | 1 | ⬜ chưa làm | [brief](contents/AG-04/brief.md) |
 | AG-03 | 3 | 23 | Một người, một cái mũ hồng, hai ngày xuống sức | Carousel kể chuyện | Coi bản đồ, nghỉ chân dưới bụi tre, Len giữa đầm sen, Thuyền phóng nhanh, cả nhóm tự chụp, Ngắm rừng từ trên tháp, Đánh bi-a (không rõ giờ) | 4 | ⬜ chưa làm | [brief](contents/AG-03/brief.md) |
 | AG-15 | 4 | 19 | 20:01, một người ngủ, một người canh | Một ảnh, một câu | Buổi tối nằm dài, hát với loa nhỏ | 1 | ⬜ chưa làm | [brief](contents/AG-15/brief.md) |
