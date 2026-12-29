@@ -18,7 +18,7 @@
 | AG-14 | 10 | 19 | Khoảng bình yên cuối cùng của mâm lẩu | Một ảnh, một câu | Lẩu và xiên nướng | 1 | ⬜ chưa làm | [brief](contents/AG-14/brief.md) |
 | AG-13 | 11 | 19 | Trên mặt nước, càng lúc càng nhanh | Video dọc | Lên thuyền vào kênh rừng, Len giữa đầm sen, Thuyền phóng nhanh, cả nhóm tự chụp | 4 | ⬜ chưa làm | [brief](contents/AG-13/brief.md) |
 | AG-10 | 12 | 20 | 13:03, một chú chim non trong khăn giấy | Một ảnh, một câu | Chim non trên khăn giấy | 1 | ⬜ chưa làm | [brief](contents/AG-10/brief.md) |
-| AG-07 | 13 | 21 | Thanh pin của một chuyến đi hai ngày | Video dọc | Leo bậc đá buổi sáng, Đi bộ xuống đường dốc, Lẩu và xiên nướng, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ⬜ chưa làm | [brief](contents/AG-07/brief.md) |
+| AG-07 | 13 | 21 | Thanh pin của một chuyến đi hai ngày | Video dọc | Leo bậc đá buổi sáng, Đi bộ xuống đường dốc, Lẩu và xiên nướng, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ⏸ tạm hoãn | [brief](contents/AG-07/brief.md) |
 | AG-16 | 14 | 19 | Búp sen này không cần nắng | Một ảnh, một câu | Len giữa đầm sen | 1 | ⬜ chưa làm | [brief](contents/AG-16/brief.md) |
 | AG-11 | 15 | 20 | Tạo dáng sâu lắng được đúng 21 giây | Carousel kể chuyện | Ngắm rừng từ trên tháp | 5 | ❌ bỏ | [brief](contents/AG-11/brief.md) |
 | AG-12 | 16 | 18 | Hai người cùng nghĩ: một người, một chú chó | Thử nghiệm | Lẩu và xiên nướng | 1 | ❌ bỏ | [brief](contents/AG-12/brief.md) |
