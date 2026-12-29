@@ -1,6 +1,6 @@
 # AG-02 – Liên hoan phim quay hỏng
 
-**Ý chính:** Mấy clip quay hỏng được trao giải như phim thật: ống quần che máy, quay nhầm mặt đường, đầu ai chui vào khung.
+**Ý chính:** Mấy clip quay hỏng được trao giải như phim thật: ống quần che máy, chỉ còn chỏm tóc, quay nhầm mặt đường.
 **Cảm xúc để lại:** bật cười
 **Định dạng:** Video dọc
 **Câu mở (nháp):** Đề cử cho hạng mục quay phim tệ nhất chuyến đi.
@@ -10,9 +10,8 @@
 
 1. `v0003` mở đầu: khúc bạn leo bậc đá bước sát tới khi ống quần che kín máy; cắt trước đoạn cuối có người lạ
 2. `v0008` khúc chỉ thấy trán, rồi chỉ còn chỏm tóc buộc
-3. `v0099` khúc có cái đầu chui vào khung
-4. `v0097` khúc bàn chân to nhất khung hình
-5. `v0013` kết: hai giây quay mặt đường và mũi giày
+3. `v0097` khúc bàn chân to nhất khung hình
+4. `v0013` kết: hai giây quay mặt đường và mũi giày
 
 ## Cần bạn xác nhận
 
@@ -21,4 +20,4 @@
 ## Lưu ý
 
 - v0003: đoạn cuối có người lạ, có thể có trẻ em ở xa, phải cắt bỏ
-- v0008, v0097, v0099: mặt bạn bè rõ nét
+- v0008, v0097: mặt bạn bè rõ nét

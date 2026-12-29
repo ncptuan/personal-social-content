@@ -12,7 +12,7 @@
 
 ## Cần bạn xác nhận
 
-- bạn ngồi cạnh ngủ gật thật hay chỉ nhắm mắt? Bạn có chịu cho đăng không?
+- bạn ngồi cạnh ngủ gật thật hay chỉ nhắm mắt?
 
 ## Lưu ý
 

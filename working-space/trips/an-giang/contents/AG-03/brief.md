@@ -1,9 +1,9 @@
-# AG-03 – Nhật ký của chiếc mũ hồng
+# AG-03 – Một người, một cái mũ hồng, hai ngày xuống sức
 
-**Ý chính:** Chiếc mũ hồng kể lại chuyến đi: nằm đất nghỉ mệt, vô đầm sen, lên thuyền, rồi hết pin trên tháp.
-**Cảm xúc để lại:** vui, thấy thương cái mũ
+**Ý chính:** Mình đội mũ hồng và tự khai: gục trên tháp, rồi quay lại lúc nằm đất nghỉ mệt, vô đầm sen, lên thuyền.
+**Cảm xúc để lại:** cười, tự trào
 **Định dạng:** Carousel kể chuyện
-**Câu mở (nháp):** Mình là cái mũ. Mình đã thấy đủ rồi.
+**Câu mở (nháp):** Người đội mũ hồng là mình. Không chối.
 **Điểm:** 23/25 (dung_luot 5, cam_xuc 4, rieng 5, du_anh 4, khac 5)
 
 ## Thứ tự ảnh
@@ -11,17 +11,11 @@
 1. `p0159` mở đầu: gục trên lan can tháp
 2. `p0011` mũ nằm ngửa dưới đất giữa nhóm nghỉ chân
 3. `p0111` vô đầm sen
-4. `p0129` đi thuyền cùng cả nhóm; là tấm kết nếu không dùng p0160
-5. `p0160` kết: cầm cơ bi-a (chỉ dùng khi chủ kênh xác nhận thuộc chuyến này)
+4. `p0129` kết: đi thuyền cùng cả nhóm
 
 ## Ảnh dự bị
 
 - `p0114`
-
-## Cần bạn xác nhận
-
-- tấm đánh bi-a p0160 không có giờ chụp, có thuộc chuyến này không? Tấm này nét kém
-- người đội mũ hồng có phải chủ kênh không?
 
 ## Lưu ý
 

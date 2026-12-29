@@ -1,9 +1,9 @@
 # AG-13 – Trên mặt nước, càng lúc càng nhanh
 
-**Ý chính:** Từ trôi chậm qua hoa giấy, cầu tre tới phóng vù qua hành lang rừng.
+**Ý chính:** Đi thuyền ở Rừng Tràm Trà Sư: từ trôi chậm qua hoa giấy, cầu tre tới phóng vù qua hành lang rừng.
 **Cảm xúc để lại:** đã mắt, muốn đi
 **Định dạng:** Video dọc
-**Câu mở (nháp):** Khúc đầu chill. Khúc sau giữ mũ.
+**Câu mở (nháp):** Khúc đầu trôi chậm. Khúc sau giữ mũ.
 **Điểm:** 19/25 (dung_luot 4, cam_xuc 4, rieng 3, du_anh 4, khac 4)
 
 ## Thứ tự ảnh
@@ -17,10 +17,6 @@
 
 - `v0102`
 - `p0141`
-
-## Cần bạn xác nhận
-
-- tên khu rừng này?
 
 ## Lưu ý
 

@@ -1,6 +1,6 @@
 # AG-14 – Khoảng bình yên cuối cùng của mâm lẩu
 
-**Ý chính:** Mâm đầy màu, bếp còn trống, mọi thứ sắp bắt đầu.
+**Ý chính:** Mâm lẩu ở homestay Nhà Của Mây: đầy màu, bếp còn trống, mọi thứ sắp bắt đầu.
 **Cảm xúc để lại:** thèm
 **Định dạng:** Một ảnh, một câu
 **Câu mở (nháp):** Nhìn lần cuối đi.
@@ -17,4 +17,3 @@
 ## Cần bạn xác nhận
 
 - tên món lẩu và đĩa cuốn?
-- ăn ở quán nào?

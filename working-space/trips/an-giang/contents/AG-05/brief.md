@@ -25,6 +25,6 @@
 
 ## Lưu ý
 
-- Mặt bạn bè rõ nét; các bạn trong v0098 đang nằm nghỉ, nên hỏi ý
+- Mặt bạn bè rõ nét
 - p0011: có bảng chữ tôn giáo trên thân cây ở góc trái, nên cắt khỏi khung bìa
 - v0098: nếu là bài hát có bản quyền thì tắt tiếng
