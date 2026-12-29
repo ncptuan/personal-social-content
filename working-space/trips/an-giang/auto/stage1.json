@@ -39,6 +39,10 @@
   "plan": {
    "turns": 34,
    "secs": 156
+  },
+  "review": {
+   "turns": 52,
+   "secs": 170
   }
  },
  "failed": {}

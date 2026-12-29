@@ -1,55 +1,56 @@
 # Phản biện plan: an-giang
 
-Đã xem cả 5 bảng ảnh trước khi đọc plan, rồi mở lớn ảnh mở đầu và ảnh của từng bài. Clip chỉ xem được khung hình trích ra, **chưa nghe tiếng và chưa xem chuyển động**. Chuyến này không có `notes.txt`.
+Đã xem cả 5 bảng ảnh trước khi đọc plan, rồi mở lớn các ảnh đang dùng (trừ p0129) và lưới khung của mọi clip đang dùng. Clip chỉ xem được khung hình trích ra, **chưa nghe tiếng và chưa xem chuyển động**. Chuyến này không có `notes.txt`; chuyện thật lấy từ câu trả lời của chủ kênh.
 
 ## Bỏ sót
 
-- Mười ảnh tôi muốn đăng nhất: p0145, p0116, p0121, p0110, p0159, p0005, p0095, p0073, p0160, p0082. Cả mười đều có trong plan, nhưng hai tấm bị đặt sai chỗ:
-  - p0116 (nón lá thế chỗ khuôn mặt) nằm giữa bài AG-06, trong khi nó hợp làm ảnh mở đầu hơn.
-  - p0095 (một người ngủ, một người thức) bị ghép với hai ảnh không liên quan ở AG-15.
-- Clip v0098, có bạn cầm loa nhỏ như micro, không có trong plan. Đã đưa vào làm đoạn kết của AG-05.
-- Khoảnh khắc K09 (đeo ba lô đi xuống sáng hôm sau) vẫn không có bài. Chỉ có một clip 4 giây, làm bài là độn.
-- p0106, p0107 (thuyền sau thảm bèo) vẫn để ngoài: ảnh bệt nét, sau lưng có nhiều xe máy.
+Mười ảnh tôi muốn đăng nhất: p0107, p0151, p0148, p0110, p0121, p0071, p0018, p0159, p0082, p0128. Năm tấm đã nằm trong plan. Năm tấm chưa có:
+
+- **p0151** (ngọn núi đứng riêng sau rừng): chỉ nằm ở dự bị. Đã đưa vào làm kết của AG-21. Hơi bệt nét nên không đứng một mình.
+- **p0107** (thuyền sau thảm bèo): màu bắt mắt nhất ngày hai, nhưng lộ mặt vài người và bệt nét. Để ngoài là đúng.
+- **p0121** (lá sen che mặt): lộ mặt, dính số điện thoại, cú đùa nằm ở mặt người. Để ngoài.
+- **p0148**: cùng mũi thuyền với v0147, lại dính số điện thoại. Để ngoài.
+- **p0128**: tấm chim nét nhất, nhưng có mặt người phía sau. AG-10 dùng p0127, cùng cảnh.
+
+Khoảnh khắc không có bài: K05 và K08 sống nhờ mặt người, K15 chưa chắc thuộc chuyến này. Đều đáng để ngoài. Cảnh đẹp trong các clip dài (v0147, v0109, v0102) đều đã có bài.
 
 ## Nhạt hoặc trùng
 
-- **AG-11 trùng AG-05:** cùng hai người, cùng lan can, chung p0156 và p0158. Ảnh gây cười duy nhất, p0157, có tư thế hai người dễ bị hiểu sang ý khác. Bỏ AG-11, chuyển tấm hậu trường p0153 sang AG-05.
-- **AG-12 nhạt:** clip tối, mờ, chú chó nhỏ xíu trong khung có cả hai, phải giải thích mới thấy vui.
-- **AG-15 ghép gượng:** ba ảnh là ba người khác nhau, hai ảnh đã có ở bài khác.
-- **AG-04 lặp cảnh:** khung đầu của v0014 và v0015 gần như một, cùng giờ quay.
-- **AG-08 lướt tay sẽ chán:** bảy tấm gần giống nhau đứng cạnh nhau. Lật nhanh thành video thì hợp hơn.
-- **AG-07 dùng lại p0159, p0095, v0015, p0082 của bài khác.** Vẫn giữ vì ý "thanh pin" riêng, nhưng dời xuống cuối cho đỡ lặp.
+- **AG-14 và AG-18** dùng chung một tấm lẩu mà chỉ cách nhau một bài.
+- **AG-21** mở bằng tấm vừa dùng ở AG-09, lại xếp chiều trước trưa. Bản tin thời tiết mà sai giờ thì mất cú đùa.
+- **AG-19** mở bằng cây gậy của ngày hai, trong khi câu mở đếm từ ngày một. Lộ cú chốt trước.
+- **AG-10** mở bằng tán cây trên nền trời xám, dễ bị lướt qua. Con chim mới là thứ làm người ta dừng.
+- **AG-20, AG-22:** câu mở lặp lại tên bài.
+- **AG-02** yếu nhất plan: mở bằng bê tông, sống nhờ lời bình.
 
 Các chỗ nói quá ảnh:
 
-- AG-01 viết "bảy người" như một nhóm bạn; thật ra là sáu bạn và người lái thuyền. Vai trò của p0144 cũng sai: lúc đó trái tim chưa thành, p0145 chụp sau 2 giây mới có.
-- AG-05 viết "không ai biết hát": không có gì chứng minh, mà v0098 lại có bạn như đang hát.
-- AG-08 viết "cười không đổi" và "hết kiên nhẫn": hai tấm đầu người cầm máy không cười, còn "hết kiên nhẫn" là đoán ý người khác.
-- AG-10 viết "cả bàn nhìn" và "nói nhỏ lại": trong ảnh, người ngồi sau không nhìn chim, và ảnh không cho biết ai nói gì.
+- AG-17 viết "Cúi đầu nhẹ": cầu tre cao hơn thuyền nhiều, không ai phải cúi. "Giàn hoa giấy" thật ra là một bụi.
+- AG-13 viết tràm "khép trên đầu": trong khung vẫn thấy trời ở giữa.
+- AG-21 viết "sương mỏng" ở p0018: chụp 12:22 trưa nắng, có thể là khói.
 
 ## Đã sửa gì
 
-- **Thứ tự mới:** AG-01, 04, 03, 15, 09, 08, 05, 06, 02, 14, 13, 10, 07, 16. Ba bài đầu là trái tim trên thuyền, níu nhau xuống dốc, chiếc mũ hồng. AG-02 rời nhóm đầu vì hai trong năm clip tối và mờ. Hai bài liền nhau không cùng loại, không cùng khoảnh khắc.
-- **Bỏ:** AG-11, AG-12. Còn 14 bài.
-- **Đổi loại:** AG-08 từ carousel sang video; AG-15 từ carousel sang một ảnh.
-- **Đổi ảnh mở đầu:** AG-01 (p0144, để p0145 làm cú kết), AG-06 (p0116).
-- **Sửa ảnh trong bài:** AG-01, 03, 04, 05, 06, 13. **Sửa câu chữ:** AG-01, 05, 08, 10, 15.
+- **Thứ tự:** ba bài đầu giữ nguyên. AG-18 và AG-19 đổi chỗ để hai bài có mâm lẩu xa nhau. AG-02 và AG-16 đổi chỗ, vì AG-23 và AG-02 cùng khoảnh khắc K04; AG-02 xuống cuối.
+- **Ảnh:** AG-10 (mở bằng p0127), AG-18 (p0080 thay p0082), AG-19 (ngày một trước), AG-21 (bốn ảnh theo giờ chụp, bỏ clip v0101, thêm p0151).
+- **Chữ:** AG-02, 10, 13, 16, 17, 18, 19, 20, 21, 22, 23.
+- **Ý chủ kênh:** AG-03 không còn p0160 và kết bằng p0129; AG-02 không còn v0099; AG-13 không còn "chill"; AG-16 không còn "em vẫn hồng"; các câu đã trả lời không còn trong `can_xac_nhan`. Các điểm này đã đúng sẵn khi tôi đọc.
+- **Hỏi thêm:** AG-18 (chó của ai), AG-21 (chụp từ homestay hay không).
 
 ## Đã kiểm
 
-- AG-01: sửa. Xếp lại để trái tim ở cuối, bỏ p0137 vì gần giống p0135, sửa số người.
-- AG-02: giữ nội dung, dời xuống thứ 9. Ý riêng, nhưng cần nghe tiếng clip trước khi dựng.
-- AG-03: sửa. Đổi p0114 thành p0111 để không lặp với AG-06; bỏ p0148 khỏi dự bị vì không có mũ. p0160 vẫn chờ xác nhận.
-- AG-04: sửa. Còn một clip v0015, lên thứ 2 vì dễ gửi cho bạn nhất.
-- AG-05: sửa. Đổi tên, thêm p0153 và v0098, thêm câu hỏi về bài hát.
-- AG-06: sửa. Mở bằng p0116; p0123 xuống dự bị vì gần giống p0121.
-- AG-07: giữ nội dung, dời xuống thứ 13 vì dùng lại nhiều ảnh.
-- AG-08: sửa. Thành video lật nhanh, bỏ hai câu nói quá.
-- AG-09: giữ nội dung, lên thứ 5. Hai khung khớp nhau thật: cùng con kênh, khoảnh đất trắng, hàng cây.
-- AG-10: sửa. Bỏ chi tiết không có trong ảnh; chim trông rất yếu, chưa biết kết cục thì chưa đăng.
-- AG-11: bỏ. Trùng AG-05, ảnh mở đầu dễ bị hiểu sai.
-- AG-12: bỏ. Clip tối, mờ, ý phải giải thích.
-- AG-13: sửa. Bỏ v0102 vì tổ chim chỉ là chấm nhỏ; nhắc thử cắt dọc clip quay ngang.
-- AG-14: giữ. Ảnh đủ màu, ý gọn; còn chờ tên món.
-- AG-15: sửa. Chỉ còn p0095, đứng một mình mạnh hơn.
-- AG-16: giữ, xếp cuối. Ảnh đẹp nhưng hoa sen thì nhiều người đã đăng.
+- AG-03: giữ. Ảnh mở mạnh nhất chuyến, tự trào; ảnh lộ mặt duy nhất của plan là p0129 ở cuối.
+- AG-09: giữ. Hai khung khớp nhau thật: cùng con kênh, khoảnh đất trắng, hàng cây.
+- AG-13: sửa. Bỏ chi tiết tràm khép trên đầu, ghi khoảng giây nên lấy. Phải cắt khung bỏ số điện thoại.
+- AG-14: sửa. Bỏ p0080 khỏi dự bị vì đã chuyển sang AG-18. Còn chờ tên món.
+- AG-17: sửa. Câu mở cũ sai với ảnh.
+- AG-19: sửa. Xếp lại theo ngày để cây gậy làm cú chốt.
+- AG-10: sửa. Đổi ảnh mở đầu, tên và câu mở; chuyện giữ đúng lời chủ kênh.
+- AG-18: sửa. Đổi ảnh lẩu, thêm câu hỏi. Hai khúc `ne_mat` không thấy mặt trong lưới khung, chỉ có cánh tay.
+- AG-20: sửa tên. Hai khúc `ne_mat` của v0002 không thấy mặt trong lưới khung.
+- AG-21: sửa. Theo đúng giờ chụp; giờ toàn ảnh tĩnh nên không phải chờ dựng clip.
+- AG-22: sửa. Dùng giờ chụp thật làm cú đùa. Chỉ đăng khi chủ kênh xác nhận đã đi bộ đoạn này.
+- AG-23: sửa câu mở, thêm nhắc cắt khung. Chưa xác nhận tên núi thì chỉ viết "núi".
+- AG-16: sửa nhẹ phần cảm xúc. Giọng tỉnh, ảnh đẹp.
+- AG-02: sửa. Thu hẹp khúc lấy từ v0003, dời xuống cuối.
+- AG-01, AG-04, AG-05, AG-06, AG-07, AG-08, AG-11, AG-12, AG-15: vẫn bỏ. Đều sống nhờ mặt người hoặc chuyện tự chụp, trái mục 1.4 và 3.1.
