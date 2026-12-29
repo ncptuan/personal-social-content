@@ -62,4 +62,5 @@ Chưa biết: chỉnh ảnh bằng code đẹp tới đâu so với chỉnh tay.
 
 - Workflow 1 đã chạy thật với chuyến An Giang; plan 14 bài đã duyệt.
 - Workflow 2 làm được bài toàn ảnh, tự chạy sau mỗi lần merge. Cách dùng: `working-space/tools/auto/readme.md`.
-- Còn chờ: chủ kênh chọn kiểu màu (tạm dùng `phim-dam`); phần dựng video bằng Remotion, xem [08](08-thu-vien-ngoai.md).
+- Kiểu màu đã chốt: `nang-gat` (Nắng gắt), thay cho "phim điện ảnh tĩnh" đề xuất lúc đầu.
+- Còn chờ: phần dựng video bằng Remotion, xem [08](08-thu-vien-ngoai.md).

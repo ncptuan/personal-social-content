@@ -1,6 +1,6 @@
 # Luật kênh
 
-> Bản 0.1, ngày 29/12/2026. Mới có phần cần cho bước phân tích. Màu ảnh, giọng viết và mẫu dàn trang sẽ thêm sau khi chủ kênh chọn phong cách.
+> Bản 0.1, ngày 29/12/2026. Mới có phần cần cho bước phân tích. Màu và giọng ở phần 5.
 
 ## 1. Kênh là gì
 
@@ -33,5 +33,5 @@
 
 1. **Không bánh bèo, không nữ tính quá.** Giọng một người đàn ông 30 tuổi đi chơi với hội bạn thân: thẳng, tỉnh, hài khô, tự trào.
 2. Chữ: câu ngắn, nói chuyện bình thường. Tránh "em" cho đồ vật hay hoa lá, "xinh xinh", "nhẹ nhàng", "chữa lành", "chill", thơ thẩn, sến, chuỗi emoji, tim, lấp lánh.
-3. Hình: màu phim đậm, tương phản rõ, da thật. Tránh tông hồng phấn, làm mờ mịn da, sticker dễ thương, khung hoa, chữ viết tay uốn lượn. Chữ trên hình dùng phông không chân, dày, gọn.
+3. Hình: kiểu màu "Nắng gắt" (chủ kênh chọn 29/12/2026): sáng, ấm, rực như máy phim du lịch, da thật. Tránh tông hồng phấn, làm mờ mịn da, sticker dễ thương, khung hoa, chữ viết tay uốn lượn. Chữ trên hình dùng phông không chân, dày, gọn.
 4. Vật màu hồng hay hoa sen vẫn dùng được, miễn là kể bằng giọng tỉnh.
