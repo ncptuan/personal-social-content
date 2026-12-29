@@ -11,34 +11,6 @@
    "turns": 9,
    "secs": 33
   },
-  "ideas-dep": {
-   "turns": 30,
-   "secs": 104
-  },
-  "ideas-vui": {
-   "turns": 23,
-   "secs": 104
-  },
-  "ideas-chuyen": {
-   "turns": 28,
-   "secs": 108
-  },
-  "ideas-rieng": {
-   "turns": 20,
-   "secs": 85
-  },
-  "score": {
-   "turns": 56,
-   "secs": 184
-  },
-  "plan": {
-   "turns": 45,
-   "secs": 121
-  },
-  "review": {
-   "turns": 62,
-   "secs": 180
-  },
   "revise-1": {
    "turns": 12,
    "secs": 55,
