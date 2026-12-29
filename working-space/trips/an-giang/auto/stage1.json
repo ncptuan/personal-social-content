@@ -26,6 +26,10 @@
   "ideas-rieng": {
    "turns": 20,
    "secs": 85
+  },
+  "score": {
+   "turns": 56,
+   "secs": 184
   }
  },
  "failed": {}
