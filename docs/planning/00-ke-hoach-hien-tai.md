@@ -1,6 +1,6 @@
 # Kế hoạch hiện tại
 
-Ngày: 28/12/2026. **Đọc file này trước**, rồi tới [plan thực hiện chi tiết](05-plan-thuc-hien.md). Các file 01–04 là phần nghiên cứu nền; chỗ nào khác thì theo file 00 và 05.
+Ngày: 28/12/2026. **Đọc file này trước**, rồi tới [plan thực hiện chi tiết](05-plan-thuc-hien.md), [phân tích ảnh, trend, video AI](06-phan-tich-trend-ai-video.md) và [plan tổng thể mỗi chuyến](07-phan-tich-va-plan-tong-the.md). Thư viện ngoài: [08](08-thu-vien-ngoai.md). Các file 01–04 là phần nghiên cứu nền; chỗ nào khác thì theo file 00, 05, 06, 07, 08; file số lớn hơn là bản mới hơn.
 
 ## 1. Đã chốt
 

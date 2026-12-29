@@ -2,11 +2,19 @@
 
 Ngày: 28/12/2026. Mục tiêu và những điều đã chốt: [00-ke-hoach-hien-tai.md](00-ke-hoach-hien-tai.md). File này trả lời: làm gì, theo thứ tự nào, lấy lại gì từ dự án cũ, cần bạn trả lời gì. Chưa có dòng code nào được viết.
 
+> Cách phân tích chuyến đi ~1000 ảnh, cách lấy trend và chỗ dùng video AI: [06](06-phan-tich-trend-ai-video.md). Chỗ nào khác thì theo 06.
+>
+> **Công đoạn phân tích và plan tổng thể (~25 nội dung mỗi chuyến): [07](07-phan-tich-va-plan-tong-the.md).** Bước 1–4 ở mục 5 dưới đây thuộc nút "Phân tích chuyến đi", bước 5–9 thuộc nút "Làm nội dung".
+
 ## 1. Việc cần quyết trước tiên: repo đang public
+
+> **Đã chốt 29/12/2026: giữ public**, để không tốn phút GitHub Actions. Workflow đã đổi theo: ảnh, `notes.txt` và link xem ảnh không nằm trong git hay Pull Request. Phần còn công khai: bảng plan, brief, mô tả ảnh bằng chữ, giờ chụp.
+>
+> Thư viện ngoài (Remotion, video-shotcraft, lemo-opuscar…): [08](08-thu-vien-ngoai.md).
 
 `ncptuan/personal-social-content` hiện là **public** (và còn trống, chưa đẩy gì lên). Dự án này khác ba dự án cũ: Pull Request sẽ chứa ghi chú chuyến đi, chú thích chưa đăng và link xem ảnh cá nhân. Để public thì ai cũng mở được các link đó khi chúng còn hạn.
 
-**Đề xuất: đổi sang private trước lần push đầu tiên.** Đổi lại, repo private có giới hạn phút GitHub Actions miễn phí mỗi tháng (repo public thì không). Dây chuyền ảnh nhẹ hơn dựng hoạt hình nhiều nên mình nghĩ đủ, nhưng sẽ đo ở chặng 5.
+**Đề xuất lúc đầu (chủ kênh không chọn): đổi sang private trước lần push đầu tiên.** Đổi lại, repo private có giới hạn phút GitHub Actions miễn phí mỗi tháng (repo public thì không). Dây chuyền ảnh nhẹ hơn dựng hoạt hình nhiều nên mình nghĩ đủ, nhưng sẽ đo ở chặng 5.
 
 ## 2. Bức tranh khi xong
 
@@ -28,7 +36,7 @@ trips/da-lat-2026/ lên R2   ─►   bấm "Run workflow", gõ da-lat-2026
                                                                             merge = duyệt, rồi tự đăng
 ```
 
-Nguyên tắc: **code làm việc đo đếm và xử lý ảnh, Claude làm việc cần mắt nhìn và câu chữ.** Claude không tự vẽ lại ảnh; nó nhìn ảnh rồi quyết thông số. Vì vậy ảnh luôn là ảnh thật của bạn, và dựng lại lúc nào cũng ra y hệt.
+Nguyên tắc: **code làm việc đo đếm và xử lý ảnh, Claude làm việc cần mắt nhìn và câu chữ.** Claude không tự vẽ lại ảnh; nó nhìn ảnh rồi quyết thông số. Vì vậy ảnh luôn là ảnh thật của bạn, và dựng lại lúc nào cũng ra y hệt. Ngoại lệ duy nhất là vài clip chuyển động bằng AI, luôn được ghi chú để gắn nhãn (06, mục 5).
 
 ## 3. Lấy lại được gì từ dự án cũ
 
@@ -93,7 +101,7 @@ working-space/
   style/            look.json, *.cube, mẫu dàn trang, font
   tools/  photo/    layout/   auto/   ci/
   trips/da-lat-2026/
-    photos.json  shortlist.json  posts.json  edits.json  review.md  auto/state.json
+    photos.json  catalog.json  ideas.json  posts.json  edits.json  review.md  auto/state.json
   trends/2027-01.md
 tests/
 ```
@@ -105,9 +113,9 @@ tests/
 | # | Bước | Ai | Chi tiết | Kiểm bằng code |
 |---|---|---|---|---|
 | 1 | Nhập | Code | Tải từng ảnh từ R2, đọc EXIF (gồm giả lập phim Fuji đã dùng), xoay đúng chiều, tạo bản 1600px, xoá bản gốc khỏi máy chạy để không đầy ổ | Đủ số ảnh, không ảnh nào hỏng mà không báo |
-| 2 | Gom, lọc | Code | Đo độ nét, cháy sáng, tối đen; gom ảnh chụp liền nhau bằng thời gian và độ giống; giữ 1–3 ảnh tốt nhất mỗi nhóm; dò có mặt người hay không (không nhận diện là ai) | Mỗi ảnh bị loại có lý do |
-| 3 | Chọn | Claude `photo-curate` | Nhìn bảng ảnh nhỏ có đánh số, chọn khoảng 30–40, mở từng ảnh lớn, ghi: có gì, điểm mạnh, cảm xúc, có người lạ không | Mã ảnh có thật, có lý do chọn |
-| 4 | Lên bài | Claude `post-plan` | Đọc ghi chú và file trend, đề xuất 3–5 bài: một ý chính, ảnh nào, thứ tự, ảnh mở đầu, định dạng | Không dùng một ảnh ở hai bài; đủ số ảnh |
+| 2 | Gom, lọc | Code | Đo độ nét, cháy sáng, tối đen; gom ảnh chụp liền nhau bằng thời gian và độ giống; xếp hạng trong nhóm, không loại hẳn ảnh nào; dò có mặt người hay không (không nhận diện là ai) | Đủ số ảnh trong danh sách; ảnh bị xếp dưới có lý do |
+| 3 | Chọn | Claude `photo-curate` | Nhìn đủ mọi ảnh qua bảng ảnh nhỏ có đánh số, xem kỹ khoảng 150, ghi `catalog.json` và kho ý tưởng `ideas.json`. Làm một lần cho mỗi chuyến | Mã ảnh có thật; khoảnh khắc nào cũng có đại diện hoặc lý do |
+| 4 | Lên bài | Claude `post-plan` | Lấy từ kho ý tưởng, đọc ghi chú và file trend, làm 3–5 bài mỗi đợt: một ý chính, ảnh nào, thứ tự, ảnh mở đầu, định dạng | Không dùng một ảnh ở hai bài; đủ số ảnh |
 | 5 | Chỉnh | Claude `photo-edit` + code | Claude ghi thông số từng ảnh; code chỉnh; Claude nhìn trước/sau, sửa tối đa 3 vòng | Không cháy thêm vùng sáng, màu trong một bài đồng đều |
 | 6 | Dàn trang | Code | Ảnh, chữ, khung theo mẫu; xuất carousel dọc và khung 9:16; tuỳ chọn video từ ảnh | Đúng kích thước, chữ không tràn, không che mặt |
 | 7 | Chú thích | Claude `caption-write` | Tiếng Việt, theo giọng đã chốt; một bản cho mỗi nền tảng; hashtag | Độ dài, không dùng câu trong danh sách tránh |
@@ -124,16 +132,19 @@ tests/
 
 Sau mỗi chặng mình dừng lại cho bạn xem.
 
+> **Tiến độ 29/12/2026:** đổi thứ tự theo ý chủ kênh: dựng khung workflow trước, rồi chạy và sửa thẳng trên workflow. Đã có: khung chép từ `ai-media-content`, workflow `1. Phân tích chuyến đi`, `Thử máy chủ`. Đã thử bằng ảnh giả và Claude giả, **chưa chạy với ảnh thật, R2 thật hay trên GitHub**. Chưa có: workflow `2. Làm nội dung` (chờ chọn phong cách). Cách dùng: `working-space/tools/auto/readme.md`.
+
 ### Chặng 1. Nền móng
 
-- **Bạn:** đổi repo sang private; tạo bucket và khoá riêng; điền file khoá theo mẫu; đưa một chuyến đi lên.
+- **Bạn:** tạo bucket và khoá riêng; điền file khoá theo mẫu; đưa một chuyến đi lên.
 - **Mình:** khung thư mục, `.gitignore`, `CLAUDE.md`, chép và sửa `r2.sh`.
 - **Xong khi:** `r2.sh check` đạt trên đúng bucket mới, và liệt kê được ảnh chuyến đi.
 
-### Chặng 2. Đọc và lọc ảnh
+### Chặng 2. Phân tích và plan tổng thể
 
-- **Mình:** bước 1 và 2, chạy trên MacBook với ảnh thật.
-- **Xong khi:** bạn xem bảng ảnh bị loại và không thấy tấm nào đáng tiếc.
+- **Mình:** toàn bộ nút "Phân tích chuyến đi" theo [07](07-phan-tich-va-plan-tong-the.md), chạy trên MacBook với ảnh thật.
+- **Bạn:** tự chọn trước 20 ảnh thích nhất để so.
+- **Xong khi:** đạt ba mốc ở mục 9 của 07, và bạn duyệt xong plan tổng của chuyến đầu.
 
 ### Chặng 3. Tìm phong cách (quan trọng nhất)
 
@@ -141,10 +152,15 @@ Sau mỗi chặng mình dừng lại cho bạn xem.
 - **Xong khi:** bạn chọn được một kiểu.
 - **Nếu cả ba đều chưa đẹp:** thử darktable hoặc bảng màu làm từ Lightroom trước khi đi tiếp. Không xây chặng 4 trên một phong cách chưa ưng.
 
-### Chặng 4. Trọn một chuyến, chạy tay trên MacBook
+### Chặng 4. Làm 3–5 nội dung đầu của plan, chạy tay trên MacBook
 
-- **Mình:** luật kênh, 6 skill, dàn trang, trang xem trước. Chạy hết bước 3–9 cho một chuyến.
+- **Mình:** luật kênh, 6 skill, dàn trang, trang xem trước. Chạy bước 5–9 cho các dòng đầu của plan tổng.
 - **Xong khi:** có 3–5 bài và bạn muốn đăng ít nhất 2 bài mà không phải sửa nhiều. Ý bạn sửa được ghi ngược vào luật và skill.
+
+### Chặng 4b. Thử video AI
+
+- **Mình:** 3 ảnh phong cảnh qua Kling và Muse, đặt cạnh bản zoom nhẹ miễn phí. Chỉ chạy khi bạn đồng ý chi phí.
+- **Xong khi:** bạn quyết dùng hay bỏ.
 
 ### Chặng 5. Đưa lên GitHub Actions
 
@@ -176,8 +192,8 @@ Trả lời ngắn cũng được. Câu nào bỏ trống thì mình dùng phư�
 
 ### Cần có để bắt đầu chặng 1
 
-1. **Đổi repo sang private được không?** Bạn tự đổi, hay để mình đổi?
-2. **Chuyến đi đầu tiên là chuyến nào, khoảng bao nhiêu ảnh?** Nên là chuyến bạn thích nhất, 100–400 ảnh.
+1. ~~Đổi repo sang private được không?~~ Đã trả lời 29/12/2026: giữ public.
+2. **Chuyến đi đầu tiên là chuyến nào, khoảng bao nhiêu ảnh?** Nên là chuyến bạn thích nhất; cỡ 1000 ảnh cũng được.
 3. **Tạo bucket `personal-social-content` và khoá riêng cho nó chưa?** Đừng dán khoá vào chat.
 
 ### Cần có trước chặng 3

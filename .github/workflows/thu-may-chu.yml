@@ -1,0 +1,28 @@
+# Thử máy chủ: chạy khô cả chuỗi bằng ảnh giả và Claude giả. Không tốn hạn mức, không cần khoá, không đẩy nhánh.
+name: Thử máy chủ
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: "22" }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Cài công cụ
+        run: sh working-space/tools/ci/setup-env.sh claude rclone ffmpeg
+      - name: Cài Claude Code
+        run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+      - name: Lệnh có chạy được trong Claude Code không, và khoá có được giấu không (API giả)
+        run: python3 -B working-space/tools/auto/probe_shell.py
+      - name: Test
+        if: ${{ !cancelled() }}
+        run: uv run --no-project --with pytest==8.4.2,pillow==11.3.0,pyyaml python -m pytest -q tests

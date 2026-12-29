@@ -1,0 +1,84 @@
+"""Từ plan.json (Claude viết) ra plan.md và brief của từng nội dung. Code đặt mã và định dạng, để bảng luôn đọc được bằng máy."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import select_episode
+
+TODO, DROPPED = "⬜ chưa làm", "❌ bỏ"
+KINDS = {"carousel": "Carousel kể chuyện", "bo-anh": "Bộ ảnh một ý", "mot-anh": "Một ảnh, một câu", "video": "Video dọc", "thu-nghiem": "Thử nghiệm"}
+
+
+def trip_dir(root: Path, trip: str) -> Path:
+    return root / "working-space/trips" / trip
+
+
+def load(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def save(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def statuses(plan_md: Path) -> dict[str, str]:
+    return {r["id"]: r["status"] for r in select_episode.read_rows(plan_md)} if plan_md.is_file() else {}
+
+
+def prefix(root: Path, trip: str) -> str:
+    """da-lat-2026 -> DL. Chuyến khác đã dùng DL thì thành DLB, DLC…"""
+    mine = trip_dir(root, trip) / "plan.md"
+    if ids := list(statuses(mine)):
+        return ids[0].split("-")[0]
+    words = [w for w in trip.split("-") if w.isalpha()]
+    base = ("".join(w[0] for w in words) if len(words) > 1 else (words or ["trip"])[0][:2]).upper()
+    used = {i.split("-")[0] for f in (root / "working-space/trips").glob("*/plan.md") if f != mine for i in statuses(f)}
+    return next(p for p in [base, *(base + c for c in "BCDEFGHIJKLMNOPQRSTUVWXYZ")] if p not in used)
+
+
+def cell(text) -> str:
+    return " ".join(str(text).split()).replace("|", "/")
+
+
+def render(root: Path, trip: str) -> list[str]:
+    """Đặt mã cho nội dung mới, viết plan.md và brief.md. Trạng thái bạn đã sửa tay trong bảng được giữ nguyên."""
+    folder = trip_dir(root, trip)
+    plan, old, pre = load(folder / "plan.json"), statuses(folder / "plan.md"), prefix(root, trip)
+    used = [int(i.split("-")[1]) for i in [*old, *(c.get("id", "") for c in plan["noi_dung"])] if re.fullmatch(r"[A-Z]+-\d+", i)]
+    top = max(used, default=0)
+    for c in plan["noi_dung"]:
+        if not c.get("id"):
+            top += 1
+            c["id"] = f"{pre}-{top:02d}"
+    save(folder / "plan.json", plan)
+    moments = {m["id"]: m["ten"] for m in load(folder / "moments.json")["khoanh_khac"]}
+    out = [f"# Plan: {trip}", "", "> Bảng do máy viết từ `plan.json`. Muốn sửa nội dung: chạy lại workflow và gõ vào ô \"Ý muốn sửa\". "
+           "Riêng cột Status sửa tay được: đổi `⬜` thành `❌ bỏ` hoặc `⏸ tạm hoãn` thì máy bỏ qua dòng đó.", "",
+           "**Status:** `⬜ chưa làm` → `🎨 đang làm` → `👀 chờ duyệt` → `✅ đã duyệt` → `📤 đã đăng`.", "",
+           "| ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Ảnh | Status | Link |", "|---|---|---|---|---|---|---|---|---|"]
+    for n, c in enumerate(plan["noi_dung"], 1):
+        now = old.get(c["id"], TODO)
+        if c.get("trang_thai") == "bo" and now.startswith(("⬜", "⏸")):
+            now = DROPPED
+        out.append(f"| {c['id']} | {n} | {sum(c['diem'].values())} | {cell(c['ten'])} | {KINDS[c['loai']]} | "
+                   f"{cell(', '.join(moments[k] for k in c['khoanh_khac']))} | {len(c['anh'])} | {now} | [brief](contents/{c['id']}/brief.md) |")
+        brief(folder, c)
+    (folder / "plan.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    return [c["id"] for c in plan["noi_dung"] if c.get("trang_thai") != "bo"]
+
+
+def brief(folder: Path, c: dict) -> None:
+    f = folder / "contents" / c["id"] / "brief.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    out = [f"# {c['id']} – {cell(c['ten'])}", "", f"**Ý chính:** {c['y_chinh']}", f"**Cảm xúc để lại:** {c['cam_xuc']}", f"**Định dạng:** {KINDS[c['loai']]}",
+           f"**Câu mở (nháp):** {c['cau_mo']}", f"**Điểm:** {sum(c['diem'].values())}/25 ({', '.join(f'{k} {v}' for k, v in c['diem'].items())})", "", "## Thứ tự ảnh", ""]
+    out += [f"{i}. `{a['id']}` {a.get('vai_tro', '')}" for i, a in enumerate(c["anh"], 1)]
+    for title, items in (("Ảnh dự bị", [f"`{x}`" for x in c.get("du_phong", [])]), ("Cần bạn xác nhận", c.get("can_xac_nhan", [])), ("Lưu ý", c.get("canh_bao", []))):
+        if items:
+            out += ["", f"## {title}", "", *[f"- {x}" for x in items]]
+    if c.get("clip_ai"):
+        out += ["", "## Clip AI", "", f"{c['clip_ai']} (phải gắn nhãn AI khi đăng)"]
+    f.write_text("\n".join(out) + "\n", encoding="utf-8")

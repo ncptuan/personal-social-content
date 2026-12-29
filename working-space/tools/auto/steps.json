@@ -1,0 +1,31 @@
+{
+  "_note": "Mỗi bước là một phiên Claude riêng, chạy đúng một skill. {ID} là tên chuyến, {TRIP} là thư mục chuyến trong repo, {ANH} là thư mục ảnh (ngoài repo), {NN} là phần. Kiểm sau mỗi bước nằm ở checks.py. Xem lời giao việc: python3 working-space/tools/auto/run_step.py <bước> <chuyến> [NN].",
+  "look": {
+    "skill": "trip-look", "max_turns": 120,
+    "task": "Nhìn mọi ảnh của phần {NN} và viết {TRIP}/catalog/part-{NN}.json. Bảng ảnh ở {ANH}/sheets/, ảnh lớn ở {ANH}/previews/. Ghi chú của chủ kênh, nếu có: {ANH}/notes.txt. Các bảng của phần này được ghi ở cuối lời giao việc."
+  },
+  "map": {
+    "skill": "trip-map", "max_turns": 60,
+    "task": "Đọc {TRIP}/catalog.jsonl và {ANH}/notes.txt (nếu có), chia chuyến đi thành khoảnh khắc, viết {TRIP}/moments.json."
+  },
+  "ideas": {
+    "skill": "trip-ideas", "max_turns": 80,
+    "task": "Tìm ý tưởng nội dung cho chuyến {ID} theo góc nhìn được giao ở cuối lời giao việc. Viết {TRIP}/ideas/{NN}.json. Ghi chú của chủ kênh, nếu có: {ANH}/notes.txt. Không đọc file ý tưởng của góc khác."
+  },
+  "score": {
+    "skill": "trip-score", "max_turns": 100,
+    "task": "Gộp và chấm mọi ý thô trong {TRIP}/ideas/, viết {TRIP}/ideas.json. Mở ảnh ở {ANH}/previews/ trước khi chấm `dung_luot` và `du_anh`."
+  },
+  "plan": {
+    "skill": "trip-plan", "max_turns": 120,
+    "task": "Từ các ý có `quyet` là `vao` trong {TRIP}/ideas.json, viết {TRIP}/plan.json. Ảnh ở {ANH}/previews/."
+  },
+  "review": {
+    "skill": "trip-review", "max_turns": 120,
+    "task": "Phản biện {TRIP}/plan.json bằng con mắt mới, sửa thẳng vào plan.json, và viết {TRIP}/review.md. Bảng ảnh ở {ANH}/sheets/, ảnh lớn ở {ANH}/previews/, ghi chú của chủ kênh, nếu có: {ANH}/notes.txt."
+  },
+  "revise": {
+    "skill": "trip-plan", "max_turns": 80,
+    "task": "Sửa {TRIP}/plan.json theo đúng ý chủ kênh ở cuối lời giao việc. Chỉ sửa điều được nêu, còn lại giữ nguyên. Ảnh ở {ANH}/previews/, mô tả ảnh ở {TRIP}/catalog.jsonl."
+  }
+}

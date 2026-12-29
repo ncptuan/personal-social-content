@@ -1,0 +1,215 @@
+"""Kiểm kết quả của từng bước. Script kiểm, không phải Claude tự nhận là xong.
+
+CHECKS[bước](root, chuyến, phần) không trả gì khi đạt, và ném NotMet kèm lý do khi chưa đạt.
+"""
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+from plan_files import KINDS, load, trip_dir
+
+SHEETS_PER_PART = 8   # 8 bảng = 200 ảnh mỗi phiên, để phiên không phải mang theo cả nghìn ảnh
+CRITERIA = ("dung_luot", "cam_xuc", "rieng", "du_anh", "khac")
+PASS, SPARE, ENOUGH_PHOTOS = 17, 13, 3
+ANGLES = {"dep": "đẹp nhất; màu sắc và ánh sáng; chi tiết nhỏ",
+          "vui": "buồn cười; con người; kỳ vọng và thực tế",
+          "chuyen": "một ngày theo trình tự; một nơi, nhiều thời điểm; món ăn",
+          "rieng": "điều học được; mẹo cho người đi sau; khoảnh khắc mà người khác hay bỏ qua"}
+
+
+class NotMet(Exception):
+    pass
+
+
+def fail(problems: list[str]) -> None:
+    if problems:
+        raise NotMet("\n".join(problems[:30]) + (f"\n… và {len(problems) - 30} lỗi nữa" if len(problems) > 30 else ""))
+
+
+def read(path: Path):
+    if not path.is_file():
+        raise NotMet(f"thiếu {path.name}")
+    try:
+        return load(path)
+    except ValueError as exc:
+        raise NotMet(f"{path.name} không phải JSON đúng: {exc}") from exc
+
+
+def need(item: dict, where: str, **kinds) -> list[str]:
+    """Đủ trường và đúng kiểu. Chuỗi thì không được rỗng."""
+    out = []
+    for key, kind in kinds.items():
+        v = item.get(key)
+        if not isinstance(v, kind) or (kind is int and isinstance(v, bool)) or (kind is str and not v.strip()):
+            out.append(f"{where}: trường `{key}` thiếu hoặc sai kiểu")
+    return out
+
+
+def photos(root: Path, trip: str) -> list[dict]:
+    return load(trip_dir(root, trip) / "photos.json")["photos"]
+
+
+def known(root: Path, trip: str) -> set[str]:
+    return {p["id"] for p in photos(root, trip)}
+
+
+def parts(root: Path, trip: str) -> dict[str, list[str]]:
+    """{"01": [mã ảnh của 8 bảng đầu], …}"""
+    s = load(trip_dir(root, trip) / "photos.json")["sheets"]
+    return {f"{n // SHEETS_PER_PART + 1:02d}": [i for sheet in s[n:n + SHEETS_PER_PART] for i in sheet] for n in range(0, len(s), SHEETS_PER_PART)}
+
+
+def score(item: dict, where: str) -> list[str]:
+    d = item.get("diem")
+    if not isinstance(d, dict) or set(d) != set(CRITERIA) or not all(type(v) is int and 1 <= v <= 5 for v in d.values()):
+        return [f"{where}: `diem` phải có đúng {', '.join(CRITERIA)}, mỗi mục là số nguyên 1–5"]
+    return []
+
+
+def look(root, trip, part=""):
+    rows, want, bad = read(trip_dir(root, trip) / f"catalog/part-{part}.json"), parts(root, trip)[part], []
+    if not isinstance(rows, list):
+        raise NotMet("file phải là một danh sách")
+    count = Counter(r.get("id") for r in rows)
+    if missing := [i for i in want if not count[i]]:
+        bad.append(f"thiếu {len(missing)} ảnh: {', '.join(missing[:40])}")
+    bad += [f"{i}: không thuộc phần này" for i in count if i not in set(want)] + [f"{i}: có {n} dòng" for i, n in count.items() if n > 1]
+    for r in rows:
+        w = str(r.get("id"))
+        bad += need(r, w, co_gi=str, diem=int, nguoi=bool, mat_ro=bool, tre_em=bool, xem_ky=bool)
+        if type(r.get("diem")) is int and not 1 <= r["diem"] <= 5:
+            bad.append(f"{w}: `diem` ngoài 1–5")
+    fail(bad)
+
+
+def map_(root, trip, part=""):
+    folder = trip_dir(root, trip)
+    m, ids = read(folder / "moments.json").get("khoanh_khac"), [p["id"] for p in photos(root, trip)]   # photos.json xếp theo giờ chụp
+    if not m:
+        raise NotMet("moments.json cần `khoanh_khac` là danh sách không rỗng")
+    bad = []
+    for n, k in enumerate(m, 1):
+        bad += need(k, f"khoảnh khắc {n}", id=str, ten=str, tu_anh=str, ke_gi=str)
+        if k.get("tu_anh") not in ids:
+            bad.append(f"khoảnh khắc {n}: không có ảnh {k.get('tu_anh')}")
+    fail(bad)
+    at = [ids.index(k["tu_anh"]) for k in m]
+    if at[0] != 0:
+        bad.append(f"khoảnh khắc đầu phải bắt đầu từ ảnh đầu tiên theo giờ chụp ({ids[0]})")
+    if at != sorted(set(at)):
+        bad.append("các khoảnh khắc phải xếp theo giờ chụp, không trùng ảnh bắt đầu")
+    if len({k["id"] for k in m}) != len(m):
+        bad.append("mã khoảnh khắc bị trùng")
+    fail(bad)
+
+
+def moment_of(root: Path, trip: str) -> dict[str, str]:
+    ids = [p["id"] for p in photos(root, trip)]
+    starts, now, out = {k["tu_anh"]: k["id"] for k in load(trip_dir(root, trip) / "moments.json")["khoanh_khac"]}, "", {}
+    for i in ids:
+        now = starts.get(i, now)
+        out[i] = now
+    return out
+
+
+def ideas(root, trip, part=""):
+    rows, ids, bad = read(trip_dir(root, trip) / f"ideas/{part}.json"), known(root, trip), []
+    least = min(10, max(2, len(ids) // 40))
+    if not isinstance(rows, list) or len(rows) < least:
+        raise NotMet(f"cần một danh sách có ít nhất {least} ý thô. Nghĩ rộng, chưa loại ý nào")
+    for n, r in enumerate(rows, 1):
+        bad += need(r, f"ý {n}", ten=str, y=str, goc=str, anh=list)
+        bad += [f"ý {n}: không có ảnh {i}" for i in r.get("anh") or [] if i not in ids] + ([] if r.get("anh") else [f"ý {n}: chưa chỉ ra ảnh nào"])
+    fail(bad)
+
+
+def raw_keys(root: Path, trip: str) -> list[str]:
+    return [f"{a}-{n}" for a in ANGLES for n in range(1, len(load(trip_dir(root, trip) / f"ideas/{a}.json")) + 1)]
+
+
+def score_(root, trip, part=""):
+    rows, ids, bad = read(trip_dir(root, trip) / "ideas.json").get("y"), known(root, trip), []
+    if not rows:
+        raise NotMet("ideas.json cần `y` là danh sách không rỗng")
+    used = Counter(k for r in rows for k in r.get("tu", []))
+    raw = raw_keys(root, trip)
+    if lost := [k for k in raw if not used[k]]:
+        bad.append(f"ý thô chưa được xét: {', '.join(lost)}")
+    bad += [f"không có ý thô {k}" for k in used if k not in raw]
+    for n, r in enumerate(rows, 1):
+        w = f"ý {n}"
+        bad += need(r, w, ten=str, ly_do=str, anh=list, tu=list) + score(r, w)
+        bad += [f"{w}: không có ảnh {i}" for i in r.get("anh") or [] if i not in ids]
+        if r.get("quyet") not in ("vao", "du-bi", "bo"):
+            bad.append(f"{w}: `quyet` phải là vao, du-bi hoặc bo")
+        elif not score(r, w):
+            total = sum(r["diem"].values())
+            if r["quyet"] == "vao" and (total < PASS or r["diem"]["du_anh"] < ENOUGH_PHOTOS):
+                bad.append(f"{w}: {total} điểm, du_anh {r['diem']['du_anh']}: chưa đủ để vào plan (cần {PASS} và {ENOUGH_PHOTOS})")
+            if r["quyet"] == "du-bi" and total < SPARE:
+                bad.append(f"{w}: {total} điểm, dưới mốc dự bị {SPARE}")
+    fail(bad)
+
+
+def plan(root, trip, part=""):
+    folder, all_ = trip_dir(root, trip), photos(root, trip)
+    data, ids, bad = read(folder / "plan.json"), {p["id"] for p in all_}, []
+    moments = {k["id"] for k in load(folder / "moments.json")["khoanh_khac"]}
+    rows = data.get("noi_dung")
+    if not rows:
+        raise NotMet("plan.json cần `noi_dung` là danh sách không rỗng")
+    lead, use, live = Counter(), Counter(), [r for r in rows if r.get("trang_thai") != "bo"]
+    for n, r in enumerate(rows, 1):
+        w = r.get("id") or f"nội dung {n}"
+        bad += need(r, w, ten=str, y_chinh=str, cam_xuc=str, cau_mo=str, anh=list, khoanh_khac=list) + score(r, w)
+        if r.get("loai") not in KINDS:
+            bad.append(f"{w}: `loai` phải là một trong {', '.join(KINDS)}")
+        elif r["loai"] == "mot-anh" and len(r.get("anh") or []) != 1:
+            bad.append(f"{w}: loại mot-anh phải có đúng 1 ảnh")
+        elif r["loai"] in ("carousel", "bo-anh") and not 3 <= len(r.get("anh") or []) <= 20:
+            bad.append(f"{w}: cần từ 3 đến 20 ảnh hoặc clip")
+        elif r["loai"] == "video" and not 1 <= len(r.get("anh") or []) <= 30:
+            bad.append(f"{w}: video cần từ 1 đến 30 clip hoặc ảnh")
+        bad += [f"{w}: không có khoảnh khắc {k}" for k in r.get("khoanh_khac") or [] if k not in moments]
+        shown = [a.get("id") if isinstance(a, dict) else None for a in r.get("anh") or []]
+        bad += [f"{w}: không có ảnh {i}" for i in [*shown, *r.get("du_phong", [])] if i not in ids]
+        if len(set(shown)) != len(shown):
+            bad.append(f"{w}: một ảnh xuất hiện hai lần")
+        if r in live and shown:
+            lead[shown[0]] += 1
+            use.update(shown)
+    bad += [f"{i}: làm ảnh mở đầu cho {n} nội dung, chỉ được 1" for i, n in lead.items() if n > 1]
+    bad += [f"{i}: dùng ở {n} nội dung, tối đa 2" for i, n in use.items() if n > 2]
+    given = [r["id"] for r in rows if r.get("id")]
+    if len(set(given)) != len(given):
+        bad.append("mã nội dung bị trùng")
+    why = data.get("yeu_thich_bo") or {}
+    bad += [f"{p['id']}: ảnh yêu thích chưa có trong nội dung nào, và chưa ghi lý do ở `yeu_thich_bo`" for p in all_ if p["fav"] and not use[p["id"]] and not why.get(p["id"])]
+    if (folder / "plan.md").is_file():   # mã đã phát thì không được biến mất: bỏ thì đánh dấu, để không dùng lại mã
+        from plan_files import statuses
+        bad += [f"{i}: đã có trong bảng, không được xoá khỏi plan.json. Muốn bỏ thì đặt \"trang_thai\": \"bo\"" for i in statuses(folder / "plan.md") if i not in given]
+    bad += [f"{r.get('id') or r.get('ten')}: loại mot-anh không dùng clip" for r in rows if r.get("loai") == "mot-anh" and str((r.get("anh") or [{}])[0].get("id")).startswith("v")]
+    fail(bad)
+
+
+def review(root, trip, part=""):
+    f = trip_dir(root, trip) / "review.md"
+    if not f.is_file() or "## Đã kiểm" not in f.read_text(encoding="utf-8"):
+        raise NotMet("review.md thiếu, hoặc chưa có mục `## Đã kiểm`")
+    plan(root, trip)
+
+
+CHECKS = {"look": look, "map": map_, "ideas": ideas, "score": score_, "plan": plan, "review": review, "revise": plan}
+
+
+def merge_catalog(root: Path, trip: str) -> None:
+    """Gộp các phần thành catalog.jsonl, mỗi ảnh một dòng, xếp theo giờ chụp, kèm số đo của code."""
+    folder, seen = trip_dir(root, trip), {}
+    for part in parts(root, trip):
+        seen |= {r["id"]: r for r in load(folder / f"catalog/part-{part}.json")}
+    keep = ("taken", "group", "rank", "of", "fav", "sharp", "burnt", "secs", "sound")
+    lines = [json.dumps({"id": p["id"]} | {k: p[k] for k in keep if p.get(k) not in (None, False, "")} | {k: v for k, v in seen[p["id"]].items() if k != "id" and v not in (False, "")},
+                        ensure_ascii=False) for p in photos(root, trip)]
+    (folder / "catalog.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")

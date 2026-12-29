@@ -1,0 +1,23 @@
+# Ảnh và video không bao giờ vào git: chúng nằm ở R2
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[hH][eE][iI][cCfF]
+*.[rR][aA][fF]
+*.[wW][eE][bB][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.mp3
+*.wav
+# Ghi chú riêng của chuyến đi: nằm ở R2 cạnh ảnh
+notes.txt
+# Khoá
+.env
+*.env
+# File sinh ra
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
