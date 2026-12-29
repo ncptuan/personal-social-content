@@ -263,3 +263,20 @@ def test_workflow_2_chi_chay_khi_merge_nhanh_cua_minh():
     w = yaml.safe_load((GOC / ".github/workflows/2-lam-noi-dung.yml").read_text())["jobs"]["lam"]
     assert all(x in w["if"] for x in ("merged", "startsWith", "head.repo.full_name == github.repository"))
     assert not [k for s in w["steps"] if s.get("name") == "Làm bài" for k in s["env"] if k.startswith("R2_")]
+
+
+def test_mau_khong_lam_toi_anh(tmp_path):
+    """Ảnh lớn cỡ thật, có ICC: bản dựng trên máy GitHub từng tối còn một phần tư."""
+    code = f'''import sys, io, numpy as np; sys.path.insert(0, {str(GOC / T / "photo")!r})
+import make_post as m
+from pathlib import Path
+from PIL import Image, ImageCms
+w = Path({str(tmp_path)!r}); (w / "goc").mkdir()
+x = np.linspace(20, 235, 3000)[None, :, None] * np.ones((2250, 1, 3)); x[..., 2] *= .8
+Image.fromarray(x.astype("uint8")).save(w / "goc/p0001.jpg", icc_profile=ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes())
+im = m.open_photo(w, "p0001"); base = np.asarray(im.convert("L")).mean()
+for n in m.LOOKS:
+    got = np.asarray(m.grade(im, n).convert("L")).mean(); print(n, base, got, m.tone(im, n)[1]); assert abs(got - base) < 30
+'''
+    r = subprocess.run(["uv", "run", "--no-project", "--with", "pillow==11.3.0", "--with", "pillow-heif==1.1.0", "--with", "numpy==2.2.6", "python", "-c", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
