@@ -21,10 +21,17 @@
 2. Mặt người lạ rõ nét, trẻ em, biển số, số nhà, giấy tờ, vé có tên: luôn ghi vào `canh_bao` để chủ kênh quyết. Không lấy ảnh trẻ em làm ảnh mở đầu.
 3. Không cười trên nỗi khổ hay ngoại hình của người khác. Người bị trêu là chính mình.
 4. **Không dùng, dù đẹp hay vui tới đâu** (chủ kênh chốt 29/12/2026): ảnh hoặc clip có thuốc lá, bao thuốc, người hút thuốc; người mặc đồ lót; ảnh riêng tư tương tự. Không cắt khung để cứu. Không nhắc hay tả những ảnh này trong bất cứ file nào.
-5. Nhóm bạn trong ảnh chuyến An Giang đều là người lớn.
+5. Nhóm bạn trong ảnh chuyến An Giang đều là người lớn và đã đồng ý cho đăng mặt.
 6. Không ghi toạ độ, không nói đang ở đâu theo thời gian thực.
 
 ## 4. Không độn
 
 1. Thà ít bài mà hay. Không nâng điểm để đủ số.
 2. Tránh ý ai cũng làm: "top ảnh đẹp", "một vòng quanh…", trừ khi có góc nhìn riêng.
+
+## 5. Giọng và hình (chủ kênh chốt 29/12/2026)
+
+1. **Không bánh bèo, không nữ tính quá.** Giọng một người đàn ông 30 tuổi đi chơi với hội bạn thân: thẳng, tỉnh, hài khô, tự trào.
+2. Chữ: câu ngắn, nói chuyện bình thường. Tránh "em" cho đồ vật hay hoa lá, "xinh xinh", "nhẹ nhàng", "chữa lành", "chill", thơ thẩn, sến, chuỗi emoji, tim, lấp lánh.
+3. Hình: màu phim đậm, tương phản rõ, da thật. Tránh tông hồng phấn, làm mờ mịn da, sticker dễ thương, khung hoa, chữ viết tay uốn lượn. Chữ trên hình dùng phông không chân, dày, gọn.
+4. Vật màu hồng hay hoa sen vẫn dùng được, miễn là kể bằng giọng tỉnh.
