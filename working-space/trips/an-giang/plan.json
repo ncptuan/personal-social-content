@@ -1,99 +1,716 @@
-{"noi_dung": [
-  {"ten": "36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim", "loai": "carousel", "khoanh_khac": ["K13"],
-   "diem": {"dung_luot": 5, "cam_xuc": 5, "rieng": 4, "du_anh": 5, "khac": 4},
+{
+ "noi_dung": [
+  {
+   "ten": "36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim",
+   "loai": "carousel",
+   "khoanh_khac": [
+    "K13"
+   ],
+   "diem": {
+    "dung_luot": 5,
+    "cam_xuc": 5,
+    "rieng": 4,
+    "du_anh": 5,
+    "khac": 4
+   },
    "y_chinh": "Bảy người trên một chiếc thuyền đang chạy, mỗi tấm một kiểu mặt, tới lúc ghép được trái tim thì có một ngón tay chen vào.",
-   "cam_xuc": "cười, muốn gửi cho nhóm bạn", "cau_mo": "Chỉ cần một tấm đàng hoàng thôi mà.",
-   "anh": [{"id": "p0145", "vai_tro": "mở đầu: trái tim bị chọc"}, {"id": "p0129", "vai_tro": "bắt đầu đếm giây"}, {"id": "p0132", "vai_tro": "gần đẹp"}, {"id": "p0134", "vai_tro": "phồng má, lọt nửa mặt"}, {"id": "p0135", "vai_tro": "chu miệng"}, {"id": "p0137", "vai_tro": "há miệng, nghiêng đầu"}, {"id": "p0140", "vai_tro": "tấm nghiêm túc hiếm hoi"}, {"id": "p0141", "vai_tro": "bắt đầu ghép tim, thuyền tăng tốc"}, {"id": "p0144", "vai_tro": "kết: cười há miệng, chỉ tay vào tim"}],
-   "du_phong": ["p0131", "p0139"], "can_xac_nhan": [], "canh_bao": ["Mặt cả nhóm rõ nét; phía sau có người lái thuyền, vài tấm có người ở bến xa"]},
-  {"ten": "Liên hoan phim quay hỏng", "loai": "video", "khoanh_khac": ["K01", "K03", "K08"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 5, "du_anh": 4, "khac": 5},
+   "cam_xuc": "cười, muốn gửi cho nhóm bạn",
+   "cau_mo": "Chỉ cần một tấm đàng hoàng thôi mà.",
+   "anh": [
+    {
+     "id": "p0145",
+     "vai_tro": "mở đầu: trái tim bị chọc"
+    },
+    {
+     "id": "p0129",
+     "vai_tro": "bắt đầu đếm giây"
+    },
+    {
+     "id": "p0132",
+     "vai_tro": "gần đẹp"
+    },
+    {
+     "id": "p0134",
+     "vai_tro": "phồng má, lọt nửa mặt"
+    },
+    {
+     "id": "p0135",
+     "vai_tro": "chu miệng"
+    },
+    {
+     "id": "p0137",
+     "vai_tro": "há miệng, nghiêng đầu"
+    },
+    {
+     "id": "p0140",
+     "vai_tro": "tấm nghiêm túc hiếm hoi"
+    },
+    {
+     "id": "p0141",
+     "vai_tro": "bắt đầu ghép tim, thuyền tăng tốc"
+    },
+    {
+     "id": "p0144",
+     "vai_tro": "kết: cười há miệng, chỉ tay vào tim"
+    }
+   ],
+   "du_phong": [
+    "p0131",
+    "p0139"
+   ],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "Mặt cả nhóm rõ nét; phía sau có người lái thuyền, vài tấm có người ở bến xa"
+   ],
+   "id": "AG-01"
+  },
+  {
+   "ten": "Liên hoan phim quay hỏng",
+   "loai": "video",
+   "khoanh_khac": [
+    "K01",
+    "K03",
+    "K08"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 5,
+    "du_anh": 4,
+    "khac": 5
+   },
    "y_chinh": "Mấy clip quay hỏng được trao giải như phim thật: ống quần che máy, quay nhầm mặt đường, đầu ai chui vào khung.",
-   "cam_xuc": "bật cười", "cau_mo": "Đề cử cho hạng mục quay phim tệ nhất chuyến đi.",
-   "anh": [{"id": "v0003", "vai_tro": "mở đầu: khúc bạn leo bậc đá bước sát tới khi ống quần che kín máy; cắt trước đoạn cuối có người lạ"}, {"id": "v0008", "vai_tro": "khúc chỉ thấy trán, rồi chỉ còn chỏm tóc buộc"}, {"id": "v0099", "vai_tro": "khúc có cái đầu chui vào khung"}, {"id": "v0097", "vai_tro": "khúc bàn chân to nhất khung hình"}, {"id": "v0013", "vai_tro": "kết: hai giây quay mặt đường và mũi giày"}],
-   "du_phong": [], "can_xac_nhan": ["tiếng trong các clip có giữ được không, có ai nói điều không nên đăng?"], "canh_bao": ["v0003: đoạn cuối có người lạ, có thể có trẻ em ở xa, phải cắt bỏ", "v0008, v0097, v0099: mặt bạn bè rõ nét"]},
-  {"ten": "Nhật ký của chiếc mũ hồng", "loai": "carousel", "khoanh_khac": ["K02", "K11", "K13", "K14", "K15"],
-   "diem": {"dung_luot": 5, "cam_xuc": 4, "rieng": 5, "du_anh": 4, "khac": 5},
+   "cam_xuc": "bật cười",
+   "cau_mo": "Đề cử cho hạng mục quay phim tệ nhất chuyến đi.",
+   "anh": [
+    {
+     "id": "v0003",
+     "vai_tro": "mở đầu: khúc bạn leo bậc đá bước sát tới khi ống quần che kín máy; cắt trước đoạn cuối có người lạ"
+    },
+    {
+     "id": "v0008",
+     "vai_tro": "khúc chỉ thấy trán, rồi chỉ còn chỏm tóc buộc"
+    },
+    {
+     "id": "v0099",
+     "vai_tro": "khúc có cái đầu chui vào khung"
+    },
+    {
+     "id": "v0097",
+     "vai_tro": "khúc bàn chân to nhất khung hình"
+    },
+    {
+     "id": "v0013",
+     "vai_tro": "kết: hai giây quay mặt đường và mũi giày"
+    }
+   ],
+   "du_phong": [],
+   "can_xac_nhan": [
+    "tiếng trong các clip có giữ được không, có ai nói điều không nên đăng?"
+   ],
+   "canh_bao": [
+    "v0003: đoạn cuối có người lạ, có thể có trẻ em ở xa, phải cắt bỏ",
+    "v0008, v0097, v0099: mặt bạn bè rõ nét"
+   ],
+   "id": "AG-02"
+  },
+  {
+   "ten": "Nhật ký của chiếc mũ hồng",
+   "loai": "carousel",
+   "khoanh_khac": [
+    "K02",
+    "K11",
+    "K13",
+    "K14",
+    "K15"
+   ],
+   "diem": {
+    "dung_luot": 5,
+    "cam_xuc": 4,
+    "rieng": 5,
+    "du_anh": 4,
+    "khac": 5
+   },
    "y_chinh": "Chiếc mũ hồng kể lại chuyến đi: nằm đất nghỉ mệt, vô đầm sen, lên thuyền, rồi hết pin trên tháp.",
-   "cam_xuc": "vui, thấy thương cái mũ", "cau_mo": "Mình là cái mũ. Mình đã thấy đủ rồi.",
-   "anh": [{"id": "p0159", "vai_tro": "mở đầu: gục trên lan can tháp"}, {"id": "p0011", "vai_tro": "mũ nằm dưới đất giữa nhóm nghỉ chân"}, {"id": "p0114", "vai_tro": "vô đầm sen"}, {"id": "p0129", "vai_tro": "đi thuyền cùng cả nhóm"}, {"id": "p0160", "vai_tro": "kết: cầm cơ bi-a (chỉ dùng khi chủ kênh xác nhận thuộc chuyến này)"}],
-   "du_phong": ["p0148"], "can_xac_nhan": ["tấm đánh bi-a p0160 không có giờ chụp, có thuộc chuyến này không? Tấm này nét kém", "người đội mũ hồng có phải chủ kênh không?"], "canh_bao": ["Mặt bạn bè rõ nét", "Nhãn hiệu trên mũ hiện rõ", "p0148 (dự bị) có số điện thoại trên mũi thuyền, phải che"]},
-  {"ten": "Bạn thân là người níu mình xuống dốc, vừa níu vừa cười", "loai": "video", "khoanh_khac": ["K03"],
-   "diem": {"dung_luot": 4, "cam_xuc": 5, "rieng": 4, "du_anh": 4, "khac": 4},
+   "cam_xuc": "vui, thấy thương cái mũ",
+   "cau_mo": "Mình là cái mũ. Mình đã thấy đủ rồi.",
+   "anh": [
+    {
+     "id": "p0159",
+     "vai_tro": "mở đầu: gục trên lan can tháp"
+    },
+    {
+     "id": "p0011",
+     "vai_tro": "mũ nằm dưới đất giữa nhóm nghỉ chân"
+    },
+    {
+     "id": "p0114",
+     "vai_tro": "vô đầm sen"
+    },
+    {
+     "id": "p0129",
+     "vai_tro": "đi thuyền cùng cả nhóm"
+    },
+    {
+     "id": "p0160",
+     "vai_tro": "kết: cầm cơ bi-a (chỉ dùng khi chủ kênh xác nhận thuộc chuyến này)"
+    }
+   ],
+   "du_phong": [
+    "p0148"
+   ],
+   "can_xac_nhan": [
+    "tấm đánh bi-a p0160 không có giờ chụp, có thuộc chuyến này không? Tấm này nét kém",
+    "người đội mũ hồng có phải chủ kênh không?"
+   ],
+   "canh_bao": [
+    "Mặt bạn bè rõ nét",
+    "Nhãn hiệu trên mũ hiện rõ",
+    "p0148 (dự bị) có số điện thoại trên mũi thuyền, phải che"
+   ],
+   "id": "AG-03"
+  },
+  {
+   "ten": "Bạn thân là người níu mình xuống dốc, vừa níu vừa cười",
+   "loai": "video",
+   "khoanh_khac": [
+    "K03"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 5,
+    "rieng": 4,
+    "du_anh": 4,
+    "khac": 4
+   },
    "y_chinh": "Xuống dốc thì người này khoác tay người kia, lát sau thành ba người níu nhau, vừa đi vừa cười.",
-   "cam_xuc": "vui, ấm", "cau_mo": "Gửi cho đứa lúc nào cũng phải bám tay bạn mới đi nổi.",
-   "anh": [{"id": "v0015", "vai_tro": "clip chính, giữ gần nguyên, cắt khúc giữa chỉ có đường trống"}, {"id": "v0014", "vai_tro": "khúc đầu: hai người khoác tay đi xuống, chỉ lấy vài giây"}],
-   "du_phong": [], "can_xac_nhan": ["lúc đó là mệt thật hay đùa?"], "canh_bao": ["Mặt bạn bè rõ nét", "v0014: nếu lấy khúc khác thì tránh bảng tên đường và nhà dân"]},
-  {"ten": "Bìa album của nhóm nhạc không ai biết hát", "loai": "bo-anh", "khoanh_khac": ["K02", "K06", "K14"],
-   "diem": {"dung_luot": 5, "cam_xuc": 4, "rieng": 5, "du_anh": 4, "khac": 4},
+   "cam_xuc": "vui, ấm",
+   "cau_mo": "Gửi cho đứa lúc nào cũng phải bám tay bạn mới đi nổi.",
+   "anh": [
+    {
+     "id": "v0015",
+     "vai_tro": "clip chính, giữ gần nguyên, cắt khúc giữa chỉ có đường trống"
+    },
+    {
+     "id": "v0014",
+     "vai_tro": "khúc đầu: hai người khoác tay đi xuống, chỉ lấy vài giây"
+    }
+   ],
+   "du_phong": [],
+   "can_xac_nhan": [
+    "lúc đó là mệt thật hay đùa?"
+   ],
+   "canh_bao": [
+    "Mặt bạn bè rõ nét",
+    "v0014: nếu lấy khúc khác thì tránh bảng tên đường và nhà dân"
+   ],
+   "id": "AG-04"
+  },
+  {
+   "ten": "Bìa album của nhóm nhạc không ai biết hát",
+   "loai": "bo-anh",
+   "khoanh_khac": [
+    "K02",
+    "K06",
+    "K14"
+   ],
+   "diem": {
+    "dung_luot": 5,
+    "cam_xuc": 4,
+    "rieng": 5,
+    "du_anh": 4,
+    "khac": 4
+   },
    "y_chinh": "Một tấm bìa đĩa chụp dưới bụi tre, bịch nước chiếm tiền cảnh, rồi tới trang riêng của từng thành viên.",
-   "cam_xuc": "cười, muốn lưu", "cau_mo": "Album đầu tay, chưa thu bài nào.",
-   "anh": [{"id": "p0011", "vai_tro": "bìa"}, {"id": "p0073", "vai_tro": "trang thành viên: ghế tròn, rừng tre"}, {"id": "p0158", "vai_tro": "trang thành viên: áo đỏ trên tháp"}, {"id": "p0156", "vai_tro": "trang thành viên: tựa lan can"}],
-   "du_phong": ["p0155"], "can_xac_nhan": ["trong nhóm có ai hát được không? Câu \"không ai biết hát\" chưa có gì chứng minh"], "canh_bao": ["Mặt bạn bè rõ nét", "p0011: có bảng chữ tôn giáo trên thân cây ở góc trái, nên cắt khỏi khung bìa"]},
-  {"ten": "Vào đầm sen chụp mặt, về toàn chụp nón", "loai": "carousel", "khoanh_khac": ["K11"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 4, "du_anh": 5, "khac": 4},
+   "cam_xuc": "cười, muốn lưu",
+   "cau_mo": "Album đầu tay, chưa thu bài nào.",
+   "anh": [
+    {
+     "id": "p0011",
+     "vai_tro": "bìa"
+    },
+    {
+     "id": "p0073",
+     "vai_tro": "trang thành viên: ghế tròn, rừng tre"
+    },
+    {
+     "id": "p0158",
+     "vai_tro": "trang thành viên: áo đỏ trên tháp"
+    },
+    {
+     "id": "p0156",
+     "vai_tro": "trang thành viên: tựa lan can"
+    }
+   ],
+   "du_phong": [
+    "p0155"
+   ],
+   "can_xac_nhan": [
+    "trong nhóm có ai hát được không? Câu \"không ai biết hát\" chưa có gì chứng minh"
+   ],
+   "canh_bao": [
+    "Mặt bạn bè rõ nét",
+    "p0011: có bảng chữ tôn giáo trên thân cây ở góc trái, nên cắt khỏi khung bìa"
+   ],
+   "id": "AG-05"
+  },
+  {
+   "ten": "Vào đầm sen chụp mặt, về toàn chụp nón",
+   "loai": "carousel",
+   "khoanh_khac": [
+    "K11"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 5,
+    "khac": 4
+   },
    "y_chinh": "Định chụp kỷ niệm giữa đầm sen mà lá sen với nón lá cứ giành chỗ khuôn mặt.",
-   "cam_xuc": "bật cười", "cau_mo": "Tìm giúp mình mấy đứa bạn trong hình.",
-   "anh": [{"id": "p0121", "vai_tro": "mở đầu: lá sen che đúng mặt"}, {"id": "p0114", "vai_tro": "ý định ban đầu: chụp đủ mặt"}, {"id": "p0116", "vai_tro": "nón lá thế chỗ khuôn mặt"}, {"id": "p0123", "vai_tro": "thuyền khuất sau lá"}, {"id": "p0118", "vai_tro": "kết: hai cái nón, nửa nụ cười"}],
-   "du_phong": ["p0120", "p0111"], "can_xac_nhan": [], "canh_bao": ["Số điện thoại trên thân thuyền (rõ ở p0121, p0120; soát cả p0116, p0118, p0123): phải che", "Có người chèo thuyền và khách lạ trên thuyền khác"]},
-  {"ten": "Thanh pin của một chuyến đi hai ngày", "loai": "video", "khoanh_khac": ["K01", "K03", "K07", "K08", "K14"],
-   "diem": {"dung_luot": 4, "cam_xuc": 5, "rieng": 4, "du_anh": 5, "khac": 3},
+   "cam_xuc": "bật cười",
+   "cau_mo": "Tìm giúp mình mấy đứa bạn trong hình.",
+   "anh": [
+    {
+     "id": "p0121",
+     "vai_tro": "mở đầu: lá sen che đúng mặt"
+    },
+    {
+     "id": "p0114",
+     "vai_tro": "ý định ban đầu: chụp đủ mặt"
+    },
+    {
+     "id": "p0116",
+     "vai_tro": "nón lá thế chỗ khuôn mặt"
+    },
+    {
+     "id": "p0123",
+     "vai_tro": "thuyền khuất sau lá"
+    },
+    {
+     "id": "p0118",
+     "vai_tro": "kết: hai cái nón, nửa nụ cười"
+    }
+   ],
+   "du_phong": [
+    "p0120",
+    "p0111"
+   ],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "Số điện thoại trên thân thuyền (rõ ở p0121, p0120; soát cả p0116, p0118, p0123): phải che",
+    "Có người chèo thuyền và khách lạ trên thuyền khác"
+   ],
+   "id": "AG-06"
+  },
+  {
+   "ten": "Thanh pin của một chuyến đi hai ngày",
+   "loai": "video",
+   "khoanh_khac": [
+    "K01",
+    "K03",
+    "K07",
+    "K08",
+    "K14"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 5,
+    "rieng": 4,
+    "du_anh": 5,
+    "khac": 3
+   },
    "y_chinh": "Thanh pin tụt dần theo giờ chụp thật, gặp nồi lẩu thì sạc lại, tới đỉnh tháp thì cạn.",
-   "cam_xuc": "cười, thấy mình trong đó", "cau_mo": "Pin người: theo dõi trực tiếp hai ngày.",
-   "anh": [{"id": "p0005", "vai_tro": "mở đầu: mặt đẫm mồ hôi, gần 10 giờ sáng"}, {"id": "v0002", "vai_tro": "khúc ngắn leo bậc đá, tránh sạp hàng và người lạ"}, {"id": "v0015", "vai_tro": "vài giây níu nhau xuống dốc"}, {"id": "p0082", "vai_tro": "sạc: mâm lẩu"}, {"id": "p0095", "vai_tro": "tối: ngủ gật trên sàn gỗ"}, {"id": "p0159", "vai_tro": "kết: pin 1% trên tháp"}],
-   "du_phong": ["p0038"], "can_xac_nhan": [], "canh_bao": ["Mặt bạn bè rõ nét", "v0002: đoạn qua sạp hàng và nhà dân phải cắt"]},
-  {"ten": "21 giây, 7 tấm tự chụp, một người bạn hết kiên nhẫn", "loai": "carousel", "khoanh_khac": ["K05"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 4, "du_anh": 5, "khac": 4},
+   "cam_xuc": "cười, thấy mình trong đó",
+   "cau_mo": "Pin người: theo dõi trực tiếp hai ngày.",
+   "anh": [
+    {
+     "id": "p0005",
+     "vai_tro": "mở đầu: mặt đẫm mồ hôi, gần 10 giờ sáng"
+    },
+    {
+     "id": "v0002",
+     "vai_tro": "khúc ngắn leo bậc đá, tránh sạp hàng và người lạ"
+    },
+    {
+     "id": "v0015",
+     "vai_tro": "vài giây níu nhau xuống dốc"
+    },
+    {
+     "id": "p0082",
+     "vai_tro": "sạc: mâm lẩu"
+    },
+    {
+     "id": "p0095",
+     "vai_tro": "tối: ngủ gật trên sàn gỗ"
+    },
+    {
+     "id": "p0159",
+     "vai_tro": "kết: pin 1% trên tháp"
+    }
+   ],
+   "du_phong": [
+    "p0038"
+   ],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "Mặt bạn bè rõ nét",
+    "v0002: đoạn qua sạp hàng và nhà dân phải cắt"
+   ],
+   "id": "AG-07"
+  },
+  {
+   "ten": "21 giây, 7 tấm tự chụp, một người bạn hết kiên nhẫn",
+   "loai": "carousel",
+   "khoanh_khac": [
+    "K05"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 5,
+    "khac": 4
+   },
    "y_chinh": "Người cầm máy cười không đổi, người ngồi sau đổi dáng qua từng tấm.",
-   "cam_xuc": "bật cười", "cau_mo": "Nhìn mặt người phía sau, đừng nhìn mình.",
-   "anh": [{"id": "p0036", "vai_tro": "mở đầu: ngón tay lên môi, liếc nghi ngờ"}, {"id": "p0031", "vai_tro": "bắt đầu"}, {"id": "p0033", "vai_tro": "quay đầu liếc"}, {"id": "p0035", "vai_tro": "nhìn máy"}, {"id": "p0038", "vai_tro": "mỉm cười chiều lòng"}, {"id": "p0041", "vai_tro": "khoanh tay quay đi"}, {"id": "p0042", "vai_tro": "kết: nhìn ra xa"}],
-   "du_phong": [], "can_xac_nhan": [], "canh_bao": ["Mặt hai người rõ nét"]},
-  {"ten": "Cùng một chỗ đứng, cách nhau 4 tiếng", "loai": "thu-nghiem", "khoanh_khac": ["K04", "K06"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 4, "du_anh": 4, "khac": 5},
+   "cam_xuc": "bật cười",
+   "cau_mo": "Nhìn mặt người phía sau, đừng nhìn mình.",
+   "anh": [
+    {
+     "id": "p0036",
+     "vai_tro": "mở đầu: ngón tay lên môi, liếc nghi ngờ"
+    },
+    {
+     "id": "p0031",
+     "vai_tro": "bắt đầu"
+    },
+    {
+     "id": "p0033",
+     "vai_tro": "quay đầu liếc"
+    },
+    {
+     "id": "p0035",
+     "vai_tro": "nhìn máy"
+    },
+    {
+     "id": "p0038",
+     "vai_tro": "mỉm cười chiều lòng"
+    },
+    {
+     "id": "p0041",
+     "vai_tro": "khoanh tay quay đi"
+    },
+    {
+     "id": "p0042",
+     "vai_tro": "kết: nhìn ra xa"
+    }
+   ],
+   "du_phong": [],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "Mặt hai người rõ nét"
+   ],
+   "id": "AG-08"
+  },
+  {
+   "ten": "Cùng một chỗ đứng, cách nhau 4 tiếng",
+   "loai": "thu-nghiem",
+   "khoanh_khac": [
+    "K04",
+    "K06"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 4,
+    "khac": 5
+   },
    "y_chinh": "Cùng con kênh, cùng khoảnh đất trắng: buổi trưa mây bông, buổi chiều mưa kéo tới. Làm kiểu vuốt hoặc chuyển mờ.",
-   "cam_xuc": "lặng, trầm trồ", "cau_mo": "Vẫn chỗ đó, chỉ có trời đổi ý.",
-   "anh": [{"id": "p0017", "vai_tro": "mở đầu: 12 giờ trưa, dùng Live Photo, căn trùng khung với tấm sau"}, {"id": "p0071", "vai_tro": "hơn 4 giờ chiều, mưa kéo tới, dùng Live Photo"}],
-   "du_phong": ["p0018"], "can_xac_nhan": ["đây là núi nào, nhìn xuống vùng nào?"], "canh_bao": []},
-  {"ten": "13:03, cả bàn nhìn một chú chim non", "loai": "mot-anh", "khoanh_khac": ["K12"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 4, "du_anh": 3, "khac": 5},
+   "cam_xuc": "lặng, trầm trồ",
+   "cau_mo": "Vẫn chỗ đó, chỉ có trời đổi ý.",
+   "anh": [
+    {
+     "id": "p0017",
+     "vai_tro": "mở đầu: 12 giờ trưa, dùng Live Photo, căn trùng khung với tấm sau"
+    },
+    {
+     "id": "p0071",
+     "vai_tro": "hơn 4 giờ chiều, mưa kéo tới, dùng Live Photo"
+    }
+   ],
+   "du_phong": [
+    "p0018"
+   ],
+   "can_xac_nhan": [
+    "đây là núi nào, nhìn xuống vùng nào?"
+   ],
+   "canh_bao": [],
+   "id": "AG-09"
+  },
+  {
+   "ten": "13:03, cả bàn nhìn một chú chim non",
+   "loai": "mot-anh",
+   "khoanh_khac": [
+    "K12"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 3,
+    "khac": 5
+   },
    "y_chinh": "Một chú chim non ướt nhẹp được đỡ bằng khăn giấy, khoảng dịu nhất của chuyến đi.",
-   "cam_xuc": "thương, lặng", "cau_mo": "13 giờ 03, cả bàn tự nhiên nói nhỏ lại.",
-   "anh": [{"id": "p0128", "vai_tro": "ảnh duy nhất"}],
-   "du_phong": ["p0126", "p0125"], "can_xac_nhan": ["chim ở đâu ra, sau đó ra sao? Chưa biết thì chưa đăng", "cả bàn có nói nhỏ lại thật không? Câu mở đang là nháp"], "canh_bao": ["Phía sau có người ngồi, mờ; chủ kênh xem có người lạ không"]},
-  {"ten": "Tạo dáng sâu lắng được đúng 21 giây", "loai": "carousel", "khoanh_khac": ["K14"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 4, "du_anh": 4, "khac": 4},
+   "cam_xuc": "thương, lặng",
+   "cau_mo": "13 giờ 03, cả bàn tự nhiên nói nhỏ lại.",
+   "anh": [
+    {
+     "id": "p0128",
+     "vai_tro": "ảnh duy nhất"
+    }
+   ],
+   "du_phong": [
+    "p0126",
+    "p0125"
+   ],
+   "can_xac_nhan": [
+    "chim ở đâu ra, sau đó ra sao? Chưa biết thì chưa đăng",
+    "cả bàn có nói nhỏ lại thật không? Câu mở đang là nháp"
+   ],
+   "canh_bao": [
+    "Phía sau có người ngồi, mờ; chủ kênh xem có người lạ không"
+   ],
+   "id": "AG-10"
+  },
+  {
+   "ten": "Tạo dáng sâu lắng được đúng 21 giây",
+   "loai": "carousel",
+   "khoanh_khac": [
+    "K14"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 4,
+    "khac": 4
+   },
    "y_chinh": "Đang ngước trời suy tư thì một mái đầu lọt vào khung, kèm hậu trường của mấy tấm trông rất nghệ.",
-   "cam_xuc": "cười", "cau_mo": "Đang suy nghĩ về cuộc đời thì…",
-   "anh": [{"id": "p0157", "vai_tro": "mở đầu: mái đầu lọt vào"}, {"id": "p0153", "vai_tro": "hậu trường"}, {"id": "p0155", "vai_tro": "nhìn xa"}, {"id": "p0158", "vai_tro": "người tiếp theo cũng sâu lắng"}, {"id": "p0156", "vai_tro": "kết: nhìn thẳng máy"}],
-   "du_phong": [], "can_xac_nhan": [], "canh_bao": ["Mặt bạn bè rõ nét"]},
-  {"ten": "Hai người cùng nghĩ: một người, một chú chó", "loai": "thu-nghiem", "khoanh_khac": ["K07"],
-   "diem": {"dung_luot": 3, "cam_xuc": 4, "rieng": 4, "du_anh": 3, "khac": 4},
+   "cam_xuc": "cười",
+   "cau_mo": "Đang suy nghĩ về cuộc đời thì…",
+   "anh": [
+    {
+     "id": "p0157",
+     "vai_tro": "mở đầu: mái đầu lọt vào"
+    },
+    {
+     "id": "p0153",
+     "vai_tro": "hậu trường"
+    },
+    {
+     "id": "p0155",
+     "vai_tro": "nhìn xa"
+    },
+    {
+     "id": "p0158",
+     "vai_tro": "người tiếp theo cũng sâu lắng"
+    },
+    {
+     "id": "p0156",
+     "vai_tro": "kết: nhìn thẳng máy"
+    }
+   ],
+   "du_phong": [],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "Mặt bạn bè rõ nét"
+   ],
+   "id": "AG-11"
+  },
+  {
+   "ten": "Hai người cùng nghĩ: một người, một chú chó",
+   "loai": "thu-nghiem",
+   "khoanh_khac": [
+    "K07"
+   ],
+   "diem": {
+    "dung_luot": 3,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 3,
+    "khac": 4
+   },
    "y_chinh": "Bạn đan tay trầm tư, chú chó ngồi ngay phía sau cũng cúi đầu nghĩ ngợi.",
-   "cam_xuc": "buồn cười nhẹ", "cau_mo": "Họp kín, chưa ra quyết định.",
-   "anh": [{"id": "v0083", "vai_tro": "chỉ lấy vài giây có cả bạn đan tay và chú chó; clip tối, mờ"}],
-   "du_phong": [], "can_xac_nhan": [], "canh_bao": ["Mặt bạn rõ nét; góc xa bên phải hình như có người lạ, nên cắt khung"]},
-  {"ten": "Trên mặt nước, càng lúc càng nhanh", "loai": "video", "khoanh_khac": ["K10", "K11", "K13"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 3, "du_anh": 4, "khac": 4},
+   "cam_xuc": "buồn cười nhẹ",
+   "cau_mo": "Họp kín, chưa ra quyết định.",
+   "anh": [
+    {
+     "id": "v0083",
+     "vai_tro": "chỉ lấy vài giây có cả bạn đan tay và chú chó; clip tối, mờ"
+    }
+   ],
+   "du_phong": [],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "Mặt bạn rõ nét; góc xa bên phải hình như có người lạ, nên cắt khung"
+   ],
+   "id": "AG-12"
+  },
+  {
+   "ten": "Trên mặt nước, càng lúc càng nhanh",
+   "loai": "video",
+   "khoanh_khac": [
+    "K10",
+    "K11",
+    "K13"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 3,
+    "du_anh": 4,
+    "khac": 4
+   },
    "y_chinh": "Từ trôi chậm qua hoa giấy, cầu tre tới phóng vù qua hành lang rừng.",
-   "cam_xuc": "đã mắt, muốn đi", "cau_mo": "Khúc đầu chill. Khúc sau giữ mũ.",
-   "anh": [{"id": "v0109", "vai_tro": "mở đầu: khúc qua giàn hoa giấy và cầu tre"}, {"id": "v0102", "vai_tro": "khúc ngước lên tổ chim"}, {"id": "p0110", "vai_tro": "nhịp nghỉ: búp sen"}, {"id": "v0147", "vai_tro": "cắt vài khúc phóng nhanh trong hành lang cây; che hoặc cắt số điện thoại"}, {"id": "p0144", "vai_tro": "kết: cả nhóm, dùng Live Photo"}],
-   "du_phong": ["p0141"], "can_xac_nhan": ["tên khu rừng này?"], "canh_bao": ["v0147: số điện thoại trên mũi thuyền hiện gần như suốt clip, phải cắt khung hoặc che", "v0102, v0147: có người lạ trên thuyền khác ở xa"]},
-  {"ten": "Khoảng bình yên cuối cùng của mâm lẩu", "loai": "mot-anh", "khoanh_khac": ["K07"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 3, "du_anh": 3, "khac": 5},
+   "cam_xuc": "đã mắt, muốn đi",
+   "cau_mo": "Khúc đầu chill. Khúc sau giữ mũ.",
+   "anh": [
+    {
+     "id": "v0109",
+     "vai_tro": "mở đầu: khúc qua giàn hoa giấy và cầu tre"
+    },
+    {
+     "id": "v0102",
+     "vai_tro": "khúc ngước lên tổ chim"
+    },
+    {
+     "id": "p0110",
+     "vai_tro": "nhịp nghỉ: búp sen"
+    },
+    {
+     "id": "v0147",
+     "vai_tro": "cắt vài khúc phóng nhanh trong hành lang cây; che hoặc cắt số điện thoại"
+    },
+    {
+     "id": "p0144",
+     "vai_tro": "kết: cả nhóm, dùng Live Photo"
+    }
+   ],
+   "du_phong": [
+    "p0141"
+   ],
+   "can_xac_nhan": [
+    "tên khu rừng này?"
+   ],
+   "canh_bao": [
+    "v0147: số điện thoại trên mũi thuyền hiện gần như suốt clip, phải cắt khung hoặc che",
+    "v0102, v0147: có người lạ trên thuyền khác ở xa"
+   ],
+   "id": "AG-13"
+  },
+  {
+   "ten": "Khoảng bình yên cuối cùng của mâm lẩu",
+   "loai": "mot-anh",
+   "khoanh_khac": [
+    "K07"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 3,
+    "du_anh": 3,
+    "khac": 5
+   },
    "y_chinh": "Mâm đầy màu, bếp còn trống, mọi thứ sắp bắt đầu.",
-   "cam_xuc": "thèm", "cau_mo": "Nhìn lần cuối đi.",
-   "anh": [{"id": "p0082", "vai_tro": "ảnh duy nhất; có thể cắt cận chi tiết"}],
-   "du_phong": ["p0080"], "can_xac_nhan": ["tên món lẩu và đĩa cuốn?", "ăn ở quán nào?"], "canh_bao": []},
-  {"ten": "Sàn gỗ này đã thấy hết: 13:00, 17:10, 20:01", "loai": "carousel", "khoanh_khac": ["K05", "K06", "K08"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 4, "du_anh": 4, "khac": 4},
+   "cam_xuc": "thèm",
+   "cau_mo": "Nhìn lần cuối đi.",
+   "anh": [
+    {
+     "id": "p0082",
+     "vai_tro": "ảnh duy nhất; có thể cắt cận chi tiết"
+    }
+   ],
+   "du_phong": [
+    "p0080"
+   ],
+   "can_xac_nhan": [
+    "tên món lẩu và đĩa cuốn?",
+    "ăn ở quán nào?"
+   ],
+   "canh_bao": [],
+   "id": "AG-14"
+  },
+  {
+   "ten": "Sàn gỗ này đã thấy hết: 13:00, 17:10, 20:01",
+   "loai": "carousel",
+   "khoanh_khac": [
+    "K05",
+    "K06",
+    "K08"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 4,
+    "khac": 4
+   },
    "y_chinh": "Một chỗ ngồi, ba tâm trạng: cười toe, ngồi làm người mẫu, rồi ngủ gật.",
-   "cam_xuc": "cười", "cau_mo": "20 giờ 01, hết năng lượng.",
-   "anh": [{"id": "p0095", "vai_tro": "mở đầu: ngủ gật"}, {"id": "p0036", "vai_tro": "13:00: còn tỉnh"}, {"id": "p0073", "vai_tro": "17:10: dáng người mẫu"}],
-   "du_phong": ["p0035"], "can_xac_nhan": ["ba tấm có đúng cùng một sàn gỗ không, nhất là tấm 17:10?"], "canh_bao": ["Mặt bạn bè rõ nét; p0095 có người ngồi lấp ló ở mép trái"]},
-  {"ten": "Búp sen này không cần nắng", "loai": "mot-anh", "khoanh_khac": ["K11"],
-   "diem": {"dung_luot": 4, "cam_xuc": 4, "rieng": 2, "du_anh": 5, "khac": 4},
+   "cam_xuc": "cười",
+   "cau_mo": "20 giờ 01, hết năng lượng.",
+   "anh": [
+    {
+     "id": "p0095",
+     "vai_tro": "mở đầu: ngủ gật"
+    },
+    {
+     "id": "p0036",
+     "vai_tro": "13:00: còn tỉnh"
+    },
+    {
+     "id": "p0073",
+     "vai_tro": "17:10: dáng người mẫu"
+    }
+   ],
+   "du_phong": [
+    "p0035"
+   ],
+   "can_xac_nhan": [
+    "ba tấm có đúng cùng một sàn gỗ không, nhất là tấm 17:10?"
+   ],
+   "canh_bao": [
+    "Mặt bạn bè rõ nét; p0095 có người ngồi lấp ló ở mép trái"
+   ],
+   "id": "AG-15"
+  },
+  {
+   "ten": "Búp sen này không cần nắng",
+   "loai": "mot-anh",
+   "khoanh_khac": [
+    "K11"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 2,
+    "du_anh": 5,
+    "khac": 4
+   },
    "y_chinh": "Búp sen hồng nổi trên nền trời xám, phía xa còn một chấm hồng nữa.",
-   "cam_xuc": "lặng, muốn lưu", "cau_mo": "Trời xám, em vẫn hồng.",
-   "anh": [{"id": "p0110", "vai_tro": "ảnh duy nhất"}],
-   "du_phong": [], "can_xac_nhan": [], "canh_bao": []}
+   "cam_xuc": "lặng, muốn lưu",
+   "cau_mo": "Trời xám, em vẫn hồng.",
+   "anh": [
+    {
+     "id": "p0110",
+     "vai_tro": "ảnh duy nhất"
+    }
+   ],
+   "du_phong": [],
+   "can_xac_nhan": [],
+   "canh_bao": [],
+   "id": "AG-16"
+  }
  ],
- "yeu_thich_bo": {}}
+ "yeu_thich_bo": {}
+}
