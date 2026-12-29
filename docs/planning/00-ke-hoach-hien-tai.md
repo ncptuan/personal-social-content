@@ -57,3 +57,9 @@ Bản chi tiết, chia 6 chặng: [05](05-plan-thuc-hien.md#6-các-chặng).
 - Nếu muốn thử Gemini: dùng API trả theo lượng, so trên cùng 50 ảnh rồi quyết. Không gửi ảnh cá nhân qua gói API miễn phí, vì Google dùng dữ liệu gói đó để cải thiện sản phẩm.
 
 Chưa biết: chỉnh ảnh bằng code đẹp tới đâu so với chỉnh tay. Bước 2 trả lời câu này; nếu chưa đạt thì đổi công cụ (ví dụ darktable, hoặc preset Lightroom) trước khi đi tiếp.
+
+## Tiến độ 29/12/2026
+
+- Workflow 1 đã chạy thật với chuyến An Giang; plan 14 bài đã duyệt.
+- Workflow 2 làm được bài toàn ảnh, tự chạy sau mỗi lần merge. Cách dùng: `working-space/tools/auto/readme.md`.
+- Còn chờ: chủ kênh chọn kiểu màu (tạm dùng `phim-dam`); phần dựng video bằng Remotion, xem [08](08-thu-vien-ngoai.md).

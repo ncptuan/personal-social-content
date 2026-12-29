@@ -27,5 +27,17 @@
   "revise": {
     "skill": "trip-plan", "max_turns": 80,
     "task": "Sửa {TRIP}/plan.json theo đúng ý chủ kênh ở cuối lời giao việc. Chỉ sửa điều được nêu, còn lại giữ nguyên. Ảnh ở {ANH}/previews/, mô tả ảnh ở {TRIP}/catalog.jsonl."
+  },
+  "write": {
+    "skill": "post-write", "max_turns": 60,
+    "task": "Làm bài {NN} theo {TRIP}/contents/{NN}/brief.md: viết {TRIP}/contents/{NN}/post.json. Ảnh ở {ANH}/previews/, mô tả ảnh ở {TRIP}/catalog.jsonl."
+  },
+  "polish": {
+    "skill": "post-review", "max_turns": 60,
+    "task": "Soát bài {NN} vừa dựng xong. Ảnh đã dựng: {ANH}/out/{NN}/bang.jpg và 01.jpg, 02.jpg… Sửa thẳng vào {TRIP}/contents/{NN}/post.json nếu cần. Đề bài: {TRIP}/contents/{NN}/brief.md."
+  },
+  "fix": {
+    "skill": "post-write", "max_turns": 60,
+    "task": "Sửa {TRIP}/contents/{NN}/post.json theo đúng ý chủ kênh ở cuối lời giao việc. Chỉ sửa điều được nêu. Ảnh đã dựng của bản hiện tại: {ANH}/out/{NN}/, ảnh nguồn: {ANH}/previews/."
   }
 }

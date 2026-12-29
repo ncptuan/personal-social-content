@@ -1,5 +1,7 @@
 {
   "_note": "`claude.rieng` đổi model hoặc mức suy nghĩ cho riêng một bước (tên bước ở steps.json). `uu_tien`: chuyến nào được làm nội dung trước, ví dụ [\"da-lat-2026\"].",
+  "_mau": "Kiểu màu của kênh: phim-dam, phong-su hoặc nang-gat. Xem thử: uv run --script working-space/tools/photo/make_post.py <chuyến> --thu <mã ảnh>…",
+  "mau": "phim-dam",
   "uu_tien": [],
   "claude": {
     "model": "claude-sonnet-5-6",
@@ -7,7 +9,8 @@
     "rieng": {
       "ideas": {"model": "claude-opus-5-6"},
       "score": {"model": "claude-opus-5-6"},
-      "review": {"model": "claude-opus-5-6"}
+      "review": {"model": "claude-opus-5-6"},
+      "write": {"model": "claude-opus-5-6"}
     }
   }
 }

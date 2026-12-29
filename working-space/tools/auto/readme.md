@@ -37,3 +37,12 @@ uv run --no-project --with pytest,pillow,pyyaml python -m pytest -q tests       
 ## File
 
 `steps.json` lời giao việc · `config.json` model từng bước · `run_step.py` mở một phiên Claude · `checks.py` phép kiểm sau mỗi bước · `stage1.py` cả workflow 1 · `plan_files.py` plan.json → bảng và brief · `repo.py` git và PR · `rescue.py` cứu phần dở · `select_episode.py`, `set_status.py` đọc và đổi trạng thái trong bảng (cho workflow 2) · `fake_claude.py` Claude giả · `probe_shell.py` thử quyền và việc giấu khoá · `../photo/ingest.py` nhập ảnh · `../photo/plan_page.py` trang xem.
+
+## Workflow 2: Làm nội dung
+
+- **Tự chạy** khi một Pull Request từ nhánh `auto/…` được merge: merge plan thì làm bài ⬜ đầu tiên, merge một bài thì làm bài kế. Mỗi lần một bài. Đóng PR mà không merge thì không chạy gì.
+- **Chạy tay:** Actions > 2. Làm nội dung > gõ mã bài, và ô "Ý muốn sửa" nếu muốn sửa bài đã có.
+- **Các bước:** `stage2.py pick` → `fetch` (ảnh gốc từ R2) → `make` (Claude viết `post.json` → code dựng → Claude soát ảnh đã dựng → code dựng lại) → `share` (R2 `out/<chuyến>/<mã>.zip`).
+- **Xem bài:** `sh working-space/tools/ci/r2.sh bai an-giang AG-01`
+- **Đổi màu cả kênh:** `mau` trong `config.json`, rồi chạy lại bài. Không tốn Claude cho phần đã viết.
+- **Chưa làm:** video, bài thử nghiệm, bài có clip. `pick` bỏ qua chúng, trạng thái vẫn ⬜.

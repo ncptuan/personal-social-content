@@ -10,7 +10,7 @@ from pathlib import Path
 
 import checks
 from plan_files import load, save, trip_dir
-from run_step import StepFailed, prompt
+from run_step import WORK, StepFailed, prompt
 
 seen: dict[str, int] = {}
 
@@ -52,6 +52,16 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
         save(folder / "plan.json", {"noi_dung": rows, "yeu_thich_bo": {p["id"]: "giả" for p in checks.photos(root, ident) if p["fav"] and p["id"] not in used}})
     elif step == "review":
         (folder / "review.md").write_text("# Chạy khô\n\n## Đã kiểm\n", encoding="utf-8")
+    elif step == "write":
+        item = next(c for c in load(folder / "plan.json")["noi_dung"] if c["id"] == part)
+        save(folder / f"contents/{part}/post.json", {"ten": item["ten"], "slides": [{"anh": a["id"], "kieu": "vien" if n % 2 else "cat", "tam": [.5, .4], "chu": "" if broken else f"Chữ giả {n}", "nhan": "giây 0", "mo_ta": "giả"}
+             for n, a in enumerate(item["anh"])], "chu_thich": {"instagram": "giả", "facebook": "giả", "tiktok": "giả"}, "hashtag": ["#thu", "#giả"], "nhac": ""})
+    elif step == "polish":
+        assert (WORK / ident / "out" / part / "bang.jpg").is_file(), "phải dựng xong mới soát"
+    elif step == "fix":
+        data = load(folder / f"contents/{part}/post.json")
+        data["slides"][0]["chu"] = "Chữ đã sửa"
+        save(folder / f"contents/{part}/post.json", data)
     elif step == "revise":
         data = load(folder / "plan.json")
         data["noi_dung"][0]["trang_thai"] = "bo"

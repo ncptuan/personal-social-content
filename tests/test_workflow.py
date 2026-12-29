@@ -221,3 +221,45 @@ def test_workflow_dung_yaml_va_r2_dung_du_an():
     buoc = next(s for s in yaml.safe_load((GOC / ".github/workflows/1-phan-tich.yml").read_text())["jobs"]["phan-tich"]["steps"] if s.get("name") == "Phân tích")
     assert not [k for k in buoc["env"] if k.startswith("R2_")]
     assert "personal-social-content/r2.env" in (GOC / T / "ci/r2.sh").read_text() and "ai-media-content" not in (GOC / T / "ci/r2.sh").read_text()
+
+
+def lam(root, viec, *a, **env):
+    r = subprocess.run([sys.executable, "-B", f"{T}/auto/stage2.py", viec, "--no-remote", *a], cwd=root, capture_output=True, text=True, env=os.environ | env)
+    return r.returncode, r.stdout + r.stderr
+
+
+def test_lam_noi_dung_tu_plan_toi_bai(repo, tmp_path):
+    assert chay(repo)[0] == 0
+    git(repo, "checkout", "-q", "main"); git(repo, "merge", "-q", f"dryrun/{CH}-plan")
+    chon = tmp_path / "out.txt"
+    assert lam(repo, "pick", GITHUB_OUTPUT=str(chon))[0] == 0 and "id=DL-01\n" in chon.read_text()
+    ma, ra = lam(repo, "make", "DL-01", "--dry-run", FAKE_BREAK="write")
+    assert ma == 0 and "slide 1 phải có `chu`" in ra and "Merge = duyệt bài" in ra, ra
+    out = Path(os.environ["TRIP_WORK"]) / CH / "out/DL-01"
+    with Image.open(out / "01.jpg") as im:
+        assert im.size == (1080, 1350) and not im.getexif()
+    assert len(list(out.glob("0*.jpg"))) == 3 and "Instagram" in (out / "chu-thich.txt").read_text()
+    assert not git(repo, "status", "--porcelain") and "| ✅ đã duyệt |" in (repo / DIR / "plan.md").read_text()
+    git(repo, "checkout", "-q", "main"); git(repo, "merge", "-q", "dryrun/DL-01")
+    ma, ra = lam(repo, "make", "DL-01", "--dry-run", "--y-sua", "đổi câu mở")          # sửa bài đã merge: không viết lại từ đầu
+    assert ma == 0 and "- write: xong" not in ra and "fix-1: xong" in ra and "Chữ đã sửa" in ra, ra
+    git(repo, "checkout", "-q", "main"); chon.write_text("")
+    lam(repo, "pick", GITHUB_OUTPUT=str(chon)); assert "id=DL-02\n" in chon.read_text()  # merge xong thì tới bài kế
+
+
+def test_bai_video_va_luat_giong(repo):
+    sys.path.insert(0, str(GOC / T / "auto"))
+    import checks
+    assert not checks.can_make({"loai": "video", "anh": [{"id": "v0001"}]}) and not checks.can_make({"loai": "bo-anh", "anh": [{"id": "p0001"}, {"id": "v0002"}]})
+    assert chay(repo)[0] == 0 and lam(repo, "make", "DL-01", "--dry-run")[0] == 0
+    f = repo / DIR / "contents/DL-01/post.json"; p = json.loads(f.read_text())
+    p["chu_thich"]["tiktok"] = "một ngày chữa lành"; p["slides"][1]["anh"] = "p0060"; f.write_text(json.dumps(p))
+    with pytest.raises(checks.NotMet) as loi:
+        checks.post(repo, CH, "DL-01")
+    assert "chữa lành" in str(loi.value) and "không có trong brief" in str(loi.value)
+
+
+def test_workflow_2_chi_chay_khi_merge_nhanh_cua_minh():
+    w = yaml.safe_load((GOC / ".github/workflows/2-lam-noi-dung.yml").read_text())["jobs"]["lam"]
+    assert all(x in w["if"] for x in ("merged", "startsWith", "head.repo.full_name == github.repository"))
+    assert not [k for s in w["steps"] if s.get("name") == "Làm bài" for k in s["env"] if k.startswith("R2_")]

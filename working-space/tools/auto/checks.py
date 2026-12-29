@@ -5,6 +5,7 @@ CHECKS[bước](root, chuyến, phần) không trả gì khi đạt, và ném No
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -210,7 +211,58 @@ def review(root, trip, part=""):
     plan(root, trip)
 
 
-CHECKS = {"look": look, "map": map_, "ideas": ideas, "score": score_, "plan": plan, "review": review, "revise": plan}
+SOFT = re.compile(r"chữa lành|\bchill\b|xinh xinh|xinh xắn|nhẹ nhàng|dịu dàng|bình yên đến lạ|yêu thương|[💕💖💗💓🌸🥰😍✨🎀💞🌷]", re.I)
+MAX_TEXT, MAX_TAG = 90, 32
+
+
+def can_make(item: dict) -> bool:
+    """Workflow 2 bây giờ làm được bài toàn ảnh. Video, bài thử nghiệm và bài có clip thì chưa."""
+    return item.get("loai") in ("carousel", "bo-anh", "mot-anh") and all(a["id"].startswith("p") for a in item["anh"])
+
+
+def post(root, trip, part=""):
+    folder, bad = trip_dir(root, trip), []
+    p = read(folder / f"contents/{part}/post.json")
+    item = next(c for c in load(folder / "plan.json")["noi_dung"] if c["id"] == part)
+    allowed = ({a["id"] for a in item["anh"]} | set(item.get("du_phong", []))) - banned(root, trip)
+    bad += need(p, "post.json", ten=str, slides=list, chu_thich=dict, hashtag=list)
+    fail(bad)
+    slides = p["slides"]
+    if item["loai"] == "mot-anh" and len(slides) != 1:
+        bad.append("bài một ảnh phải có đúng 1 slide")
+    if item["loai"] != "mot-anh" and not 3 <= len(slides) <= 10:
+        bad.append("cần từ 3 đến 10 slide")
+    if len({s.get("anh") for s in slides}) != len(slides):
+        bad.append("một ảnh xuất hiện ở hai slide")
+    for n, s in enumerate(slides, 1):
+        w = f"slide {n}"
+        bad += need(s, w, anh=str, mo_ta=str)
+        if s.get("anh") not in allowed:
+            bad.append(f"{w}: ảnh {s.get('anh')} không có trong brief (kể cả dự bị) hoặc đã bị loại")
+        if s.get("kieu") not in ("cat", "vien"):
+            bad.append(f"{w}: `kieu` phải là cat hoặc vien")
+        if s.get("vi_tri", "duoi") not in ("tren", "duoi"):
+            bad.append(f"{w}: `vi_tri` phải là tren hoặc duoi")
+        if len(s.get("chu") or "") > MAX_TEXT or len(s.get("nhan") or "") > MAX_TAG:
+            bad.append(f"{w}: `chu` tối đa {MAX_TEXT} ký tự, `nhan` tối đa {MAX_TAG}")
+        boxes = [("tam", 2, [s["tam"]] if s.get("tam") else []), ("che", 4, s.get("che") or [])]
+        for key, size, rows in boxes:
+            if not all(isinstance(r, list) and len(r) == size and all(isinstance(v, (int, float)) and 0 <= v <= 1 for v in r) for r in rows):
+                bad.append(f"{w}: `{key}` cần {size} số từ 0 đến 1")
+        if any(isinstance(r, list) and len(r) == 4 and not (r[2] > 0 and r[3] > 0) for r in s.get("che") or []):
+            bad.append(f"{w}: ô `che` phải có rộng và cao lớn hơn 0")
+    if not (slides[0].get("chu") or "").strip():
+        bad.append("slide 1 phải có `chu`: đó là câu làm người ta dừng tay")
+    bad += need(p["chu_thich"], "chu_thich", instagram=str, facebook=str, tiktok=str)
+    if not 2 <= len(p["hashtag"]) <= 6 or not all(isinstance(h, str) and re.fullmatch(r"#\w+", h) for h in p["hashtag"]):
+        bad.append("`hashtag` cần 2 đến 6 thẻ, dạng #chuvietlien")
+    words = " ".join([p["ten"], *(f"{s.get('chu') or ''} {s.get('nhan') or ''}" for s in slides), *map(str, p["chu_thich"].values())])
+    if soft := sorted({m[0].lower() for m in SOFT.finditer(words)}):
+        bad.append(f"phạm luật giọng (phần 5 luật kênh): {', '.join(soft)}")
+    fail(bad)
+
+
+CHECKS = {"write": post, "polish": post, "fix": post, "look": look, "map": map_, "ideas": ideas, "score": score_, "plan": plan, "review": review, "revise": plan}
 
 
 def merge_catalog(root: Path, trip: str) -> None:
