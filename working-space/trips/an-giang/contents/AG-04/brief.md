@@ -8,8 +8,11 @@
 
 ## Thứ tự ảnh
 
-1. `v0015` clip chính, giữ gần nguyên, cắt khúc giữa chỉ có đường trống
-2. `v0014` khúc đầu: hai người khoác tay đi xuống, chỉ lấy vài giây
+1. `v0015` cả bài là clip này: hai người khoác tay, rồi ba người níu nhau cười; cắt khúc giữa chỉ có đường trống
+
+## Ảnh dự bị
+
+- `v0014`
 
 ## Cần bạn xác nhận
 
@@ -18,4 +21,4 @@
 ## Lưu ý
 
 - Mặt bạn bè rõ nét
-- v0014: nếu lấy khúc khác thì tránh bảng tên đường và nhà dân
+- v0014 (dự bị): tránh khúc có bảng tên đường và nhà dân

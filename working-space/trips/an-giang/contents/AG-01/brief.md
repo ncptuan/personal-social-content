@@ -1,6 +1,6 @@
 # AG-01 – 36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim
 
-**Ý chính:** Bảy người trên một chiếc thuyền đang chạy, mỗi tấm một kiểu mặt, tới lúc ghép được trái tim thì có một ngón tay chen vào.
+**Ý chính:** Sáu người bạn trên một chiếc thuyền, mỗi tấm một kiểu mặt; giây cuối trái tim ghép xong thì có một ngón tay chen vào.
 **Cảm xúc để lại:** cười, muốn gửi cho nhóm bạn
 **Định dạng:** Carousel kể chuyện
 **Câu mở (nháp):** Chỉ cần một tấm đàng hoàng thôi mà.
@@ -8,19 +8,18 @@
 
 ## Thứ tự ảnh
 
-1. `p0145` mở đầu: trái tim bị chọc
-2. `p0129` bắt đầu đếm giây
-3. `p0132` gần đẹp
+1. `p0144` mở đầu: há miệng, ngón tay chỉ vào, trái tim chưa kịp thành; sóng trắng phía sau
+2. `p0129` quay lại giây đầu tiên, bắt đầu đếm
+3. `p0132` áo đỏ giơ tay che mất mặt người ngồi sau
 4. `p0134` phồng má, lọt nửa mặt
 5. `p0135` chu miệng
-6. `p0137` há miệng, nghiêng đầu
-7. `p0140` tấm nghiêm túc hiếm hoi
-8. `p0141` bắt đầu ghép tim, thuyền tăng tốc
-9. `p0144` kết: cười há miệng, chỉ tay vào tim
+6. `p0140` một người nghiêm, mấy người kia cười
+7. `p0141` hai người bắt đầu ghép tim, thuyền tăng tốc
+8. `p0145` kết, giây 36: trái tim thành hình, kèm một ngón tay
 
 ## Ảnh dự bị
 
-- `p0131`
+- `p0137`
 - `p0139`
 
 ## Lưu ý

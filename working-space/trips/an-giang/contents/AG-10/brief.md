@@ -1,9 +1,9 @@
-# AG-10 – 13:03, cả bàn nhìn một chú chim non
+# AG-10 – 13:03, một chú chim non trong khăn giấy
 
-**Ý chính:** Một chú chim non ướt nhẹp được đỡ bằng khăn giấy, khoảng dịu nhất của chuyến đi.
+**Ý chính:** Một chú chim non ướt nhẹp, nhắm mắt, được đỡ bằng khăn giấy; khoảng lặng giữa một chuyến đi toàn tiếng cười.
 **Cảm xúc để lại:** thương, lặng
 **Định dạng:** Một ảnh, một câu
-**Câu mở (nháp):** 13 giờ 03, cả bàn tự nhiên nói nhỏ lại.
+**Câu mở (nháp):** 13 giờ 03, trên bàn có thêm một vị khách.
 **Điểm:** 20/25 (dung_luot 4, cam_xuc 4, rieng 4, du_anh 3, khac 5)
 
 ## Thứ tự ảnh
@@ -18,8 +18,8 @@
 ## Cần bạn xác nhận
 
 - chim ở đâu ra, sau đó ra sao? Chưa biết thì chưa đăng
-- cả bàn có nói nhỏ lại thật không? Câu mở đang là nháp
 
 ## Lưu ý
 
+- Chim trông rất yếu, người xem dễ xót và sẽ hỏi; không viết giọng đùa
 - Phía sau có người ngồi, mờ; chủ kênh xem có người lạ không

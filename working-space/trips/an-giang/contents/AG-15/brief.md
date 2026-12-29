@@ -1,25 +1,20 @@
-# AG-15 – Sàn gỗ này đã thấy hết: 13:00, 17:10, 20:01
+# AG-15 – 20:01, một người ngủ, một người canh
 
-**Ý chính:** Một chỗ ngồi, ba tâm trạng: cười toe, ngồi làm người mẫu, rồi ngủ gật.
+**Ý chính:** Mới 8 giờ tối, người ngồi cạnh đã chống cằm nhắm mắt, người cầm máy nhìn thẳng vào ống kính, hết biết nói gì.
 **Cảm xúc để lại:** cười
-**Định dạng:** Carousel kể chuyện
-**Câu mở (nháp):** 20 giờ 01, hết năng lượng.
-**Điểm:** 20/25 (dung_luot 4, cam_xuc 4, rieng 4, du_anh 4, khac 4)
+**Định dạng:** Một ảnh, một câu
+**Câu mở (nháp):** Mới có 20 giờ 01 thôi đó.
+**Điểm:** 19/25 (dung_luot 4, cam_xuc 4, rieng 4, du_anh 3, khac 4)
 
 ## Thứ tự ảnh
 
-1. `p0095` mở đầu: ngủ gật
-2. `p0036` 13:00: còn tỉnh
-3. `p0073` 17:10: dáng người mẫu
-
-## Ảnh dự bị
-
-- `p0035`
+1. `p0095` ảnh duy nhất
 
 ## Cần bạn xác nhận
 
-- ba tấm có đúng cùng một sàn gỗ không, nhất là tấm 17:10?
+- bạn ngồi cạnh ngủ gật thật hay chỉ nhắm mắt? Bạn có chịu cho đăng không?
 
 ## Lưu ý
 
-- Mặt bạn bè rõ nét; p0095 có người ngồi lấp ló ở mép trái
+- Mặt hai người rõ nét
+- Có người ngồi lấp ló ở mép trái: nên cắt khung

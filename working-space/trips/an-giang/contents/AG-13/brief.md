@@ -8,14 +8,14 @@
 
 ## Thứ tự ảnh
 
-1. `v0109` mở đầu: khúc qua giàn hoa giấy và cầu tre
-2. `v0102` khúc ngước lên tổ chim
-3. `p0110` nhịp nghỉ: búp sen
-4. `v0147` cắt vài khúc phóng nhanh trong hành lang cây; che hoặc cắt số điện thoại
-5. `p0144` kết: cả nhóm, dùng Live Photo
+1. `v0109` mở đầu: vào thẳng khúc hoa giấy rồi chui dưới cầu tre, bỏ phần kênh trống
+2. `p0110` nhịp nghỉ: búp sen
+3. `v0147` vài khúc phóng nhanh trong hành lang cây ở nửa sau clip; che hoặc cắt số điện thoại
+4. `p0144` kết: cả nhóm, dùng Live Photo
 
 ## Ảnh dự bị
 
+- `v0102`
 - `p0141`
 
 ## Cần bạn xác nhận
@@ -25,4 +25,5 @@
 ## Lưu ý
 
 - v0147: số điện thoại trên mũi thuyền hiện gần như suốt clip, phải cắt khung hoặc che
-- v0102, v0147: có người lạ trên thuyền khác ở xa
+- v0109, v0147 quay ngang: thử cắt dọc trước khi dựng
+- v0147 và v0102 (dự bị): có người lạ ở xa

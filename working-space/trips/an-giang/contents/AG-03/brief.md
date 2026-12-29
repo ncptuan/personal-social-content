@@ -9,14 +9,14 @@
 ## Thứ tự ảnh
 
 1. `p0159` mở đầu: gục trên lan can tháp
-2. `p0011` mũ nằm dưới đất giữa nhóm nghỉ chân
-3. `p0114` vô đầm sen
-4. `p0129` đi thuyền cùng cả nhóm
+2. `p0011` mũ nằm ngửa dưới đất giữa nhóm nghỉ chân
+3. `p0111` vô đầm sen
+4. `p0129` đi thuyền cùng cả nhóm; là tấm kết nếu không dùng p0160
 5. `p0160` kết: cầm cơ bi-a (chỉ dùng khi chủ kênh xác nhận thuộc chuyến này)
 
 ## Ảnh dự bị
 
-- `p0148`
+- `p0114`
 
 ## Cần bạn xác nhận
 
@@ -27,4 +27,3 @@
 
 - Mặt bạn bè rõ nét
 - Nhãn hiệu trên mũ hiện rõ
-- p0148 (dự bị) có số điện thoại trên mũi thuyền, phải che
