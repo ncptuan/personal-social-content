@@ -1,0 +1,11 @@
+{
+ "id": "an-giang",
+ "dry_run": false,
+ "done": {
+  "write": {
+   "turns": 24,
+   "secs": 70
+  }
+ },
+ "failed": {}
+}
