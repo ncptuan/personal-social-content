@@ -1,6 +1,6 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.11"
+# requires-python = "==3.12.*"
 # dependencies = ["pillow==11.3.0", "pillow-heif==1.1.0", "numpy==2.2.6"]
 # ///
 """Lượt A: nhập ảnh và clip của một chuyến. Đo từng ảnh, làm bản xem 1600px, gom ảnh gần giống, xếp bảng 25 ô.
