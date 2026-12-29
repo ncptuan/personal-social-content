@@ -22,6 +22,10 @@
   "ideas-chuyen": {
    "turns": 28,
    "secs": 108
+  },
+  "ideas-rieng": {
+   "turns": 20,
+   "secs": 85
   }
  },
  "failed": {}
