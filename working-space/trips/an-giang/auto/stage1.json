@@ -19,6 +19,10 @@
   "ideas-dep": {
    "turns": 35,
    "secs": 111
+  },
+  "ideas-vui": {
+   "turns": 39,
+   "secs": 139
   }
  },
  "failed": {}
