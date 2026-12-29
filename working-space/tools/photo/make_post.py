@@ -1,6 +1,6 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.11"
+# requires-python = "==3.12.*"
 # dependencies = ["pillow==11.3.0", "pillow-heif==1.1.0", "numpy==2.2.6"]
 # ///
 """Dựng ảnh đăng của một bài từ post.json: che chỗ riêng tư, chỉnh màu, cắt khung, đặt chữ. Không gọi AI.
@@ -9,6 +9,7 @@
     uv run --script make_post.py an-giang --thu p0144 …     so ảnh gốc với mọi kiểu màu: $TRIP_WORK/<chuyến>/out/mau.html
 
 Ảnh nguồn: bản gốc ở $TRIP_WORK/<chuyến>/goc/, không có thì dùng bản xem ở previews/. Kiểu màu của kênh: `mau` trong auto/config.json.
+Ghim Python 3.12: numpy 2.2 chạy trên Python 3.14 (bản có sẵn ở máy GitHub) từng làm ảnh tối còn một phần tư.
 Người trong ảnh chỉ được chỉnh sáng và màu, không đụng tới mặt hay dáng.
 """
 from __future__ import annotations
@@ -61,7 +62,7 @@ def hide(im: Image.Image, boxes: list) -> Image.Image:
 
 
 def luma(a: np.ndarray) -> np.ndarray:
-    return a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722   # không dùng phép nhân ma trận: ảnh dựng trên GitHub từng ra tối
+    return a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722
 
 
 def grade(im: Image.Image, name: str) -> Image.Image:

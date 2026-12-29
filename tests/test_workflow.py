@@ -278,5 +278,10 @@ im = m.open_photo(w, "p0001"); base = np.asarray(im.convert("L")).mean()
 for n in m.LOOKS:
     got = np.asarray(m.grade(im, n).convert("L")).mean(); print(n, base, got, m.tone(im, n)[1]); assert abs(got - base) < 30
 '''
-    r = subprocess.run(["uv", "run", "--no-project", "--with", "pillow==11.3.0", "--with", "pillow-heif==1.1.0", "--with", "numpy==2.2.6", "python", "-c", code], capture_output=True, text=True)
+    r = subprocess.run(["uv", "run", "--python", "3.12", "--no-project", "--with", "pillow==11.3.0", "--with", "pillow-heif==1.1.0", "--with", "numpy==2.2.6", "python", "-c", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+def test_script_anh_ghim_phien_ban_python():
+    for f in (GOC / T / "photo").glob("*.py"):
+        assert '# requires-python = "==3.12.*"' in f.read_text(), f.name

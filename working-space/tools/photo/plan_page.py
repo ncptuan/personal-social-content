@@ -1,6 +1,6 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.11"
+# requires-python = "==3.12.*"
 # dependencies = ["pillow==11.3.0"]
 # ///
 """Trang xem plan tổng: một file HTML có sẵn ảnh nhỏ bên trong, mở được trên điện thoại.
