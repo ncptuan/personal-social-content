@@ -6,19 +6,26 @@
 
 | ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Ảnh | Status | Link |
 |---|---|---|---|---|---|---|---|---|
-| AG-01 | 1 | 23 | 36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim | Carousel kể chuyện | Thuyền phóng nhanh, cả nhóm tự chụp | 8 | ⬜ chưa làm | [brief](contents/AG-01/brief.md) |
-| AG-04 | 2 | 21 | Xuống dốc: khoác tay một hồi thành ba người níu nhau | Video dọc | Đi bộ xuống đường dốc | 1 | ⬜ chưa làm | [brief](contents/AG-04/brief.md) |
-| AG-03 | 3 | 23 | Một người, một cái mũ hồng, hai ngày xuống sức | Carousel kể chuyện | Coi bản đồ, nghỉ chân dưới bụi tre, Len giữa đầm sen, Thuyền phóng nhanh, cả nhóm tự chụp, Ngắm rừng từ trên tháp, Đánh bi-a (không rõ giờ) | 4 | ⬜ chưa làm | [brief](contents/AG-03/brief.md) |
-| AG-15 | 4 | 19 | 20:01, một người ngủ, một người canh | Một ảnh, một câu | Buổi tối nằm dài, hát với loa nhỏ | 1 | ⬜ chưa làm | [brief](contents/AG-15/brief.md) |
-| AG-09 | 5 | 21 | Cùng một chỗ đứng, cách nhau 4 tiếng | Thử nghiệm | Nhìn đồng bằng từ trên cao, Mây mưa kéo tới | 2 | ⬜ chưa làm | [brief](contents/AG-09/brief.md) |
-| AG-08 | 6 | 21 | 21 giây, 7 tấm tự chụp, người phía sau đổi dáng liên tục | Video dọc | Tự chụp trên sàn gỗ | 7 | ⬜ chưa làm | [brief](contents/AG-08/brief.md) |
-| AG-05 | 7 | 22 | Bìa album của nhóm nhạc chưa có bài nào | Bộ ảnh một ý | Coi bản đồ, nghỉ chân dưới bụi tre, Mây mưa kéo tới, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ⬜ chưa làm | [brief](contents/AG-05/brief.md) |
-| AG-06 | 8 | 21 | Vào đầm sen chụp mặt, về toàn chụp nón | Carousel kể chuyện | Len giữa đầm sen | 4 | ⬜ chưa làm | [brief](contents/AG-06/brief.md) |
-| AG-02 | 9 | 22 | Liên hoan phim quay hỏng | Video dọc | Leo bậc đá buổi sáng, Đi bộ xuống đường dốc, Buổi tối nằm dài, hát với loa nhỏ | 4 | ⬜ chưa làm | [brief](contents/AG-02/brief.md) |
-| AG-14 | 10 | 19 | Khoảng bình yên cuối cùng của mâm lẩu | Một ảnh, một câu | Lẩu và xiên nướng | 1 | ⬜ chưa làm | [brief](contents/AG-14/brief.md) |
-| AG-13 | 11 | 19 | Trên mặt nước, càng lúc càng nhanh | Video dọc | Lên thuyền vào kênh rừng, Len giữa đầm sen, Thuyền phóng nhanh, cả nhóm tự chụp | 4 | ⬜ chưa làm | [brief](contents/AG-13/brief.md) |
-| AG-10 | 12 | 20 | 13:03, một chú chim non trong khăn giấy | Một ảnh, một câu | Chim non trên khăn giấy | 1 | ⬜ chưa làm | [brief](contents/AG-10/brief.md) |
-| AG-07 | 13 | 21 | Thanh pin của một chuyến đi hai ngày | Video dọc | Leo bậc đá buổi sáng, Đi bộ xuống đường dốc, Lẩu và xiên nướng, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ⏸ tạm hoãn | [brief](contents/AG-07/brief.md) |
-| AG-16 | 14 | 19 | Trời xám, chụp sen vẫn được | Một ảnh, một câu | Len giữa đầm sen | 1 | ⬜ chưa làm | [brief](contents/AG-16/brief.md) |
-| AG-11 | 15 | 20 | Tạo dáng sâu lắng được đúng 21 giây | Carousel kể chuyện | Ngắm rừng từ trên tháp | 5 | ❌ bỏ | [brief](contents/AG-11/brief.md) |
-| AG-12 | 16 | 18 | Hai người cùng nghĩ: một người, một chú chó | Thử nghiệm | Lẩu và xiên nướng | 1 | ❌ bỏ | [brief](contents/AG-12/brief.md) |
+| AG-03 | 1 | 23 | Cảnh thì đủ, pin thì hết | Carousel kể chuyện | Ngắm rừng từ trên tháp, Thuyền phóng nhanh, cả nhóm tự chụp | 3 | ⬜ chưa làm | [brief](contents/AG-03/brief.md) |
+| AG-09 | 2 | 21 | Cùng một chỗ đứng, cách nhau 4 tiếng | Thử nghiệm | Nhìn đồng bằng từ trên cao, Mây mưa kéo tới | 2 | ⬜ chưa làm | [brief](contents/AG-09/brief.md) |
+| AG-13 | 3 | 20 | Tám phút ngồi mũi thuyền số 07 | Video dọc | Thuyền phóng nhanh, cả nhóm tự chụp | 1 | ⬜ chưa làm | [brief](contents/AG-13/brief.md) |
+| AG-14 | 4 | 19 | 17:40, đủ hết, trừ lửa | Một ảnh, một câu | Lẩu và xiên nướng | 1 | ⬜ chưa làm | [brief](contents/AG-14/brief.md) |
+| AG-17 | 5 | 19 | Chui qua cầu tre | Video dọc | Lên thuyền vào kênh rừng | 1 | ⬜ chưa làm | [brief](contents/AG-17/brief.md) |
+| AG-18 | 6 | 17 | Khách không mời, ngồi rất lịch sự | Thử nghiệm | Lẩu và xiên nướng | 2 | ⬜ chưa làm | [brief](contents/AG-18/brief.md) |
+| AG-10 | 7 | 21 | Trên ngọn cây và trong bàn tay | Video dọc | Lên thuyền vào kênh rừng, Chim non trên khăn giấy | 3 | ⬜ chưa làm | [brief](contents/AG-10/brief.md) |
+| AG-19 | 8 | 19 | Hôm trước cầm bịch nước, hôm sau cầm gậy | Thử nghiệm | Đeo ba lô đi xuống sáng hôm sau, Đi bộ xuống đường dốc | 2 | ⬜ chưa làm | [brief](contents/AG-19/brief.md) |
+| AG-20 | 9 | 18 | Hết bậc chưa? Chưa. | Video dọc | Leo bậc đá buổi sáng | 2 | ⬜ chưa làm | [brief](contents/AG-20/brief.md) |
+| AG-21 | 10 | 17 | Bản tin thời tiết hai ngày, phát từ Nhà Của Mây | Carousel kể chuyện | Mây mưa kéo tới, Nhìn đồng bằng từ trên cao, Đeo ba lô đi xuống sáng hôm sau, Len giữa đầm sen | 4 | ⬜ chưa làm | [brief](contents/AG-21/brief.md) |
+| AG-22 | 11 | 21 | Bản đồ nói 4 phút | Video dọc | Coi bản đồ, nghỉ chân dưới bụi tre, Đi bộ xuống đường dốc | 3 | ⬜ chưa làm | [brief](contents/AG-22/brief.md) |
+| AG-23 | 12 | 18 | Hôm qua trên núi nhìn xuống, hôm nay giữa rừng nhìn ra | Thử nghiệm | Ngắm rừng từ trên tháp, Nhìn đồng bằng từ trên cao | 2 | ⬜ chưa làm | [brief](contents/AG-23/brief.md) |
+| AG-02 | 13 | 18 | Phim tài liệu Núi Cấm, bản không cắt | Video dọc | Đi bộ xuống đường dốc, Leo bậc đá buổi sáng, Nhìn đồng bằng từ trên cao | 3 | ⬜ chưa làm | [brief](contents/AG-02/brief.md) |
+| AG-16 | 14 | 20 | Búp sen với đám lá rách | Một ảnh, một câu | Len giữa đầm sen | 1 | ⬜ chưa làm | [brief](contents/AG-16/brief.md) |
+| AG-01 | 15 | 23 | 36 giây tìm một tấm cả nhóm đều đẹp, rồi có người chọc vô trái tim | Carousel kể chuyện | Thuyền phóng nhanh, cả nhóm tự chụp | 8 | ❌ bỏ | [brief](contents/AG-01/brief.md) |
+| AG-04 | 16 | 21 | Xuống dốc: khoác tay một hồi thành ba người níu nhau | Video dọc | Đi bộ xuống đường dốc | 1 | ❌ bỏ | [brief](contents/AG-04/brief.md) |
+| AG-15 | 17 | 19 | 20:01, một người ngủ, một người canh | Một ảnh, một câu | Buổi tối nằm dài, hát với loa nhỏ | 1 | ❌ bỏ | [brief](contents/AG-15/brief.md) |
+| AG-08 | 18 | 21 | 21 giây, 7 tấm tự chụp, người phía sau đổi dáng liên tục | Video dọc | Tự chụp trên sàn gỗ | 7 | ❌ bỏ | [brief](contents/AG-08/brief.md) |
+| AG-05 | 19 | 22 | Bìa album của nhóm nhạc chưa có bài nào | Bộ ảnh một ý | Coi bản đồ, nghỉ chân dưới bụi tre, Mây mưa kéo tới, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ❌ bỏ | [brief](contents/AG-05/brief.md) |
+| AG-06 | 20 | 21 | Vào đầm sen chụp mặt, về toàn chụp nón | Carousel kể chuyện | Len giữa đầm sen | 4 | ❌ bỏ | [brief](contents/AG-06/brief.md) |
+| AG-07 | 21 | 21 | Thanh pin của một chuyến đi hai ngày | Video dọc | Leo bậc đá buổi sáng, Đi bộ xuống đường dốc, Lẩu và xiên nướng, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ❌ bỏ | [brief](contents/AG-07/brief.md) |
+| AG-11 | 22 | 20 | Tạo dáng sâu lắng được đúng 21 giây | Carousel kể chuyện | Ngắm rừng từ trên tháp | 5 | ❌ bỏ | [brief](contents/AG-11/brief.md) |
+| AG-12 | 23 | 18 | Hai người cùng nghĩ: một người, một chú chó | Thử nghiệm | Lẩu và xiên nướng | 1 | ❌ bỏ | [brief](contents/AG-12/brief.md) |

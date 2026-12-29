@@ -160,7 +160,8 @@
    "can_xac_nhan": [],
    "canh_bao": [
     "v0109: quay ngang, thử cắt dọc trước khi dựng"
-   ]
+   ],
+   "id": "AG-17"
   },
   {
    "ten": "Khách không mời, ngồi rất lịch sự",
@@ -194,7 +195,8 @@
    "canh_bao": [
     "v0083: tối, hơi mờ; khúc giữa có mặt bạn, phải cắt; giây cắt ước từ lưới khung, kiểm lại khi dựng",
     "Không viết là chó xin ăn"
-   ]
+   ],
+   "id": "AG-18"
   },
   {
    "ten": "Trên ngọn cây và trong bàn tay",
@@ -270,7 +272,8 @@
    ],
    "canh_bao": [
     "Chỉ có hai clip: dựng thật ngắn"
-   ]
+   ],
+   "id": "AG-19"
   },
   {
    "ten": "Hết bậc chưa? Chưa.",
@@ -304,7 +307,8 @@
    "canh_bao": [
     "v0002: nhiều khúc có mặt và sạp hàng, phải cắt; giây cắt ước từ lưới khung, kiểm lại khi dựng",
     "v0001: có người lạ nhỏ ở xa, nhìn từ sau"
-   ]
+   ],
+   "id": "AG-20"
   },
   {
    "ten": "Bản tin thời tiết hai ngày, phát từ Nhà Của Mây",
@@ -347,7 +351,8 @@
    "can_xac_nhan": [],
    "canh_bao": [
     "Đăng cách xa bài cách nhau 4 tiếng vì chung ảnh p0071"
-   ]
+   ],
+   "id": "AG-21"
   },
   {
    "ten": "Bản đồ nói 4 phút",
@@ -388,7 +393,8 @@
    "canh_bao": [
     "p0009: phần bản đồ có vị trí, bắt buộc cắt bỏ",
     "v0014: nhiều khúc có mặt, có nhà dân; giây cắt ước từ lưới khung, kiểm lại khi dựng"
-   ]
+   ],
+   "id": "AG-22"
   },
   {
    "ten": "Hôm qua trên núi nhìn xuống, hôm nay giữa rừng nhìn ra",
@@ -421,7 +427,8 @@
    "can_xac_nhan": [
     "dãy núi nhìn từ tháp có phải Núi Cấm, mảng rừng sẫm trong p0017 có phải Trà Sư? Chưa chắc thì chỉ viết 'núi'"
    ],
-   "canh_bao": []
+   "canh_bao": [],
+   "id": "AG-23"
   },
   {
    "ten": "Phim tài liệu Núi Cấm, bản không cắt",
