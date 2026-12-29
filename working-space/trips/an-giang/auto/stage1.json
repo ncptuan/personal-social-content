@@ -1,0 +1,49 @@
+{
+ "id": "an-giang",
+ "dry_run": false,
+ "done": {
+  "look-01": {
+   "turns": 92,
+   "secs": 192,
+   "anh": "5a17eaf414"
+  },
+  "map": {
+   "turns": 9,
+   "secs": 33
+  },
+  "ideas-dep": {
+   "turns": 30,
+   "secs": 104
+  },
+  "ideas-vui": {
+   "turns": 23,
+   "secs": 104
+  },
+  "ideas-chuyen": {
+   "turns": 28,
+   "secs": 108
+  },
+  "ideas-rieng": {
+   "turns": 20,
+   "secs": 85
+  },
+  "score": {
+   "turns": 56,
+   "secs": 184
+  },
+  "plan": {
+   "turns": 45,
+   "secs": 121
+  },
+  "review": {
+   "turns": 62,
+   "secs": 180
+  },
+  "revise-1": {
+   "turns": 12,
+   "secs": 55,
+   "y": "Trả lời của chủ kênh, coi là sự thật, đưa vào bài và xoá câu hỏi tương ứng khỏi can_xac_nhan: người đội mũ hồng là chủ kênh; các bạn trong ảnh đã đồng ý cho đăng mặt; ngọn núi là Núi Cấm; khu rừng đi thuyền là Rừng Tràm Trà Sư; bữa lẩu ăn tại chỗ trọ là homestay Nhà Của Mây. AG-10: hôm đó đi khu du lịch đúng lúc trời mưa, gặp một chú chim non rơi khỏi tổ, cả nhóm mang theo rồi giao lại cho bảo vệ; giữ bài này, viết lại y_chinh và cau_mo theo chuyện thật đó, giọng tỉnh, không bi lụy. AG-03: bỏ p0160 vì chưa chắc thuộc chuyến này, kết bằng p0129; bài là chủ kênh tự kể nên hợp lý khi tự trào. AG-02: bỏ v0099. Cả plan: đọc lại ten, y_chinh, cam_xuc, cau_mo của mọi bài theo phần 5 luật kênh (không bánh bèo, không nữ tính, không sến), sửa câu nào phạm; nhất là AG-16 (bỏ \"em vẫn hồng\") và AG-13 (bỏ \"chill\"). Giữ nguyên thứ tự và các ảnh khác."
+  }
+ },
+ "failed": {}
+}
