@@ -5,6 +5,10 @@
   "write": {
    "turns": 24,
    "secs": 70
+  },
+  "polish": {
+   "turns": 65,
+   "secs": 151
   }
  },
  "failed": {}

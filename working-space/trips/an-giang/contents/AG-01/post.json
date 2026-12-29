@@ -5,23 +5,21 @@
    "mo_ta": "Sáu người bạn tự chụp trên thuyền đang chạy, sóng trắng phía sau. Người áo khoác xanh há miệng, đưa ngón tay vào giữa hai bàn tay đang định ghép trái tim."},
   {"anh": "p0129", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 0", "chu": "Tấm đầu. Ai cũng tạo dáng xong, còn mình chưa kịp khép miệng.", "che": [],
    "mo_ta": "Sáu người ngồi trên thuyền xanh giữa sông nâu, mấy người giơ tay tạo dáng. Người đội mũ hồng cầm máy, miệng đang mở."},
-  {"anh": "p0132", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 4", "chu": "Mình cười được rồi. Tới lượt áo đỏ lấy tay che người ngồi sau.", "che": [],
+  {"anh": "p0132", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 4", "chu": "Mình cười được rồi. Tới lượt áo đỏ che mặt người ngồi sau.", "che": [],
    "mo_ta": "Người đội mũ hồng cười tươi. Người áo đỏ cúi mặt, gác tay lên mũ, cánh tay che nửa mặt người ngồi phía sau."},
-  {"anh": "p0134", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 6", "chu": "Thuyền sáu người. Vô hình được năm người rưỡi.", "che": [[0.63, 0.025, 0.025, 0.03]],
+  {"anh": "p0134", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 6", "chu": "Thuyền sáu người. Lọt vào hình năm người rưỡi.", "che": [[0.63, 0.025, 0.025, 0.03]],
    "mo_ta": "Người áo khoác xanh bên trái mím môi, chỉ lọt nửa khuôn mặt vào khung. Năm người còn lại ngồi phía sau và bên phải."},
-  {"anh": "p0135", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 11", "chu": "Lần này vô đủ sáu người. Đủ luôn cái miệng.", "che": [],
+  {"anh": "p0135", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 11", "chu": "Lần này đủ sáu người. Kèm một cái miệng chữ O.", "che": [],
    "mo_ta": "Người áo khoác xanh ngả đầu, chu miệng tròn. Người áo đỏ giơ hai ngón tay, phía sau là dãy thuyền xanh đang đậu."},
-  {"anh": "p0140", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 16", "chu": "Mình lại cười. Phía sau có người bận ngó chỗ khác.", "che": [[0.56, 0.0, 0.045, 0.05], [0.56, 0.095, 0.03, 0.035]],
-   "mo_ta": "Thuyền đi qua những cột gỗ. Người đội mũ hồng cười, người áo khoác xanh mặt nghiêm, một người đeo kính ở phía sau quay mặt sang bên."},
-  {"anh": "p0141", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 31", "chu": "Hàng giữa ghép tim. Hàng cuối: một người mất mặt, một người xem điện thoại.", "che": [],
+  {"anh": "p0141", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 31", "chu": "Tim sắp thành. Phía sau: một người mất mặt, một người bận điện thoại.", "che": [],
    "mo_ta": "Thuyền chạy nhanh, nước rẽ trắng hai bên. Hai người ngồi giữa đưa tay ghép trái tim, phía sau một người bị che khuất mặt và một người cầm điện thoại."},
   {"anh": "p0145", "kieu": "vien", "tam": [0.5, 0.5], "vi_tri": "tren", "nhan": "giây 36", "chu": "Đủ sáu mặt, tim thành hình. Dư một ngón tay. Thôi, chốt.", "che": [],
    "mo_ta": "Cả sáu người nhìn vào máy trên thuyền đang chạy. Hai người ghép tay thành trái tim, người áo khoác xanh cười và chọc một ngón tay vào giữa."}
  ],
  "chu_thich": {
   "instagram": "36 giây, sáu người, một chiếc thuyền. Tấm đàng hoàng nhất vẫn dư một ngón tay.",
-  "facebook": "Đi thuyền ở Rừng Tràm Trà Sư, mình cầm máy, tính chụp một tấm cả nhóm cho đàng hoàng. Tấm thì mất nửa cái mặt, tấm thì có người ngó chỗ khác. Tới giây 36 mới đủ sáu mặt, có cả trái tim, và một ngón tay không ai mời. Nhóm bạn ai là người hay phá tấm hình chung?",
-  "tiktok": "Mất 36 giây để có một tấm đủ sáu mặt, và dư một ngón tay."
+  "facebook": "Đi thuyền ở Rừng Tràm Trà Sư, mình cầm máy, tính chụp một tấm cả nhóm cho đàng hoàng. Tấm thì mất nửa cái mặt, tấm thì có người che mặt người khác. Tới giây 36 mới ghép xong trái tim, kèm một ngón tay không ai mời. Nhóm bạn ai là người hay phá tấm hình chung?",
+  "tiktok": "36 giây mới ghép xong một trái tim, và dư một ngón tay."
  },
  "hashtag": ["#angiang", "#rungtramtrasu", "#dichoivoibanthan", "#anhnhom"],
  "nhac": "Nhạc không lời, trống và bass tưng tửng, nhịp vừa, có một nhịp dừng ngay trước tấm cuối"
