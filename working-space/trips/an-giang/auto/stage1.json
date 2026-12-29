@@ -6,6 +6,10 @@
    "turns": 92,
    "secs": 192,
    "anh": "5a17eaf414"
+  },
+  "map": {
+   "turns": 9,
+   "secs": 33
   }
  },
  "failed": {}
