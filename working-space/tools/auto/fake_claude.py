@@ -49,6 +49,8 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
         if broken:
             rows[1]["anh"][0]["id"] = rows[0]["anh"][0]["id"]
         used = {a["id"] for r in rows for a in r["anh"]}
+        old = load(folder / "plan.json")["noi_dung"] if (folder / "plan.json").is_file() else []   # làm lại: bài cũ ở lại, đánh dấu bỏ
+        rows += [c | {"trang_thai": "bo"} for c in old]
         save(folder / "plan.json", {"noi_dung": rows, "yeu_thich_bo": {p["id"]: "giả" for p in checks.photos(root, ident) if p["fav"] and p["id"] not in used}})
     elif step == "review":
         (folder / "review.md").write_text("# Chạy khô\n\n## Đã kiểm\n", encoding="utf-8")

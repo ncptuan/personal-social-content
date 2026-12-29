@@ -285,3 +285,34 @@ for n in m.LOOKS:
 def test_script_anh_ghim_phien_ban_python():
     for f in (GOC / T / "photo").glob("*.py"):
         assert '# requires-python = "==3.12.*"' in f.read_text(), f.name
+
+
+def test_han_che_lo_mat(repo):
+    """Mục 3.1 luật kênh: không mở đầu bằng mặt, mỗi bài tối đa 1 ảnh lộ mặt, tối đa 1/4 số bài."""
+    sys.path.insert(0, str(GOC / T / "auto"))
+    import checks
+    assert chay(repo)[0] == 0
+    f = repo / DIR / "catalog/part-01.json"; goc = json.loads(f.read_text())
+    bai = [[a["id"] for a in c["anh"]] for c in doc(repo, "plan.json")["noi_dung"]]
+    def thu(*mat):
+        f.write_text(json.dumps([r | {"mat_ro": r["id"] in mat} for r in goc]))
+        try:
+            checks.plan(repo, CH)
+        except checks.NotMet as e:
+            return str(e)
+        return ""
+    assert thu() == "" and thu(bai[0][1]) == ""
+    assert "mở đầu" in thu(bai[0][0])
+    assert "2 ảnh lộ mặt" in thu(*bai[0][1:3])
+    assert "2 bài có ảnh lộ mặt" in thu(bai[0][1], bai[1][1])
+
+
+def test_lam_lai_plan_van_nho_loi_chu_kenh(repo):
+    assert chay(repo)[0] == 0
+    git(repo, "checkout", "-q", "main"); assert chay(repo, "--y-sua", "ngọn núi là Núi Cấm")[0] == 0
+    git(repo, "checkout", "-q", "main"); ma, ra = chay(repo, "--redo", "ideas")
+    assert ma == 0 and "- plan: xong" in ra, ra
+    sys.path.insert(0, str(GOC / T / "auto"))
+    import stage1
+    job = stage1.Trip.__new__(stage1.Trip); job.state = doc(repo, "auto/stage1.json")
+    assert "Núi Cấm" in job.told()

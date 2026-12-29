@@ -19,6 +19,7 @@ Bạn là người biên tập khó tính. Đọc mọi file trong `ideas/`, g�
 
 - `vao`: tổng từ 17 và `du_anh` từ 3. `du-bi`: tổng từ 13. Còn lại `bo`.
 - Đích là khoảng 25 ý `vao` cho chuyến 1000 ảnh. **Đây là đích, không phải chỉ tiêu**: chỉ có 14 ý hay thì để 14. Đừng nâng điểm cho đủ số.
+- **Hướng kênh** (mục 1.4 và 3.1 luật kênh): ý sống nhờ nét mặt, dáng chụp, chuyện tự chụp thì `bo`, dù vui. `du_anh` chỉ đếm ảnh không lộ mặt, cộng nhiều nhất 1 ảnh lộ mặt. `dung_luot` chấm trên ảnh mở đầu không lộ mặt.
 - Mỗi ý có `ly_do` một câu, nói thẳng. Ý bị bỏ cũng cần, để chủ kênh biết đã xét.
 
 File ra `ideas.json`: mọi ý thô phải nằm trong `tu` của ít nhất một ý.

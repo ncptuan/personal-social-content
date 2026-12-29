@@ -36,4 +36,6 @@ Bạn là người biên tập ảnh lần đầu xem cuộn phim của chuyến
 - **Không đoán người trong ảnh là ai**, không đoán tên địa điểm. Biển hiệu đọc được thì chép vào `chu_y`.
 - Clip: `co_gi` tả **điều diễn ra** ("thuyền lướt qua đầm sen, máy lia theo"), không chỉ cảnh. Điểm cao cho clip có chuyển động rõ, khoảnh khắc vui, hoặc cảnh mà ảnh không nói được. Bạn không nghe được tiếng; clip có người nói thì ghi "đang nói" vào `chu_y`.
 - Điểm phải trải ra. Cả phần toàn 3 và 4 nghĩa là bạn chưa chọn. Thường chỉ 3–8% ảnh đáng điểm 5.
+- **Kênh ưu tiên phong cảnh, thiên nhiên, trải nghiệm và ít lộ mặt** (mục 1.4 và 3.1 luật kênh). Điểm 5 dành cho cảnh và việc đang làm; ảnh mà cái hay chỉ nằm ở nét mặt hay dáng chụp thì tối đa 3.
+- `mat_ro` quyết định ảnh có được dùng hay không, nên ghi cho đúng: true khi người quen nhìn ra được là ai. Bóng lưng, người quay đi, mũ che hết mặt, người nhỏ xíu trong cảnh là false.
 - Ảnh mờ mà có hồn vẫn được điểm cao; ghi lý do ở `chu_y`.

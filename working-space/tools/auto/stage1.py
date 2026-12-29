@@ -132,6 +132,12 @@ class Trip(Runner):
         plan_files.render(self.root, self.id)
         self.save(why)
 
+    def told(self) -> str:
+        """Điều chủ kênh đã trả lời ở các lần sửa trước, để làm lại plan mà không hỏi lại hay mất sự thật."""
+        said = [v["y"] for k, v in self.state["done"].items() if k.startswith("revise-") and v.get("y")]
+        return ("\n\nChủ kênh đã nói ở các lần trước. Lấy những gì là sự thật về chuyến đi; phần nói về bài, ảnh, thứ tự cũ mà trái luật kênh hiện tại thì theo luật kênh:\n- "
+                + "\n- ".join(said)) if said else ""
+
     def run(self, wish: str) -> str:
         """Trả lý do dừng, hoặc chuỗi rỗng khi làm xong hết."""
         try:
@@ -140,14 +146,14 @@ class Trip(Runner):
             self.do("map", "map")
             self.reached("map")
             for angle, what in checks.ANGLES.items():
-                self.do(f"ideas-{angle}", "ideas", angle, f"Góc nhìn của phiên này: {what}.")
+                self.do(f"ideas-{angle}", "ideas", angle, f"Góc nhìn của phiên này: {what}.{self.told()}")
             self.reached("ideas")
             self.do("score", "score")
             self.reached("score")
-            self.do("plan", "plan")
+            self.do("plan", "plan", note=self.told())
             self.publish("bảng plan")
             self.reached("plan")
-            self.do("review", "review")
+            self.do("review", "review", note=self.told())
             self.publish("bảng plan sau phản biện")
             if wish:
                 n = 1 + sum(k.startswith("revise-") for k in self.state["done"])
@@ -176,7 +182,7 @@ class Trip(Runner):
             live = [c for c in plan["noi_dung"] if c.get("trang_thai") != "bo"]
             count = len(live)
             out += [line for line in table.read_text(encoding="utf-8").replace("](contents/", f"](https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/blob/{self.branch}/{rel}/contents/").splitlines() if line.startswith("|")]
-            if asks := [f"- {c['id']}: {a}" for c in live for a in c.get("can_xac_nhan", [])]:
+            if asks := [f"- {c.get('id') or c.get('ten')}: {a}" for c in live for a in c.get("can_xac_nhan", [])]:
                 out += ["", "**Cần bạn xác nhận:**", *asks]
         out += ["", "**Merge = duyệt plan.** Chưa ưng thì chạy lại workflow với cùng tên chuyến và gõ vào ô \"Ý muốn sửa\". "
                 f"Xem lý do chọn và bỏ: `{rel}/ideas.json`, `{rel}/review.md`."]

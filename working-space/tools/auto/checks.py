@@ -14,9 +14,10 @@ from plan_files import KINDS, load, trip_dir
 SHEETS_PER_PART = 8   # 8 bảng = 200 ảnh mỗi phiên, để phiên không phải mang theo cả nghìn ảnh
 CRITERIA = ("dung_luot", "cam_xuc", "rieng", "du_anh", "khac")
 PASS, SPARE, ENOUGH_PHOTOS = 17, 13, 3
-ANGLES = {"dep": "đẹp nhất; màu sắc và ánh sáng; chi tiết nhỏ",
-          "vui": "buồn cười; con người; kỳ vọng và thực tế",
-          "chuyen": "một ngày theo trình tự; một nơi, nhiều thời điểm; món ăn",
+FACES_PER_POST, FACE_POSTS = 1, 4   # mục 3.1 luật kênh: mỗi bài tối đa 1 ảnh lộ mặt, tối đa 1/4 số bài có ảnh lộ mặt
+ANGLES = {"dep": "phong cảnh và thiên nhiên; màu sắc, ánh sáng, thời tiết; chi tiết nhỏ",
+          "vui": "buồn cười mà không cần thấy mặt ai; kỳ vọng và thực tế; đồ vật, con vật, thời tiết trêu mình",
+          "chuyen": "trải nghiệm: đi, leo, chèo, ăn, dầm mưa; một ngày theo trình tự; một nơi, nhiều thời điểm",
           "rieng": "điều học được; mẹo cho người đi sau; khoảnh khắc mà người khác hay bỏ qua"}
 
 
@@ -61,6 +62,20 @@ def banned(root: Path, trip: str) -> set[str]:
 def known(root: Path, trip: str) -> set[str]:
     """Mã được phép dùng trong ý và plan."""
     return {p["id"] for p in photos(root, trip)} - banned(root, trip)
+
+
+def faces(root: Path, trip: str) -> set[str]:
+    """Ảnh và clip thấy rõ mặt người, theo bước look."""
+    return {r["id"] for part in parts(root, trip) for r in load(trip_dir(root, trip) / f"catalog/part-{part}.json") if r.get("mat_ro")}
+
+
+def too_many_faces(shown: list[str], face: set[str], where: str) -> list[str]:
+    """Mục 3.1 luật kênh, cho một bài. `shown` xếp theo thứ tự xuất hiện."""
+    seen = [i for i in shown if i in face]
+    out = [f"{where}: ảnh mở đầu {shown[0]} lộ mặt. Mở bằng cảnh, bóng lưng hoặc chi tiết"] if seen and seen[0] == shown[0] else []
+    if len(seen) > FACES_PER_POST:
+        out.append(f"{where}: {len(seen)} ảnh lộ mặt ({', '.join(seen)}), tối đa {FACES_PER_POST}")
+    return out
 
 
 def parts(root: Path, trip: str) -> dict[str, list[str]]:
@@ -170,6 +185,7 @@ def plan(root, trip, part=""):
     rows = data.get("noi_dung")
     if not rows:
         raise NotMet("plan.json cần `noi_dung` là danh sách không rỗng")
+    face, with_face = faces(root, trip), []
     lead, use, live = Counter(), Counter(), [r for r in rows if r.get("trang_thai") != "bo"]
     for n, r in enumerate(rows, 1):
         w = r.get("id") or f"nội dung {n}"
@@ -190,6 +206,11 @@ def plan(root, trip, part=""):
         if r in live and shown:
             lead[shown[0]] += 1
             use.update(shown)
+            showing = [a["id"] for a in r["anh"] if isinstance(a, dict) and a.get("id") and not (a.get("ne_mat") is True and a["id"].startswith("v"))]
+            bad += too_many_faces(showing, face, w) if showing else []
+            with_face += [w] if face & set(showing) else []
+    if len(with_face) > (most := -(-len(live) // FACE_POSTS)):
+        bad.append(f"{len(with_face)} bài có ảnh lộ mặt ({', '.join(with_face)}), plan {len(live)} bài chỉ được {most}")
     bad += [f"{i}: làm ảnh mở đầu cho {n} nội dung, chỉ được 1" for i, n in lead.items() if n > 1]
     bad += [f"{i}: dùng ở {n} nội dung, tối đa 2" for i, n in use.items() if n > 2]
     given = [r["id"] for r in rows if r.get("id")]
@@ -251,6 +272,7 @@ def post(root, trip, part=""):
                 bad.append(f"{w}: `{key}` cần {size} số từ 0 đến 1")
         if any(isinstance(r, list) and len(r) == 4 and not (r[2] > 0 and r[3] > 0) for r in s.get("che") or []):
             bad.append(f"{w}: ô `che` phải có rộng và cao lớn hơn 0")
+    bad += too_many_faces([s.get("anh") for s in slides], faces(root, trip), "bài")
     if not (slides[0].get("chu") or "").strip():
         bad.append("slide 1 phải có `chu`: đó là câu làm người ta dừng tay")
     bad += need(p["chu_thich"], "chu_thich", instagram=str, facebook=str, tiktok=str)

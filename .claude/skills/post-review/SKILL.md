@@ -13,6 +13,7 @@ Trả lời, rồi sửa thẳng vào `post.json` (cách ghi các trường: ski
 - **Chữ đè mặt**, đè lên chi tiết chính, khó đọc? Đổi `vi_tri`, `kieu` hoặc rút chữ.
 - **Cắt mất** người, tay, vật là lý do của slide? Đổi `tam` hoặc dùng `vien`.
 - **Riêng tư:** số điện thoại, biển số, giấy tờ còn đọc được? Thêm `che`. Có thuốc lá trong ảnh thì bỏ slide đó.
+- **Lộ mặt:** ảnh nào thấy rõ mặt mà bỏ đi bài vẫn đủ chuyện thì bỏ. Slide 1 không lộ mặt.
 - **Giọng:** câu nào sến, bánh bèo, tả lại ảnh, hoặc cố hài? Viết lại hoặc xoá.
 - **Thật:** câu nào nói điều ảnh và brief không cho biết? Xoá.
 - **Slide thừa:** bỏ đi mà bài không mất gì thì bỏ.

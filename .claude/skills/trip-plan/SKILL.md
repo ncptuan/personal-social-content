@@ -24,6 +24,8 @@ Từ các ý được chọn, viết `plan.json`. Code sẽ đặt mã, làm b�
 
 - **Ảnh:** một ảnh chỉ mở đầu cho một nội dung; dùng tối đa ở 2 nội dung. Carousel, bộ ảnh cần 3–20 ảnh, thường 5–10 là vừa. Video cần 1–30 clip hoặc ảnh. Mã clip (`v…`) đứng chung trong `anh` như ảnh; clip dài thì ghi khúc đáng dùng vào `vai_tro`.
 - Ảnh có `motion` trong catalog là Live Photo: có sẵn 1–4 giây chuyển động. Vẫn ghi mã ảnh; muốn dùng phần chuyển động thì ghi "dùng Live Photo" vào `vai_tro`.
+- **Lộ mặt** (mục 3.1 luật kênh, máy có kiểm): ảnh mở đầu không lộ mặt; mỗi bài tối đa 1 ảnh có `mat_ro`; tối đa một phần tư số bài có ảnh lộ mặt. Clip có `mat_ro` mà chỉ lấy khúc không thấy mặt thì thêm `"ne_mat": true` vào mục đó và ghi khúc giây nào ở `vai_tro`; phải xem lưới khung của clip rồi mới được ghi.
+- **Cảnh và trải nghiệm trước** (mục 1.4): ba bài đầu phải là phong cảnh, thiên nhiên hoặc việc đã làm. Trong ảnh dự bị cũng ưu tiên ảnh không lộ mặt.
 - Ảnh `loai_bo` không được dùng, kể cả ở `du_phong`.
 - **Có clip hay thì dùng clip**, đừng dựng video từ ảnh tĩnh khi chuyến đi đã có chuyển động thật.
 - **Ảnh yêu thích** không dùng thì ghi lý do ở `yeu_thich_bo`.
@@ -37,4 +39,4 @@ Từ các ý được chọn, viết `plan.json`. Code sẽ đặt mã, làm b�
 
 ## Khi `plan.json` đã có
 
-Giữ nguyên `id` của mọi nội dung. **Không xoá dòng nào**: bỏ thì đặt `"trang_thai": "bo"`. Nội dung mới thì không ghi `id`, code sẽ đặt. Khi được giao ý của chủ kênh, làm đúng ý đó và không sửa thêm chỗ khác.
+Giữ nguyên `id` của mọi nội dung. **Không xoá dòng nào**: bỏ thì đặt `"trang_thai": "bo"`. Nội dung mới thì không ghi `id`, code sẽ đặt. Khi làm lại plan từ đầu, bài cũ còn hợp luật và còn hay thì giữ `id` và sửa lại, bài trái luật kênh thì đặt `bo`. Khi được giao ý của chủ kênh, làm đúng ý đó và không sửa thêm chỗ khác.

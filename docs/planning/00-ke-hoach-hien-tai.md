@@ -6,7 +6,7 @@ Ngày: 28/12/2026. **Đọc file này trước**, rồi tới [plan thực hiệ
 
 - **Phi lợi nhuận ở giai đoạn này.** Không tính chuyện tiền; mục tiêu là nội dung đẹp, vui, và nhiều người biết đến kênh.
 - Tư liệu: ảnh và trải nghiệm cá nhân. Chỉ làm từ ảnh, video clip không bắt buộc.
-- Lộ mặt được, miễn là đẹp.
+- **Ưu tiên phong cảnh, thiên nhiên, trải nghiệm; ít lộ mặt** (chốt lại 29/12/2026 sau khi xem AG-01). Bóng lưng thì thoải mái. Giới hạn cụ thể: mục 1.4 và 3.1 của `working-space/rules/channel-rules.md`.
 - Tiếng Việt.
 - AI làm hết sức: phân tích, chọn, chỉnh, dàn trang, viết. **Bạn duyệt một lần ở cuối** rồi tự đăng.
 
