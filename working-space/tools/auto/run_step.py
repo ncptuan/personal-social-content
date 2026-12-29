@@ -68,7 +68,7 @@ def refused(denials: list[dict]) -> list[str]:
     """Công cụ bị chặn quyền. Chỉ lấy tên chương trình, không lấy cả câu lệnh."""
     names = set()
     for d in denials:
-        tool, line = d.get("tool_name", "?"), str((d.get("tool_input") or {}).get("command", ""))
+        tool, line = d.get("tool_name", "?"), str((d.get("tool_input") or {}).get("command", "")).split("<<")[0]   # bỏ nội dung heredoc: log này công khai
         programs = [m[1] for part in re.split(r"&&|\|\||[;|\n]", line) if (m := re.match(r"\s*([a-z][a-z0-9_.-]{0,20})(?=\s|$)", part))]
         names.add(f"{tool}({' '.join(dict.fromkeys(programs))[:60]})" if programs else tool)
     return sorted(names)

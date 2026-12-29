@@ -112,6 +112,32 @@ def test_clip(repo, tmp_path):
     assert p[1]["secs"] == 5.0 and not p[1]["sound"]
 
 
+def test_live_photo_va_anh_bi_loai(repo, tmp_path, monkeypatch):
+    d = tmp_path / "live"
+    for n in range(4):
+        ve(d / f"IMG_{n}.JPG", n, f"2026:11:01 0{6 + n}:00:00")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=10:duration=2", "-metadata", "creation_time=2026-10-31T23:00:00Z", str(d / "IMG_0.MP4")], check=True)
+    monkeypatch.setenv("TRIP_WORK", str(tmp_path / "w3"))
+    assert "4 ảnh và 0 clip (1 Live Photo" in nhap(repo, d)
+    p = json.loads((tmp_path / "w3" / CH / "photos.json").read_text()); live = next(x for x in p["photos"] if "live_of" in x)
+    still = next(x for x in p["photos"] if x["id"] == live["live_of"])
+    assert still["file"] == "IMG_0.JPG" and still["motion"] == live["id"] and live["id"] not in p["sheets"][0] and len(p["sheets"][0]) == 4
+    assert "0 mới" in nhap(repo, d)
+    sys.path.insert(0, str(repo / T / "auto"))
+    import checks
+    f = repo / DIR; (f / "catalog").mkdir(parents=True); shutil.copy(tmp_path / "w3" / CH / "photos.json", f)
+    row = {"co_gi": "x", "diem": 3, "nguoi": False, "mat_ro": False, "tre_em": False, "xem_ky": False, "loai_bo": False}
+    rows = [row | {"id": i} for i in p["sheets"][0]]; rows[1] |= {"loai_bo": True}
+    (f / "catalog/part-01.json").write_text(json.dumps(rows))
+    with pytest.raises(checks.NotMet, match="không dùng"):
+        checks.look(repo, CH, "01")
+    rows[1]["co_gi"] = "không dùng"; (f / "catalog/part-01.json").write_text(json.dumps(rows)); checks.look(repo, CH, "01")
+    (f / "ideas").mkdir(); y = {"ten": "a", "y": "b", "goc": "c", "anh": [rows[1]["id"]]}
+    (f / "ideas/vui.json").write_text(json.dumps([y, y]))
+    with pytest.raises(checks.NotMet, match="đã bị loại"):
+        checks.ideas(repo, CH, "vui")
+
+
 def test_tu_anh_toi_plan_roi_sua_theo_y(repo):
     ma, ra = chay(repo)
     assert ma == 0, ra

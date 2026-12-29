@@ -23,13 +23,15 @@ Từ các ý được chọn, viết `plan.json`. Code sẽ đặt mã, làm b�
 ## Luật
 
 - **Ảnh:** một ảnh chỉ mở đầu cho một nội dung; dùng tối đa ở 2 nội dung. Carousel, bộ ảnh cần 3–20 ảnh, thường 5–10 là vừa. Video cần 1–30 clip hoặc ảnh. Mã clip (`v…`) đứng chung trong `anh` như ảnh; clip dài thì ghi khúc đáng dùng vào `vai_tro`.
+- Ảnh có `motion` trong catalog là Live Photo: có sẵn 1–4 giây chuyển động. Vẫn ghi mã ảnh; muốn dùng phần chuyển động thì ghi "dùng Live Photo" vào `vai_tro`.
+- Ảnh `loai_bo` không được dùng, kể cả ở `du_phong`.
 - **Có clip hay thì dùng clip**, đừng dựng video từ ảnh tĩnh khi chuyến đi đã có chuyển động thật.
 - **Ảnh yêu thích** không dùng thì ghi lý do ở `yeu_thich_bo`.
 - **Thứ tự trong danh sách là thứ tự đăng.** Ba bài đầu là ba bài mạnh nhất. Hai bài liền nhau không cùng loại, không cùng khoảnh khắc.
 - **Cân cả plan.** Với 25 bài, khoảng 9 carousel, 5 bộ ảnh, 4 một ảnh, 5 video, 2 thử nghiệm. Lệch cũng được nếu ảnh của chuyến này đòi vậy.
 - **Mở ảnh lớn** của mọi ảnh mở đầu, và xem các ảnh trong một bài có đi được cùng nhau không: đừng để hai ảnh gần giống đứng cạnh.
 - `clip_ai` chỉ ghi khi chuyển động thêm được gì đó, và **chỉ với ảnh phong cảnh không có người** (mây, nước, sương, khói).
-- `canh_bao`: thấy rõ mặt người lạ hay trẻ em, biển số, số nhà, giấy tờ; thuốc lá, rượu bia (nền tảng hạn chế hiển thị).
+- `canh_bao`: thấy rõ mặt người lạ hay trẻ em, biển số, số nhà, giấy tờ; rượu bia (nền tảng hạn chế hiển thị).
 - `can_xac_nhan`: địa danh, tên quán, chuyện mà ảnh không chứng minh được.
 - Đây là plan, chưa phải bài. Không viết chú thích, hashtag, thông số chỉnh ảnh, nhạc.
 

@@ -21,3 +21,5 @@ File ra là một danh sách:
 
 - `anh`: các ảnh làm nên ý này, ảnh mở đầu đứng trước. Mọi mã phải có trong catalog.
 - Chuyện nào không có trong ảnh hay `notes.txt` thì không dựng lên. Cần chủ kênh kể thêm thì ghi vào `y`: "cần hỏi: …".
+
+Ảnh có `loai_bo` trong catalog: không dùng, không mở, không nhắc tới trong file viết ra.

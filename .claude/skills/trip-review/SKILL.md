@@ -18,3 +18,5 @@ Bạn chưa thấy plan này bao giờ. Hãy là hai người: một người l�
 4. Viết `review.md`: `## Bỏ sót`, `## Nhạt hoặc trùng`, `## Đã sửa gì`, và `## Đã kiểm` (một dòng cho mỗi bài: giữ, sửa hay bỏ, vì sao).
 
 Không khen. Không thấy lỗi thì nói đã xem những gì.
+
+Ảnh có `loai_bo` trong catalog: không dùng, không mở, không nhắc tới trong file viết ra.

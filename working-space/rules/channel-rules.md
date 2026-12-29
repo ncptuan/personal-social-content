@@ -20,7 +20,9 @@
 1. Chủ kênh lên hình được, miễn là đẹp.
 2. Mặt người lạ rõ nét, trẻ em, biển số, số nhà, giấy tờ, vé có tên: luôn ghi vào `canh_bao` để chủ kênh quyết. Không lấy ảnh trẻ em làm ảnh mở đầu.
 3. Không cười trên nỗi khổ hay ngoại hình của người khác. Người bị trêu là chính mình.
-4. Không ghi toạ độ, không nói đang ở đâu theo thời gian thực.
+4. **Không dùng, dù đẹp hay vui tới đâu** (chủ kênh chốt 29/12/2026): ảnh hoặc clip có thuốc lá, bao thuốc, người hút thuốc; người mặc đồ lót; ảnh riêng tư tương tự. Không cắt khung để cứu. Không nhắc hay tả những ảnh này trong bất cứ file nào.
+5. Nhóm bạn trong ảnh chuyến An Giang đều là người lớn.
+6. Không ghi toạ độ, không nói đang ở đâu theo thời gian thực.
 
 ## 4. Không độn
 

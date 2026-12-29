@@ -29,7 +29,7 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
     folder = trip_dir(root, ident)
     ids = [p["id"] for p in checks.photos(root, ident)]
     if step == "look":
-        rows = [{"id": i, "co_gi": "ảnh giả", "diem": 3, "nguoi": False, "mat_ro": False, "tre_em": False, "xem_ky": False} for i in checks.parts(root, ident)[part]]
+        rows = [{"id": i, "co_gi": "ảnh giả", "diem": 3, "nguoi": False, "mat_ro": False, "tre_em": False, "xem_ky": False, "loai_bo": False} for i in checks.parts(root, ident)[part]]
         save(folder / f"catalog/part-{part}.json", rows[1:] if broken else rows)
         (root / "working-space/tools/rac.txt").write_text("một bước không được để lại file này\n")
     elif step == "map":

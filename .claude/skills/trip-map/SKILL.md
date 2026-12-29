@@ -21,3 +21,5 @@ Biến danh sách ảnh thành dòng thời gian của một chuyến đi có th
 - `noi` chỉ ghi khi có trong `notes.txt` hoặc đọc được trên biển hiệu. Không thì để trống.
 - `ke_gi` là chuyện gì đã xảy ra theo ảnh, không phải lời bình.
 - Ảnh không có giờ chụp nằm ở cuối: gom thành một khoảnh khắc riêng.
+
+Ảnh có `loai_bo` trong catalog: không dùng, không mở, không nhắc tới trong file viết ra. Riêng `tu_anh` vẫn được trỏ tới mã của nó khi nó là ảnh đầu của khoảnh khắc.

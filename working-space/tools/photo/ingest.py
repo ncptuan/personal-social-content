@@ -182,13 +182,25 @@ def group(photos: list[dict]) -> None:
             p |= {"group": n, "rank": rank, "of": len(members)}
 
 
+def pair_live(photos: list[dict]) -> None:
+    """Live Photo của iPhone là một ảnh kèm clip tới 4 giây cùng tên. Clip đó gắn vào ảnh (`motion`), không lên bảng riêng."""
+    def stem(p):
+        return str(PurePosixPath(p["file"]).with_suffix("")).lower()
+    for p in photos:
+        p.pop("motion", None), p.pop("live_of", None)
+    still = {stem(p): p for p in photos if "secs" not in p}
+    for v in photos:
+        if v.get("secs", 99) <= 4 and (p := still.get(stem(v))):
+            v["live_of"], p["motion"] = p["id"], v["id"]
+
+
 def sheets(photos: list[dict], work: Path) -> list[list[str]]:
     """Bảng ảnh theo thứ tự mã, không theo giờ: thêm ảnh mới thì các bảng cũ giữ nguyên."""
     out = work / "sheets"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     font, made = ImageFont.load_default(size=19), []
-    ordered = sorted(photos, key=lambda p: int(p["id"][1:]))
+    ordered = sorted((p for p in photos if "live_of" not in p), key=lambda p: int(p["id"][1:]))
     for n in range(0, len(ordered), PER_SHEET):
         part = ordered[n:n + PER_SHEET]
         rows = -(-len(part) // PER_ROW)
@@ -264,6 +276,7 @@ def main() -> int:
     if not photos:
         raise SystemExit("Không mở được ảnh nào")
     group(photos)
+    pair_live(photos)
     made = sheets(photos, work)
     old_file.write_text(dump({"trip": a.trip, "sheets": made, "skipped": skipped, "photos": photos}), encoding="utf-8")
 
@@ -280,7 +293,7 @@ def main() -> int:
         if (work / "notes.txt").is_file():
             r2("put", str(work / "notes.txt"), f"work/{a.trip}/notes.txt")
     broken = sum("không mở được" in s["why"] for s in skipped)
-    text = (f"Đã nhập {sum('secs' not in p for p in photos)} ảnh và {sum('secs' in p for p in photos)} clip, {max(p['group'] for p in photos)} nhóm, {len(made)} bảng, {sum(p['fav'] for p in photos)} ảnh yêu thích, "
+    text = (f"Đã nhập {sum('secs' not in p for p in photos)} ảnh và {sum('secs' in p and 'live_of' not in p for p in photos)} clip ({sum('live_of' in p for p in photos)} Live Photo gắn vào ảnh), {max(p['group'] for p in photos)} nhóm, {len(made)} bảng, {sum(p['fav'] for p in photos)} ảnh yêu thích, "
             f"{'có' if (work / 'notes.txt').is_file() else 'KHÔNG có'} notes.txt" + (f". **{broken} file không mở được**" if broken else ""))
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -27,3 +27,5 @@ File ra `ideas.json`: mọi ý thô phải nằm trong `tu` của ít nhất m�
 {"y": [{"ten": "…", "tu": ["vui-3", "chuyen-1"], "anh": ["p0412", "p0388"], "diem": {"dung_luot": 5, "cam_xuc": 4, "rieng": 5, "du_anh": 4, "khac": 4},
         "quyet": "vao", "ly_do": "chuyện có mở, có kết, và tự trào"}]}
 ```
+
+Ảnh có `loai_bo` trong catalog: không dùng, không mở, không nhắc tới trong file viết ra.

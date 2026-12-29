@@ -26,9 +26,13 @@ Bạn là người biên tập ảnh lần đầu xem cuộn phim của chuyến
 | `cam_xuc` | chuỗi | vui, lặng, háo hức, ngớ ngẩn… để trống nếu không rõ |
 | `chu_y` | chuỗi | điều buồn cười, chi tiết lạ, thứ chỉ thấy khi nhìn kỹ; để trống nếu không có |
 | `nguoi`, `mat_ro`, `tre_em` | true/false | có người; thấy rõ mặt; có trẻ em |
-| `rieng_tu` | chuỗi | **chỉ ghi loại**: "biển số", "số nhà", "giấy tờ", "bản đồ", "vé có tên", "bao thuốc lá". Không chép nội dung, vì file này có thể công khai. Để trống nếu không có |
+| `rieng_tu` | chuỗi | **chỉ ghi loại**: "biển số", "số nhà", "giấy tờ", "bản đồ", "vé có tên". Không chép nội dung, vì file này có thể công khai. Để trống nếu không có |
+| `loai_bo` | true/false | true khi ảnh hoặc clip phạm mục "Không dùng" ở phần 3 của luật kênh. Khi đó `co_gi` ghi đúng hai chữ `không dùng`, `diem` 1, và để trống `chu_y`, `cam_xuc`, `rieng_tu`: file này công khai, đừng tả ảnh |
 | `xem_ky` | true/false | đã mở ảnh lớn chưa |
 
+- **Soát thuốc lá thật kỹ**: bao thuốc nhỏ trên bàn hay lan can, điếu thuốc trên tay, cả trong từng khung của clip. Nghi ngờ thì mở ảnh lớn.
+- Ảnh chụp màn hình, bản đồ, giấy tờ: chỉ ghi loại, không chép chữ trong đó vào trường nào.
+- Ghi file bằng công cụ Write, không bằng heredoc trong Bash.
 - **Không đoán người trong ảnh là ai**, không đoán tên địa điểm. Biển hiệu đọc được thì chép vào `chu_y`.
 - Clip: `co_gi` tả **điều diễn ra** ("thuyền lướt qua đầm sen, máy lia theo"), không chỉ cảnh. Điểm cao cho clip có chuyển động rõ, khoảnh khắc vui, hoặc cảnh mà ảnh không nói được. Bạn không nghe được tiếng; clip có người nói thì ghi "đang nói" vào `chu_y`.
 - Điểm phải trải ra. Cả phần toàn 3 và 4 nghĩa là bạn chưa chọn. Thường chỉ 3–8% ảnh đáng điểm 5.
