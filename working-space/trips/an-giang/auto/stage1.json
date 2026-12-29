@@ -1,0 +1,11 @@
+{
+ "id": "an-giang",
+ "dry_run": false,
+ "done": {
+  "look-01": {
+   "turns": 62,
+   "secs": 160
+  }
+ },
+ "failed": {}
+}
