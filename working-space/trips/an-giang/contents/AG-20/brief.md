@@ -1,4 +1,4 @@
-# AG-20 – Hết bậc chưa? Chưa.
+# AG-20 – Núi Cấm, phần bậc đá
 
 **Ý chính:** Leo Núi Cấm: tưởng hết bậc, qua khúc bằng lại tới bậc.
 **Cảm xúc để lại:** cười, thấy mình trong đó

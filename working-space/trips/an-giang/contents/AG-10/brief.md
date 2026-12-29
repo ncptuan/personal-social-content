@@ -1,16 +1,16 @@
-# AG-10 – Trên ngọn cây và trong bàn tay
+# AG-10 – Đi chơi gặp mưa, nhặt được con chim non
 
 **Ý chính:** Đi khu du lịch đúng lúc trời mưa, gặp một chú chim non rơi khỏi tổ; cả nhóm mang theo rồi giao lại cho bảo vệ.
 **Cảm xúc để lại:** tỉnh, ấm
 **Định dạng:** Video dọc
-**Câu mở (nháp):** Đi chơi gặp mưa, nhặt được một con chim. Đã giao bảo vệ.
+**Câu mở (nháp):** Rơi khỏi tổ, ướt nhẹp. Tụi mình mang theo rồi giao bảo vệ.
 **Điểm:** 21/25 (dung_luot 4, cam_xuc 4, rieng 5, du_anh 3, khac 5)
 
 ## Thứ tự ảnh
 
-1. `v0102` mở đầu: khúc máy ngước lên tán cây đầy tổ chim; chỉ làm cảnh, không nói chim non rơi từ tổ này
-2. `p0127` cận chim trong khăn giấy; cắt khung bỏ người phía sau
-3. `p0125` chim trên tay; cắt khung bỏ người phía sau
+1. `p0127` mở đầu: cận chim trong khăn giấy; cắt khung bỏ người phía sau
+2. `v0102` khúc máy ngước lên tán cây đầy tổ chim, khoảng giây 14 đến 25; chỉ làm cảnh, không nói chim non rơi từ tổ này
+3. `p0125` kết: chim trên tay, kèm chữ đã giao bảo vệ; cắt khung bỏ người phía sau
 
 ## Ảnh dự bị
 

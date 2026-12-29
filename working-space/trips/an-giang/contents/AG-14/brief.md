@@ -10,10 +10,6 @@
 
 1. `p0082` ảnh duy nhất; phóng gần chi tiết nồi lẩu và bếp trống
 
-## Ảnh dự bị
-
-- `p0080`
-
 ## Cần bạn xác nhận
 
 - tên món lẩu và đĩa cuốn?

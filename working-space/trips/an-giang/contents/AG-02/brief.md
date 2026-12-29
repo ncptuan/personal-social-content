@@ -9,7 +9,7 @@
 ## Thứ tự ảnh
 
 1. `v0013` mở đầu: hai giây mặt đường và mũi giày, sống nhờ lời bình
-2. `v0003` chỉ lấy khoảng giây 17–28, ống quần lướt kín máy, không có mặt
+2. `v0003` chỉ lấy khoảng giây 17–20 và 27–29, túi và ống quần lướt sát máy, không có mặt; bỏ khúc quanh giây 23 vì khung hình kém lịch sự
 3. `p0018` cảnh núi mà phim định quay
 
 ## Cần bạn xác nhận

@@ -1,9 +1,9 @@
 # AG-17 – Chui qua cầu tre
 
-**Ý chính:** Một khúc liền: qua giàn hoa giấy, chui gầm cầu tre, ra kênh bèo xanh.
+**Ý chính:** Một khúc liền: lướt qua bụi hoa giấy, chui gầm cầu tre, ra kênh bèo xanh.
 **Cảm xúc để lại:** đã mắt
 **Định dạng:** Video dọc
-**Câu mở (nháp):** Cúi đầu nhẹ. Tới rồi.
+**Câu mở (nháp):** Cầu cao, khỏi cúi đầu.
 **Điểm:** 19/25 (dung_luot 4, cam_xuc 4, rieng 3, du_anh 4, khac 4)
 
 ## Thứ tự ảnh

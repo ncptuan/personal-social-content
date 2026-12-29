@@ -1,6 +1,6 @@
 # AG-18 – Khách không mời, ngồi rất lịch sự
 
-**Ý chính:** Bày mâm lẩu, tối xuống có chú chó vàng ngồi ngay ngắn bên bậc đá, đầu cúi.
+**Ý chính:** Bày mâm lẩu, gần một tiếng sau trời tối, có chú chó vàng ngồi ngay ngắn bên bậc đá, đầu cúi.
 **Cảm xúc để lại:** buồn cười
 **Định dạng:** Thử nghiệm
 **Câu mở (nháp):** Khách này không gọi món. Chỉ ngồi.
@@ -9,7 +9,11 @@
 ## Thứ tự ảnh
 
 1. `v0083` mở đầu: chỉ lấy khoảng giây 0–4 và 17–21, có chó, không có mặt người
-2. `p0082` mâm lẩu lúc 17:40
+2. `p0080` mâm lẩu lúc 17:40, có tay với qua lấy đũa; khác tấm của bài 17:40
+
+## Cần bạn xác nhận
+
+- chó của homestay hay chó ở đâu tới? Nếu là chó nhà thì mình mới là khách, phải đổi tên bài
 
 ## Lưu ý
 

@@ -8,8 +8,8 @@
 
 ## Thứ tự ảnh
 
-1. `v0101` mở đầu: ba lô và cây gậy, vài giây
-2. `v0012` khúc hai người đi trước xách đồ xuống dốc
+1. `v0012` mở đầu, ngày 1: khúc hai người đi trước, bịch nước trên tay, khoảng giây 16 đến 20
+2. `v0101` ngày 2, cú chốt: vẫn ba lô đó, tay cầm gậy
 
 ## Cần bạn xác nhận
 
