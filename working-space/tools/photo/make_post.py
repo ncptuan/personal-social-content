@@ -60,17 +60,31 @@ def hide(im: Image.Image, boxes: list) -> Image.Image:
     return im
 
 
+def luma(a: np.ndarray) -> np.ndarray:
+    return a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722   # không dùng phép nhân ma trận: ảnh dựng trên GitHub từng ra tối
+
+
 def grade(im: Image.Image, name: str) -> Image.Image:
+    """Chỉnh màu, và dừng nếu kết quả tối hay sáng khác hẳn ảnh gốc."""
+    out, stats = tone(im, name)
+    before, after = float(np.asarray(im.convert("L")).mean()), float(np.asarray(out.convert("L")).mean())
+    if not .6 <= (after + 5) / (before + 5) <= 1.7:
+        raise SystemExit(f"Màu {name} ra bất thường: độ sáng {before:.0f} thành {after:.0f}; {stats}")
+    return out
+
+
+def tone(im: Image.Image, name: str) -> tuple[Image.Image, str]:
     k = LOOKS[name]
     a = np.asarray(im, dtype=np.float32) / 255
-    y = a @ np.array([.2126, .7152, .0722], dtype=np.float32)
+    y = luma(a)
     low, high = np.percentile(y[::4, ::4], (.5, 99.5))
     low, high = min(low, .06), max(high, .95)   # chỉ kéo nhẹ: ảnh đêm vẫn là ảnh đêm
+    stats = f"y {y.mean():.3f}..{y.max():.3f}, đen {low:.3f}, trắng {high:.3f}"
     a = np.clip((a - low) / (high - low), 0, 1)
     a = np.clip(a + k["sang_chung"] * 4 * a * (1 - a), 0, 1)
     curve = a * a * (3 - 2 * a)
     a = a + (curve - a) * k["dam"]
-    y = (a @ np.array([.2126, .7152, .0722], dtype=np.float32))[..., None]
+    y = luma(a)[..., None]
     green = np.clip((a[..., 1:2] - np.maximum(a[..., 0:1], a[..., 2:3])) * 6, 0, 1)   # chỉ lá cây, không đụng da
     a = y + (a - y) * (k["mau"] * (1 - green) + k["xanh"] * green)
     a = a + np.array(k["toi"], dtype=np.float32) * (1 - y) ** 2 * 2 + np.array(k["sang"], dtype=np.float32) * y ** 2 * 2
@@ -78,7 +92,7 @@ def grade(im: Image.Image, name: str) -> Image.Image:
     small = np.random.default_rng(7).normal(0, 1, (im.height // 2 + 1, im.width // 2 + 1)).astype(np.float32)
     grain = np.asarray(Image.fromarray(small).resize((im.width, im.height), Image.BICUBIC))[..., None]
     a = a + grain * k["hat"] * (1 - np.abs(2 * y - 1) * .6)
-    return Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
+    return Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)), stats
 
 
 def font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
