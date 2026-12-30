@@ -1,25 +1,17 @@
-# AG-13 – Trên mặt nước, càng lúc càng nhanh
+# AG-13 – Tám phút ngồi mũi thuyền số 07
 
-**Ý chính:** Đi thuyền ở Rừng Tràm Trà Sư: từ trôi chậm qua hoa giấy, cầu tre tới phóng vù qua hành lang rừng.
+**Ý chính:** Thuyền phóng qua Rừng Tràm Trà Sư: mở bằng khúc hai hàng tràm dựng sát hai bên kênh, rồi tua lại từ đoạn kênh rộng.
 **Cảm xúc để lại:** đã mắt, muốn đi
 **Định dạng:** Video dọc
-**Câu mở (nháp):** Khúc đầu trôi chậm. Khúc sau giữ mũ.
-**Điểm:** 19/25 (dung_luot 4, cam_xuc 4, rieng 3, du_anh 4, khac 4)
+**Câu mở (nháp):** Ngồi yên. Rừng tự chạy tới.
+**Điểm:** 20/25 (dung_luot 4, cam_xuc 4, rieng 3, du_anh 5, khac 4)
 
 ## Thứ tự ảnh
 
-1. `v0109` mở đầu: vào thẳng khúc hoa giấy rồi chui dưới cầu tre, bỏ phần kênh trống
-2. `p0110` nhịp nghỉ: búp sen
-3. `v0147` vài khúc phóng nhanh trong hành lang cây ở nửa sau clip; che hoặc cắt số điện thoại
-4. `p0144` kết: cả nhóm, dùng Live Photo
-
-## Ảnh dự bị
-
-- `v0102`
-- `p0141`
+1. `v0147` mở bằng khúc hai hàng tràm, khoảng giây 350 đến 440, rồi tua lại vài khúc theo thứ tự: kênh rộng (đầu clip), bèo (khoảng giây 190 đến 245), nước chuyển nâu
 
 ## Lưu ý
 
-- v0147: số điện thoại trên mũi thuyền hiện gần như suốt clip, phải cắt khung hoặc che
-- v0109, v0147 quay ngang: thử cắt dọc trước khi dựng
-- v0147 và v0102 (dự bị): có người lạ ở xa
+- v0147: số điện thoại trên mũi thuyền hiện gần như suốt clip, bắt buộc cắt khung bỏ
+- v0147: quay ngang, thử cắt dọc trước khi dựng; có người ở thuyền phía xa
+- v0147: quanh giây 136 máy chúc xuống sàn thuyền, bỏ khúc đó; giây ước từ lưới khung, kiểm lại khi dựng
