@@ -6,7 +6,7 @@
 
 | ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Ảnh | Status | Link |
 |---|---|---|---|---|---|---|---|---|
-| AG-03 | 1 | 23 | Cảnh thì đủ, pin thì hết | Carousel kể chuyện | Ngắm rừng từ trên tháp, Thuyền phóng nhanh, cả nhóm tự chụp | 3 | ⬜ chưa làm | [brief](contents/AG-03/brief.md) |
+| AG-03 | 1 | 23 | Cảnh thì đủ, pin thì hết | Carousel kể chuyện | Ngắm rừng từ trên tháp, Thuyền phóng nhanh, cả nhóm tự chụp | 3 | ✅ đã duyệt | [brief](contents/AG-03/brief.md) |
 | AG-09 | 2 | 21 | Cùng một chỗ đứng, cách nhau 4 tiếng | Thử nghiệm | Nhìn đồng bằng từ trên cao, Mây mưa kéo tới | 2 | ⬜ chưa làm | [brief](contents/AG-09/brief.md) |
 | AG-13 | 3 | 20 | Tám phút ngồi mũi thuyền số 07 | Video dọc | Thuyền phóng nhanh, cả nhóm tự chụp | 1 | ⬜ chưa làm | [brief](contents/AG-13/brief.md) |
 | AG-14 | 4 | 19 | 17:40, đủ hết, trừ lửa | Một ảnh, một câu | Lẩu và xiên nướng | 1 | ⬜ chưa làm | [brief](contents/AG-14/brief.md) |
