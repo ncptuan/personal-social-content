@@ -1,6 +1,6 @@
 # Từ plan đã duyệt tới Pull Request có một bài hoàn chỉnh.
-# Chỉ làm BÀI ẢNH và chỉ chạy tay: kênh đã chuyển sang làm video (31/12/2026), dùng workflow 3. Không phải bước trước của workflow 3.
-name: 2. Làm bài ảnh (tạm dừng)
+# Chỉ làm BÀI ẢNH và chỉ chạy tay: kênh ưu tiên video (workflow 3), bài ảnh chỉ làm khi plan có. Không phải bước trước của workflow 3.
+name: 2. Làm bài ảnh
 on:
   workflow_dispatch:
     inputs:

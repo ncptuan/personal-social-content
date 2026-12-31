@@ -13,7 +13,10 @@ Xong thì sửa thẳng vào `video.json` (cách ghi các trường và luật d
    - `HÌNH NHẢY`: đổi chỗ bắt đầu, hoặc bỏ đoạn đó.
    - `CÓ TIẾNG NÓI`: lấy `tieng` từ khoảng yên trong `yen.txt`; không có khoảng nào thì `"tieng": false`. Không ghi `co_loi`.
    - `TRÙNG`: đổi nhạc, đổi khúc.
+   - `TỐI`: kéo `sang`, thêm `khu_nhieu`, rút ngắn, hoặc thay bằng cảnh ngày.
+   - `TIẾNG LẶP`: giữ tiếng ở một cảnh, các cảnh kia `"tieng": false`.
 2. **Riêng tư và luật cấm**, xem từng khung: mặt người nhìn ra được là ai, số điện thoại, biển số, số nhà, giấy tờ, thuốc lá. Mỗi video tối đa một cảnh lộ mặt, và không ở đầu. Nghi ngờ thì đổi khúc.
+   **Tinh thần** (mục 1.6 luật kênh): nhìn cả tờ khung một lượt, có sáng, có sức sống không? Thấy u ám, rợn, buồn thì sửa cảnh, nhạc hoặc câu chữ.
 3. **Hai giây đầu:** đang lướt thì bạn có dừng không? Không thì đổi câu hoặc đổi cảnh.
 4. **Chữ:** đọc kịp không, có bị nền rối nuốt mất, có đè lên thứ đáng xem, có nằm quá thấp? Câu nào thừa, sến, hoặc nói điều hình và brief không cho biết thì xoá.
 5. **Nhịp:** đoạn nào lê thê, đoạn nào không kịp thấy gì? Hai cảnh liền nhau có quá giống nhau?

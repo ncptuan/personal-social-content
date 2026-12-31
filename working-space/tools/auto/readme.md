@@ -4,7 +4,7 @@
 |---|---|---|
 | `1. Phân tích chuyến đi` | Ảnh trên R2 → plan tổng và brief từng nội dung → Pull Request, và trang xem có ảnh trên R2 | Có |
 | `3. Làm video` | Lấy một video `⬜` của plan → kịch bản → dựng → soát → MP4 trên R2 và Pull Request | Có |
-| `2. Làm bài ảnh (tạm dừng)` | Chỉ cho bài ảnh, chỉ chạy tay. **Không phải bước trước của 3** | Tạm dừng từ 30/12/2026 |
+| `2. Làm bài ảnh` | Chỉ cho bài ảnh, chỉ chạy tay. **Không phải bước trước của 3** | Có |
 | `Thử máy chủ` | Chạy khô bằng ảnh giả và Claude giả, không tốn hạn mức | Có |
 
 Thứ tự: **1. Phân tích → merge plan → 3. Làm video**.
@@ -23,7 +23,7 @@ Thứ tự: **1. Phân tích → merge plan → 3. Làm video**.
 
 ## Plan toàn video
 
-`chi_video: true` trong `config.json` (từ 31/12/2026): workflow 1 chỉ lập plan video.
+`chi_video: true` trong `config.json` (từ 31/12/2026): workflow 1 ưu tiên lập plan video. Bài ảnh được vào plan nếu có `nhac_goi_y` và `ly_do_anh`, tối đa một phần năm số bài, không đứng đầu; làm bằng workflow 2, chạy tay.
 
 - Nhập ảnh làm thêm `strips/<mã>.jpg` cho clip từ 10 giây: khung dày, ghi giây. Bước look ghi `khuc` dùng được và khúc lộ mặt.
 - Mỗi video trong plan có độ dài, khung, kiểu mở, kiểu kết, tiếng và khúc clip. `checks.py` bắt làm lại khi thiếu tư liệu, quá nhiều ảnh tĩnh, khúc lộ mặt, hoặc lặp khung, mở, kết, khúc.
@@ -68,9 +68,10 @@ uv run --no-project --with pytest,pillow,pyyaml python -m pytest -q tests       
 - **Xem video:** `sh working-space/tools/ci/r2.sh video an-giang AG-20`
 - **Máy còn báo lỗi sau hai lượt soát** thì tên PR có `[CẦN XEM]` và liệt kê từng điều.
 - **Nhạc:** file ở R2 `nhac/`, danh sách ở `../video/nhac.json`. Thêm bài: `sh working-space/tools/ci/r2.sh put bai.mp3 nhac/bai.mp3`, rồi thêm một dòng vào danh sách.
+- **Máy tự báo khi dựng:** `TỐI` (cảnh u tối), `TIẾNG LẶP` (một đoạn tiếng phát lại nhiều lần), `HÌNH NHẢY`, `CÓ TIẾNG NÓI`, `TRÙNG`. Tiếng va đập chói được tự hạ xuống. Nhạc `khi: tram` bị chặn, trừ khi ghi `ly_do`.
 - **Cần clip gốc:** đừng xoá `trips/<chuyến>/` trên R2 khi còn video chưa làm.
 
-## Workflow 2: Làm bài ảnh (tạm dừng)
+## Workflow 2: Làm bài ảnh
 
 - **Chạy tay:** Actions > 2. Làm bài ảnh > gõ mã bài, và ô "Ý muốn sửa" nếu muốn sửa bài đã có.
 - **Các bước:** `stage2.py pick` → `fetch` (ảnh gốc từ R2) → `make` (Claude viết `post.json` → code dựng → Claude soát ảnh đã dựng → code dựng lại) → `share` (R2 `out/<chuyến>/<mã>.zip`).

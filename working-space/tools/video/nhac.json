@@ -1,11 +1,18 @@
 {
- "_note": "Nhạc nền được dùng. File nằm ở R2 nhac/, không nằm trong git. phach: số giây mỗi phách, null là bài không có phách rõ. vao: giây của phách đầu. Mọi con số do máy đo, chưa ai nghe. Giấy phép Mixkit: https://mixkit.co/license/#musicFree",
+ "_note": "Nhạc nền được dùng. File nằm ở R2 nhac/, không nằm trong git. phach: số giây mỗi phách, null là bài không có phách rõ. vao: giây của phách đầu. Mọi con số do máy đo, chưa ai nghe. Giấy phép Mixkit: https://mixkit.co/license/#musicFree khi: vui, hao-hung là nhạc mặc định của kênh (mục 1.6 luật kênh); tram chỉ dùng khi chủ kênh yêu cầu.",
  "bai": [
-  {"file": "623.mp3", "ten": "Deep Urban", "phach": 0.484, "vao": 0.02, "dai": 288, "tinh": "điện tử, đều; bung ở giây 15,5"},
-  {"file": "770.mp3", "ten": "Autofahren", "phach": 0.5128, "vao": 0.06, "dai": 284, "tinh": "deep house; 32 giây đầu nhỏ và đều, bung ở giây 32"},
-  {"file": "606.mp3", "ten": "Drawing the Sky", "phach": 0.6, "vao": 0.42, "dai": 206, "tinh": "dàn nhạc pha pop; nhỏ 12 giây đầu, dâng ở giây 16, lắng quanh giây 48, lớn nhất quanh giây 76"},
-  {"file": "594.mp3", "ten": "River Flow", "phach": 0.5, "vao": 0.48, "dai": 270, "tinh": "điện tử, thưa; gần như im 4 giây đầu, dâng chậm, lớn nhất sau giây 116"},
-  {"file": "188.mp3", "ten": "Echoes", "phach": null, "vao": 0, "dai": 226, "tinh": "không khí, không có phách; dâng rất chậm từ im lặng, to vừa từ giây 16"},
-  {"file": "79.mp3", "ten": "The Journey", "phach": 0.6664, "vao": 0.16, "dai": 108, "tinh": "nhạc phim; to dần từ giây 24, đỉnh quanh giây 48–64, tự tắt từ giây 84 tới hết bài"}
+  {"file": "623.mp3", "ten": "Deep Urban", "phach": 0.484, "vao": 0.02, "dai": 288, "tinh": "điện tử, đều; bung ở giây 15,5", "khi": "vui"},
+  {"file": "770.mp3", "ten": "Autofahren", "phach": 0.5128, "vao": 0.06, "dai": 284, "tinh": "deep house; 32 giây đầu nhỏ và đều, bung ở giây 32", "khi": "vui"},
+  {"file": "606.mp3", "ten": "Drawing the Sky", "phach": 0.6, "vao": 0.42, "dai": 206, "tinh": "dàn nhạc pha pop; nhỏ 12 giây đầu, dâng ở giây 16, lắng quanh giây 48, lớn nhất quanh giây 76", "khi": "hao-hung"},
+  {"file": "594.mp3", "ten": "River Flow", "phach": 0.5, "vao": 0.48, "dai": 270, "tinh": "điện tử, thưa; gần như im 4 giây đầu, dâng chậm, lớn nhất sau giây 116", "khi": "tram"},
+  {"file": "188.mp3", "ten": "Echoes", "phach": null, "vao": 0, "dai": 226, "tinh": "không khí, không có phách; dâng rất chậm từ im lặng, to vừa từ giây 16", "khi": "tram"},
+  {"file": "79.mp3", "ten": "The Journey", "phach": 0.6664, "vao": 0.16, "dai": 108, "tinh": "nhạc phim; to dần từ giây 24, đỉnh quanh giây 48–64, tự tắt từ giây 84 tới hết bài", "khi": "hao-hung"},
+  {"file": "13.mp3", "ten": "Summer Fun", "phach": 0.5218, "vao": 0.01, "dai": 139, "tinh": "folk pop, đều và to ngay từ đầu", "khi": "vui"},
+  {"file": "840.mp3", "ten": "That's the Way of Life", "phach": 0.4348, "vao": 0.17, "dai": 148, "tinh": "folk pop nhanh, to ngay từ đầu, dày lên ở giây 8", "khi": "vui"},
+  {"file": "963.mp3", "ten": "Just Keep Walking", "phach": 0.6252, "vao": 0.62, "dai": 125, "tinh": "indie pop, vừa phải; nhỏ 8 giây đầu rồi đầy dần", "khi": "vui"},
+  {"file": "288.mp3", "ten": "One More Dance", "phach": 0.5455, "vao": 0.01, "dai": 100, "tinh": "pop; bung ở giây 12", "khi": "vui"},
+  {"file": "284.mp3", "ten": "Mi Gente", "phach": 0.5455, "vao": 0.01, "dai": 105, "tinh": "reggaeton; nhỏ 16 giây đầu, bung ở giây 16", "khi": "vui"},
+  {"file": "47.mp3", "ten": "Punked Up Fun", "phach": 0.4616, "vao": 0.34, "dai": 100, "tinh": "rock nhanh, to đều từ đầu tới cuối", "khi": "hao-hung"},
+  {"file": "519.mp3", "ten": "Motivation Gets in the Way", "phach": 0.5455, "vao": 0.03, "dai": 183, "tinh": "rock; dâng dần, lớn nhất từ giây 20", "khi": "hao-hung"}
  ]
 }

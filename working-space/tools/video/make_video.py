@@ -43,6 +43,7 @@ YELLOW, WHITE, CREAM = (255, 214, 51), (255, 255, 255), (246, 239, 224)
 GRADE = "curves=master='0/.01 .12/.105 .5/.53 .82/.87 1/.985',vibrance=intensity=.28,colorbalance=rs=-.03:bs=.035:rm=.025:bm=-.03:rh=.03:bh=-.035,unsharp=5:5:.35"
 DEEP = "huesaturation=hue=12:saturation=-.26:colors=y+g,curves=master='0/0 .10/.06 .25/.20 .5/.505 .75/.80 .9/.93 1/.985',vibrance=intensity=.16,colorbalance=rs=.01:gs=-.012:bs=.055:rm=.03:bm=-.02:rh=.04:bh=-.05,unsharp=5:5:.3"
 LOOKS = {"phim": (GRADE, .40), "sau": (DEEP, .34)}   # `mau` của video: bộ màu, độ sáng giữa khung
+DARK = 78   # độ sáng trung bình 0–255; AG-20 và V01c đều trên 85, cảnh đêm bị chê u ám ở AG-18 là 60–68
 OLD_GRADE = "eq=contrast=1.07:saturation=1.20:gamma=1.05,colorbalance=rm=.02:bm=-.02"
 
 
@@ -213,7 +214,7 @@ def balanced(frames, s: dict):
     for im in frames:
         if table is None:
             mid = float(np.median(cv2.cvtColor(im[::8, ::8], cv2.COLOR_RGB2GRAY))) / 255
-            g = np.clip(np.log(s.get("sang", s["mau"][1])) / np.log(min(.95, max(.05, mid))), .72, 1.2)
+            g = np.clip(np.log(s.get("sang", s["mau"][1])) / np.log(min(.95, max(.05, mid))), .42 if "sang" in s else .72, 1.2)   # ghi `sang` là cố ý kéo sáng clip tối
             table = (255 * (np.arange(256) / 255) ** g).astype(np.uint8)
         yield cv2.multiply(cv2.LUT(im, table), shade, scale=1 / 255)
 
@@ -223,6 +224,7 @@ def shot(work: Path, name: str, s: dict, count: int, missing: list, extra: int =
         x, y, tall = s["khung"]
         crop = f"crop=ih*{tall}*9/16:ih*{tall}:min(max(iw*{x}-ow/2\\,0)\\,iw-ow):ih*{y},"
         path, v = source(work, s["clip"]), speeds(s, count, extra)
+        crop = ("hqdn3d=3:3:9:9," if s.get("khu_nhieu") else "") + crop
         frames = clip_frames(path, s["tu"], v, crop, s["mau"][0] if s["mau"] else OLD_GRADE)
         if s.get("muot"):
             fix = steady([cv2.cvtColor(im, cv2.COLOR_RGB2GRAY) for im in clip_frames(path, s["tu"], v, crop, "", (360, 640))], s["muot"])
@@ -404,6 +406,18 @@ def tidy(x: np.ndarray, fade_in: float, fade_out: float) -> np.ndarray:
     return x
 
 
+def tame(x: np.ndarray) -> np.ndarray:
+    """Hạ tiếng va đập chói (bát đũa, cửa, chạm máy) xuống còn cao hơn nền khoảng 14 dB."""
+    n = RATE // 100
+    if len(x) < 4 * n:
+        return x
+    part = np.abs(x[:len(x) // n * n]).max(1).reshape(-1, n)
+    top, base = part.max(1), float(np.sqrt(np.median((part ** 2).mean(1)))) + 1e-5
+    gain = np.minimum(1, base * 5 / np.maximum(top, 1e-6))
+    gain = np.minimum.reduce([gain, np.append(gain[1:], 1), np.insert(gain[:-1], 0, 1)])   # hạ trước và nhả sau 10 ms, không nghe tiếng tách
+    return x * np.interp(np.arange(len(x)), np.arange(len(gain)) * n + n / 2, gain)[:, None].astype(np.float32)
+
+
 def put(track: np.ndarray, x: np.ndarray, when: float) -> None:
     a = round(when * RATE)
     x, a = x[max(0, -a):], max(0, a)
@@ -442,6 +456,18 @@ def effect(kind: str) -> tuple[np.ndarray, float]:
     return np.stack(side, 1).astype(np.float32), peak
 
 
+def echoes(shots: list) -> list[str]:
+    """Một đoạn tiếng thật nghe lại ở nhiều cảnh thì thành tiếng lắp."""
+    used, out = [], []
+    for n, s in enumerate(shots, 1):
+        src = s.get("tieng") or ({"clip": s["clip"], "tu": s["tu"]} if "clip" in s and s.get("tieng") is not False else None)
+        if src:
+            a, b = src["tu"], src["tu"] + s["dai"]
+            out += [f"TIẾNG LẶP: cảnh {n} phát lại tiếng {src['clip']} của cảnh {m}. Lấy đoạn khác, hoặc `\"tieng\": false` và để nhạc dẫn" for m, c, x, y in used if c == src["clip"] and min(b, y) - max(a, x) > .4][:1]
+            used.append((n, src["clip"], a, b))
+    return out
+
+
 def sound(work: Path, shots: list, out: Path, music: dict | None, close: float = 0) -> None:
     """Trộn: tiếng thật (vào sớm, ra muộn hơn hình một chút), nhạc, hiệu ứng. Cảnh Kling và ảnh dùng tiếng nền chỉ định ở `tieng`."""
     total = sum(s["dai"] for s in shots)
@@ -449,8 +475,10 @@ def sound(work: Path, shots: list, out: Path, music: dict | None, close: float =
     bed = np.zeros_like(mix)
 
     if music:
-        bed = tidy(song(work.parent / "nhac" / music["file"], music, total), .4, music.get("tat", .5))
+        bed = tidy(song(work.parent / "nhac" / music["file"], music, total), music.get("hien", .4), music.get("tat", .5))
         thin = sosfilt(butter(2, 420, "low", fs=RATE, output="sos"), bed, axis=0).astype(np.float32)
+    for line in echoes(shots):
+        print(line)
     level, veil = np.ones(len(mix), np.float32), np.zeros(len(mix), np.float32)
     for n, s in enumerate(shots):
         src = s.get("tieng") or ({"clip": s["clip"], "tu": s["tu"]} if "clip" in s and s.get("tieng") is not False else None)
@@ -462,7 +490,7 @@ def sound(work: Path, shots: list, out: Path, music: dict | None, close: float =
             x = pcm(source(work, src["clip"]), src["tu"] - lead, s["dai"] + lead + tail)
         for a, b in [] if s.get("co_loi") else talking(x):
             print(f"CÓ TIẾNG NÓI ở cảnh {n + 1}: {src['clip']} giây {src['tu'] - lead + a:.1f}–{src['tu'] - lead + b:.1f}. Đổi `tieng`, hoặc ghi `co_loi` nếu cố ý giữ")
-        put(mix, tidy(x, lead or .08, tail) * 10 ** (src.get("to", s.get("tieng_to", 0)) / 20), at - lead)
+        put(mix, tidy(tame(x), lead or .08, tail) * 10 ** (src.get("to", s.get("tieng_to", 0)) / 20), at - lead)
         a, b = round(at * RATE), round((at + s["dai"]) * RATE)
         level[a:b], veil[a:b] = 10 ** (s.get("nhac_to", 0) / 20), 1 if s.get("nhac_duc") else 0
         for e in s.get("am", []):
@@ -634,7 +662,7 @@ def main() -> int:
             for b in titles:
                 raw = b.draw(raw, t)
             now = (first + n) / FPS
-            if now < black + .35:   # mở bằng nền tối, chỉ có tiếng và chữ
+            if black and now < black + .35:   # mở bằng nền tối, chỉ có tiếng và chữ
                 raw = cv2.convertScaleAbs(raw, alpha=max(0, (now - black) / .35))
             page = Image.fromarray(raw)
             if s.get("dong_ho"):
@@ -672,6 +700,10 @@ def main() -> int:
         sheet.save(out / f"soi-{n // 30 + 1:02d}.jpg", quality=86)
     for t in jumps(tiny, starts):
         print(f"HÌNH NHẢY ở giây {t:.2f}: xem lại clip gốc, đổi chỗ bắt đầu hoặc cắt bỏ đoạn đó")
+    for n, (a, b) in enumerate(zip(starts, [*starts[1:], len(tiny)]), 1):
+        light = np.median([im.mean() for im in tiny[a:b]])
+        if light < DARK:
+            print(f"TỐI ở cảnh {n}: độ sáng {light:.0f}, cần từ {DARK}. Kéo `sang`, thêm `khu_nhieu`, rút ngắn, hoặc thay bằng cảnh ban ngày")
     print(f"{out / f'{name}.mp4'}: {done:.1f} giây, {len(shots)} cảnh" + (f". CHƯA CÓ KLING: {', '.join(missing)} (đang dùng chuyển động tạm)" if missing else ""))
     return 0
 

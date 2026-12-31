@@ -7,7 +7,7 @@ description: Tìm ý tưởng nội dung thô theo một nhóm góc nhìn, chưa
 
 Bước này chỉ **nghĩ rộng**. Có phiên khác chấm và loại. Ý lạ, ý hơi ngớ ngẩn vẫn ghi ra; ý an toàn kiểu "những ảnh đẹp nhất ở…" thì ai cũng nghĩ ra rồi.
 
-**Kênh chỉ làm video dọc.** Mọi ý phải hình dung được thành 10–45 giây có chuyển động: bắt đầu từ clip và Live Photo (ảnh có `motion`), ảnh tĩnh chỉ chen vào khoảng 20%. Ý chỉ có ảnh thì vẫn ghi, nhưng nói rõ "chỉ có ảnh" trong `y`.
+**Kênh ưu tiên video dọc, tươi sáng, có động lực, có nhiệt huyết tuổi trẻ** (mục 1.6 luật kênh). Phần lớn ý phải hình dung được thành 10–45 giây có chuyển động: bắt đầu từ clip và Live Photo (ảnh có `motion`), ảnh tĩnh chỉ chen vào khoảng 20%. Bài ảnh hạn chế chứ không cấm: ảnh thật mạnh, hợp một bài nhạc hay một trend thì cứ ghi, `dinh_dang` là "bài ảnh", và nói trong `y` nó đi với nhạc hoặc trend nào.
 
 1. Đọc `working-space/rules/channel-rules.md`, `moments.json`, `catalog.jsonl`, `notes.txt`. Mở vài ảnh lớn khi cần.
 2. Đi qua **từng khoảnh khắc** với các góc nhìn được giao, tự hỏi: có gì ở đây mà chỉ chuyến này mới có? Điều gì làm một người bạn bật cười hoặc nhắn "chỗ nào đấy"?

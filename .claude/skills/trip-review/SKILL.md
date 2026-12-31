@@ -16,6 +16,7 @@ Bạn chưa thấy plan này bao giờ. Hãy là hai người: một người l�
    - **Nhịp cả plan:** các bài liền nhau có khác khung, kiểu mở, kiểu kết và loại cảnh không? Cảnh kết có thứ rời đi hoặc khép lại không?
    - **Bịa:** câu nào nói điều không có trong ảnh hay `notes.txt`?
    - **Hướng kênh:** bài nào sống nhờ mặt người thay vì cảnh hay trải nghiệm? Mục nào ghi `ne_mat` mà khúc đó vẫn thấy mặt? Cảnh đẹp nào trong các clip dài chưa ai dùng? (mục 1.4 và 3.1 luật kênh)
+   - **Tinh thần** (mục 1.6): bài nào u tối, buồn, nhạc trầm, hoặc quá một phần tư là cảnh đêm? Sửa hoặc bỏ. Bài ảnh nào thật ra chưa đủ mạnh, hoặc ý ảnh nào xuất sắc mà bị bỏ oan?
    - **Công cụ ngoài:** mục nào trong `cong_cu` thật ra máy mình làm được, hoặc ghi `can` mà chỉ đáng `nen`? Video nào có chỗ yếu rõ mà chưa ghi? Chủ kênh dùng số này để mua gói.
    - **Thứ tự:** ba bài đầu có phải ba bài mạnh nhất, tính cả lượng clip?
 3. Sửa thẳng vào `plan.json` theo luật của skill `trip-plan` (đọc nó trước). Giữ nguyên `id`, không xoá dòng nào.

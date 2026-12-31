@@ -8,11 +8,11 @@
 
 ## Cách dựng
 
-- **Dài:** khoảng 14 giây
+- **Dài:** khoảng 12 giây
 - **Khung:** D, một chỗ, một thay đổi
 - **Mở:** cận trước, lộ nơi chốn sau: nồi lẩu và bàn tay với qua
-- **Kết:** con vật ngồi yên, hình tối dần
-- **Tiếng:** tiếng đêm trên núi; nhạc rất ít hoặc không
+- **Kết:** quay về mâm lẩu sáng, lùi nhìn trọn bàn
+- **Tiếng:** nhạc vui có nhịp ngay từ đầu; tiếng bát đũa chỉ chấm một lần
 
 ## Tư liệu, theo thứ tự
 
@@ -33,4 +33,4 @@
 
 ## Công cụ ngoài
 
-- **Làm nét, khử nhiễu (Topaz…)**, nên có, 2 cảnh, 7.5 giây: khử nhiễu và làm sáng hai khúc chú chó quay ban đêm (v0083). Không có thì: giữ cảnh tối, để ngắn, không phóng to
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 2 cảnh, 7.5 giây: khử nhiễu và làm sáng hai khúc chú chó quay ban đêm (v0083). Không có thì: máy tự kéo sáng và khử nhiễu, để ngắn, khung rộng

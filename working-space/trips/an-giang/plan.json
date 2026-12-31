@@ -251,11 +251,11 @@
     "Không viết là chó xin ăn"
    ],
    "id": "AG-18",
-   "dai": 14,
+   "dai": 12,
    "khung": "D",
    "kieu_mo": "cận trước, lộ nơi chốn sau: nồi lẩu và bàn tay với qua",
-   "kieu_ket": "con vật ngồi yên, hình tối dần",
-   "tieng": "tiếng đêm trên núi; nhạc rất ít hoặc không",
+   "kieu_ket": "quay về mâm lẩu sáng, lùi nhìn trọn bàn",
+   "tieng": "nhạc vui có nhịp ngay từ đầu; tiếng bát đũa chỉ chấm một lần",
    "cong_cu": [
     {
      "viec": "lam-net",
@@ -263,7 +263,7 @@
      "so_canh": 2,
      "giay": 7.5,
      "de_lam_gi": "khử nhiễu và làm sáng hai khúc chú chó quay ban đêm (v0083)",
-     "thay_the": "giữ cảnh tối, để ngắn, không phóng to"
+     "thay_the": "máy tự kéo sáng và khử nhiễu, để ngắn, khung rộng"
     }
    ]
   },
@@ -411,8 +411,8 @@
    "dai": 14,
    "khung": "D",
    "kieu_mo": "giọng bản tin: giờ và một chữ 'nắng' trên trời xanh",
-   "kieu_ket": "quay về đúng khung hình đầu, khác thời tiết, chìm vào mưa",
-   "tieng": "gió, rồi nền trầm dần; gần như không nhạc. Không giả tiếng mưa nếu không có tiếng thật",
+   "kieu_ket": "quay về đúng khung hình đầu, khác thời tiết",
+   "tieng": "nhạc vui, có nhịp; gió thật chen vào lúc mây kéo tới. Không giả tiếng mưa nếu không có tiếng thật",
    "cong_cu": [
     {
      "viec": "tao-canh",

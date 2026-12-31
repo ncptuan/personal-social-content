@@ -33,7 +33,7 @@ from stage2 import R2, find, rows  # noqa: E402
 
 MAKE = "working-space/tools/video/make_video.py"
 POSTING = ("bia", "chu_thich", "hashtag", "dang", "cong_cu")   # đổi mấy mục này thì không phải dựng lại video
-NOTES = ("HÌNH NHẢY", "TRÙNG", "CÓ TIẾNG NÓI", "CHƯA CÓ KLING")
+NOTES = ("HÌNH NHẢY", "TRÙNG", "CÓ TIẾNG NÓI", "CHƯA CÓ KLING", "TỐI", "TIẾNG LẶP")
 ROUNDS = 2   # số lượt Claude soát bản dựng; lượt sau chỉ chạy khi máy còn báo lỗi
 
 

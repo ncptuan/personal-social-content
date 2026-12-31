@@ -76,4 +76,4 @@ Các trường thêm sau này (nhạc, chữ yên, kết êm, chống rung) ở 
 
 1. Nối Kling API.
 2. Đã xong 31/12/2026: cả quy trình chạy trên GitHub Actions, workflow `3. Làm video`.
-3. Workflow 2 (bài ảnh) tạm dừng, chỉ còn chạy tay. Hai PR bài ảnh cũ đã đóng.
+3. Workflow 2 (bài ảnh) chạy tay, khi plan có bài ảnh. Hai PR bài ảnh cũ đã đóng.

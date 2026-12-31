@@ -127,10 +127,16 @@ def videos(root: Path, trip: str, live: list[dict]) -> list[str]:
     info, bad, taken = {p["id"]: p for p in photos(root, trip)}, [], []
     cut = {r["id"]: r.get("khuc") or [] for part in parts(root, trip) for r in load(trip_dir(root, trip) / f"catalog/part-{part}.json")}
     moving = any("secs" in p or p.get("motion") for p in info.values())
+    if (still_posts := sum(r.get("loai") != "video" for r in live)) > (most := max(1, len(live) // 5)):
+        bad.append(f"{still_posts} bài ảnh trên {len(live)} bài, tối đa {most}: kênh ưu tiên video. Giữ bài ảnh mạnh nhất, còn lại chuyển thành video hoặc đặt `bo`")
     for n, r in enumerate(live):
         w = r.get("id") or f"nội dung {n + 1}"
         if r.get("loai") != "video":
-            bad.append(f"{w}: kênh chỉ làm video (`chi_video` trong config.json). Chuyển thành video, gộp vào bài khác, hoặc đặt `bo`")
+            bad += need(r, w, nhac_goi_y=str, ly_do_anh=str)
+            if not can_make(r):
+                bad.append(f"{w}: bài ảnh phải là carousel, bo-anh hoặc mot-anh, và chỉ gồm ảnh. Có clip thì chuyển thành video")
+            if n == 0:
+                bad.append(f"{w}: bài đứng đầu plan phải là video")
             continue
         bad += need(r, w, dai=int, khung=str, kieu_mo=str, kieu_ket=str, tieng=str)
         bad += outside(r.get("cong_cu"), w)
@@ -424,6 +430,8 @@ def film(root, trip, part=""):
     music, songs = d.get("nhac"), {b["file"]: b for b in load(root / "working-space/tools/video/nhac.json")["bai"]}
     if music and music.get("file") not in songs:
         bad.append(f"nhạc {music.get('file')} không có trong nhac.json")
+    elif music and songs[music["file"]].get("khi") == "tram" and not music.get("ly_do"):
+        bad.append(f"nhạc {music['file']} trầm, trái mục 1.6 luật kênh. Chọn bài có `khi` là vui hoặc hao-hung; chủ kênh yêu cầu nhạc trầm thì ghi `ly_do` trong `nhac`")
     if music:
         used = {(json.loads(f.read_text(encoding="utf-8")).get("nhac") or {}).get("file") for f in (root / "working-space/trips").glob("*/videos/*/video.json") if f.parent.name != part}
         if music.get("file") in used:

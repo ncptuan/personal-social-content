@@ -149,7 +149,10 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
             return str(e)
         return ""
     assert thu(bai(1), bai(2), bai(3)) == ""
-    assert "chỉ làm video" in thu(bai(1, loai="carousel", anh=[{"id": i} for i in p]))
+    hinh = {"loai": "carousel", "anh": [{"id": i} for i in p], "nhac_goi_y": "vui", "ly_do_anh": "ảnh mạnh"}
+    assert thu(bai(1), bai(2, **hinh), bai(3)) == "" and "phải là video" in thu(bai(1, **hinh)) and "`ly_do_anh`" in thu(bai(1), bai(2, **hinh | {"ly_do_anh": None}))
+    assert "2 bài ảnh trên 3 bài, tối đa 1" in thu(bai(1), bai(2, **hinh), bai(3, **hinh | {"loai": "mot-anh", "anh": [{"id": p[1]}]}))
+    assert "chỉ gồm ảnh" in thu(bai(1), bai(2, **hinh | {"anh": [{"id": i} for i in [*p[:2], v[2]]]}))
     assert "cần `khuc`" in thu(bai(1, anh=[{"id": v[1]}])) and "cần `khuc`" in thu(bai(1, anh=[{"id": v[1], "khuc": [[5, 40]]}]))
     assert "không đủ cho video 30" in thu(bai(1, dai=30))
     net = {"viec": "lam-net", "muc": "nen", "so_canh": 2, "giay": 7.5, "de_lam_gi": "a", "thay_the": "b"}
@@ -376,6 +379,7 @@ def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
     assert "ngoài khúc trong plan" in thu(canh=[*c[:2], c[2] | {"tu": 6, "nhanh": 2}]) and "không có trong brief" in thu(canh=[c[0] | {"clip": "v9999"}, *c[1:]])
     assert "kết phải êm" in thu(canh=[c[2], c[1], c[0] | {"dai": 3}]) and "không có trong nhac.json" in thu(nhac={"file": "la.mp3", "phach": .5})
     assert "chữa lành" in thu(chu_thich=["một ngày chữa lành", "b", "c"]) and "tối lâu hơn" in thu(toi_dau=3)
+    assert "trầm" in thu(nhac={"file": "594.mp3", "phach": .5}) and thu(nhac={"file": "594.mp3", "phach": .5, "ly_do": "chủ kênh muốn"}) == "" == thu(nhac={"file": "13.mp3", "phach": .5})
     b = goc["bia"]
     assert "đúng 3 phương án" in thu(chu_thich=["a", "a", "b"]) and "đúng 3 ảnh bìa" in thu(bia=b[:2]) and "trùng hình" in thu(bia=[b[0], b[0], b[2]])
     assert "không có trong brief" in thu(bia=[{"anh": "p9999", "khung": [.5, 0, 1], "chu": "a"}, *b[1:]]) and "nằm trong khúc" in thu(bia=[b[0] | {"tu": 99}, *b[1:]]) and "`y` từ" in thu(bia=[b[0] | {"y": .9}, *b[1:]])

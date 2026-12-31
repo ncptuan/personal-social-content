@@ -9,6 +9,7 @@ Ngày: 28/12/2026. **Đọc file này trước**, rồi tới [plan thực hiệ
 - **Phi lợi nhuận ở giai đoạn này.** Không tính chuyện tiền; mục tiêu là nội dung đẹp, vui, và nhiều người biết đến kênh.
 - Tư liệu: ảnh và trải nghiệm cá nhân. Clip thật là nguồn chính, Kling chỉ vá chỗ đứt mạch (đổi 31/12/2026).
 - **Ưu tiên phong cảnh, thiên nhiên, trải nghiệm; ít lộ mặt** (chốt lại 29/12/2026 sau khi xem AG-01). Bóng lưng thì thoải mái. Giới hạn cụ thể: mục 1.4 và 3.1 của `working-space/rules/channel-rules.md`.
+- Video tươi sáng, truyền động lực, có nhiệt huyết tuổi trẻ; bài ảnh hạn chế chứ không cấm (chốt 31/12/2026).
 - Mỗi video kết êm, và không lặp lại nhạc hay nội dung của video trước (chốt 31/12/2026).
 - Tiếng Việt.
 - AI làm hết sức: phân tích, chọn, chỉnh, dàn trang, viết. **Bạn duyệt một lần ở cuối** rồi tự đăng.
@@ -73,6 +74,6 @@ Chưa biết: chỉnh ảnh bằng code đẹp tới đâu so với chỉnh tay.
 - Có bộ dựng video `working-space/tools/video/make_video.py`, dùng FFmpeg và Python thay cho Remotion.
 - V01 (An Giang): chủ kênh thích bản không Kling hơn, đủ mức đăng nhưng chưa "wow". Bản V01b dựng kiểu studio được 8/10, kết còn cụt và có lỗi nên không đăng. V01c và V01d sửa phần đó; **chủ kênh chọn V01c** (31/12/2026). Video sau làm theo plan của chuyến đi, không chọn đề tài tuỳ hứng.
 - Plan An Giang đổi thành toàn video: V01c đã xong, 5 video chờ làm, bắt đầu từ AG-20 (leo Núi Cấm). AG-10 tạm hoãn.
-- Workflow 1 từ nay chỉ lập plan video (`chi_video` trong `config.json`), có dải khung dày để chọn khúc clip.
-- Workflow `3. Làm video` dựng video trên GitHub Actions. Workflow 2 chỉ còn cho bài ảnh, chạy tay, tạm dừng.
+- Workflow 1 ưu tiên plan video, bài ảnh tối đa một phần năm (`chi_video` trong `config.json`), có dải khung dày để chọn khúc clip.
+- Workflow `3. Làm video` dựng video trên GitHub Actions. Workflow 2 chỉ cho bài ảnh, chạy tay.
 - Chưa có: gọi Kling tự động, giọng đọc.

@@ -11,8 +11,8 @@
 - **Dài:** khoảng 14 giây
 - **Khung:** D, một chỗ, một thay đổi
 - **Mở:** giọng bản tin: giờ và một chữ 'nắng' trên trời xanh
-- **Kết:** quay về đúng khung hình đầu, khác thời tiết, chìm vào mưa
-- **Tiếng:** gió, rồi nền trầm dần; gần như không nhạc. Không giả tiếng mưa nếu không có tiếng thật
+- **Kết:** quay về đúng khung hình đầu, khác thời tiết
+- **Tiếng:** nhạc vui, có nhịp; gió thật chen vào lúc mây kéo tới. Không giả tiếng mưa nếu không có tiếng thật
 
 ## Tư liệu, theo thứ tự
 

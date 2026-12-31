@@ -124,6 +124,8 @@ def brief(folder: Path, c: dict) -> None:
            f"**Câu mở (nháp):** {c['cau_mo']}", f"**Điểm:** {sum(c['diem'].values())}/25 ({', '.join(f'{k} {v}' for k, v in c['diem'].items())})", ""]
     if c.get("khung"):
         out += ["## Cách dựng", "", f"- **Dài:** khoảng {c['dai']} giây", f"- **Khung:** {c['khung']}, {FRAMES[c['khung']]}", f"- **Mở:** {c['kieu_mo']}", f"- **Kết:** {c['kieu_ket']}", f"- **Tiếng:** {c['tieng']}", ""]
+    if c.get("nhac_goi_y"):
+        out += [f"**Vì sao làm bài ảnh:** {c['ly_do_anh']}", f"**Nhạc hoặc trend:** {c['nhac_goi_y']}", ""]
     if c.get("video"):
         out += [f"**Đã dựng:** [{c['video']}](../../videos/{c['video']}/video.json)", ""]
     if c.get("ly_do_bo"):
