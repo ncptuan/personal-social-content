@@ -6,7 +6,9 @@
 **Câu mở (nháp):** Cầu cao, khỏi cúi đầu.
 **Điểm:** 19/25 (dung_luot 4, cam_xuc 4, rieng 3, du_anh 4, khac 4)
 
-## Thứ tự ảnh
+**Bỏ:** đã gộp vào AG-13, clip chính đã dùng trong V01c
+
+## Tư liệu, theo thứ tự
 
 1. `v0109` vào thẳng khúc hoa giấy, giữ liền tới lúc qua cầu vào kênh bèo; gần như không cần chữ
 

@@ -1,21 +1,32 @@
 # AG-18 – Khách không mời, ngồi rất lịch sự
 
-**Ý chính:** Bày mâm lẩu, gần một tiếng sau trời tối, có chú chó vàng ngồi ngay ngắn bên bậc đá, đầu cúi.
+**Ý chính:** 17:40 mâm lẩu ở homestay Nhà Của Mây đủ cả, chỉ thiếu lửa. Gần một tiếng sau, trời tối, có chú chó vàng ngồi ngay ngắn bên bậc đá.
 **Cảm xúc để lại:** buồn cười
-**Định dạng:** Thử nghiệm
-**Câu mở (nháp):** Khách này không gọi món. Chỉ ngồi.
-**Điểm:** 17/25 (dung_luot 3, cam_xuc 4, rieng 3, du_anh 3, khac 4)
+**Định dạng:** Video dọc
+**Câu mở (nháp):** Đủ đồ. Thiếu mỗi lửa.
+**Điểm:** 18/25 (dung_luot 3, cam_xuc 4, rieng 4, du_anh 3, khac 4)
 
-## Thứ tự ảnh
+## Cách dựng
 
-1. `v0083` mở đầu: chỉ lấy khoảng giây 0–4 và 17–21, có chó, không có mặt người
-2. `p0080` mâm lẩu lúc 17:40, có tay với qua lấy đũa; khác tấm của bài 17:40
+- **Dài:** khoảng 14 giây
+- **Khung:** D, một chỗ, một thay đổi
+- **Mở:** cận trước, lộ nơi chốn sau: nồi lẩu và bàn tay với qua
+- **Kết:** con vật ngồi yên, hình tối dần
+- **Tiếng:** tiếng đêm trên núi; nhạc rất ít hoặc không
+
+## Tư liệu, theo thứ tự
+
+1. `p0080` (phần chuyển động) mở, 17:40: tay với qua mâm lẩu
+2. `p0082` (phần chuyển động) nồi, xiên, nước chấm; bếp còn trống
+3. `v0083` giây 1.5–6.5, 18.5–21: 18:35: chó ngồi thẳng, rồi cúi đầu; khúc sau quay chậm làm cảnh kết
 
 ## Cần bạn xác nhận
 
-- chó của homestay hay chó ở đâu tới? Nếu là chó nhà thì mình mới là khách, phải đổi tên bài
+- chó của homestay hay ở đâu tới? Nếu là chó nhà thì mình mới là khách, phải đổi tên bài
+- tên món lẩu? (không cần nếu không ghi lên hình)
 
 ## Lưu ý
 
-- v0083: tối, hơi mờ; khúc giữa có mặt bạn, phải cắt; giây cắt ước từ lưới khung, kiểm lại khi dựng
+- v0083: tối, hơi mờ; giữa hai khúc là mặt bạn, không lấy
+- Live Photo chỉ 1440×1920 và 1,6–2,9 giây: để ngắn, quay chậm vừa phải
 - Không viết là chó xin ăn

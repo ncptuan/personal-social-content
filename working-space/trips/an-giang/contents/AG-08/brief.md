@@ -6,7 +6,7 @@
 **Câu mở (nháp):** Nhìn mặt người phía sau, đừng nhìn mình.
 **Điểm:** 21/25 (dung_luot 4, cam_xuc 4, rieng 4, du_anh 5, khac 4)
 
-## Thứ tự ảnh
+## Tư liệu, theo thứ tự
 
 1. `p0036` mở đầu: ngón tay trên môi, liếc máy; dùng Live Photo
 2. `p0031` giây 0; từ đây lật nhanh theo đúng giờ chụp

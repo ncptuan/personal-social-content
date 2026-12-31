@@ -2,6 +2,8 @@
   "_note": "`claude.rieng` đổi model hoặc mức suy nghĩ cho riêng một bước (tên bước ở steps.json). `uu_tien`: chuyến nào được làm nội dung trước, ví dụ [\"da-lat-2026\"].",
   "_mau": "Kiểu màu của kênh: phim-dam, phong-su hoặc nang-gat. Xem thử: uv run --script working-space/tools/photo/make_post.py <chuyến> --thu <mã ảnh>…",
   "mau": "nang-gat",
+  "_chi_video": "true: plan chỉ nhận video, và máy kiểm khúc clip, khung, kiểu mở, kiểu kết. false: nhận cả bài ảnh như trước 31/12/2026.",
+  "chi_video": true,
   "uu_tien": [],
   "claude": {
     "model": "claude-sonnet-5-6",

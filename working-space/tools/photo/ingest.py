@@ -6,18 +6,19 @@
 """Lượt A: nhập ảnh và clip của một chuyến. Đo từng ảnh, làm bản xem 1600px, gom ảnh gần giống, xếp bảng 25 ô.
 
 Clip được đại diện bằng một lưới khung hình trích đều từ đầu tới cuối (4 khung, hoặc 9 khung nếu dài hơn 30 giây). Mã ảnh bắt đầu
-bằng p, mã clip bằng v. Cần ffmpeg.
+bằng p, mã clip bằng v. Clip từ 10 giây trở lên có thêm strips/<mã>.jpg: khung dày, ghi rõ giây, để chọn khúc. Cần ffmpeg.
 
     uv run --script ingest.py da-lat-2026                    lấy từ R2 (trips/da-lat-2026/)
     uv run --script ingest.py da-lat-2026 --src ~/Anh/DaLat  lấy từ thư mục trên máy, không đụng R2
 
-Kết quả nằm ngoài repo, ở $TRIP_WORK/<chuyến> (mặc định /tmp/trip-photos): photos.json, notes.txt, previews/, sheets/.
+Kết quả nằm ngoài repo, ở $TRIP_WORK/<chuyến> (mặc định /tmp/trip-photos): photos.json, notes.txt, previews/, strips/, sheets/.
 Ảnh gốc tải theo đợt rồi xoá ngay, để máy GitHub không đầy ổ. Bản xem được cất lên R2 (work/<chuyến>/), nên lần sau
 chỉ tải ảnh mới. Không ảnh nào bị loại: ảnh mờ hay gần giống chỉ bị xếp hạng thấp hơn. Trên R2, trips/ chỉ đọc.
 """
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import re
@@ -38,6 +39,7 @@ R2 = Path(__file__).resolve().parents[1] / "ci/r2.sh"
 PHOTO, VIDEO = {".jpg", ".jpeg", ".heic", ".heif", ".png"}, {".mov", ".mp4", ".m4v"}
 LONG, CELL, PER_ROW, PER_SHEET, BATCH, BATCH_BYTES = 1600, 312, 5, 25, 40, 2_000_000_000
 FAV = "yeu-thich"
+STRIP_FROM, STRIP_MOST, STRIP_STEP, STRIP_ROW, STRIP_TALL = 10, 60, 1.5, 10, 300   # dải khung: clip từ 10 giây, tối đa 60 khung, cách nhau ít nhất 1,5 giây
 
 
 def r2(*args: str, quiet: bool = True) -> str:
@@ -89,6 +91,23 @@ def look(im: Image.Image) -> dict:
             "black": round(float((g < 4).mean()) * 100, 1), "hash": f"{int(''.join('1' if b else '0' for b in bits), 2):016x}"}
 
 
+def strip(source: str, secs: float, out: str) -> None:
+    """Dải khung dày của một clip dài, mỗi khung ghi giây của nó. Lưới 9 khung quá thưa để biết khúc nào dùng được."""
+    step, font, cells = max(STRIP_STEP, secs / STRIP_MOST), ImageFont.load_default(size=20), []
+    for n in range(int((secs - 0.2) / step) + 1):
+        got = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n * step:.2f}", "-i", source, "-frames:v", "1", "-vf", f"scale=-2:{STRIP_TALL}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"],
+                             capture_output=True, check=True).stdout
+        if got:
+            im = Image.open(io.BytesIO(got)).convert("RGB")
+            ImageDraw.Draw(im).text((5, 3), f"{n * step:.1f}", fill="#ffd84d", font=font, stroke_width=3, stroke_fill="#000")
+            cells.append(im)
+    per = STRIP_ROW if cells[0].width < cells[0].height else STRIP_ROW // 2
+    page = Image.new("RGB", (per * (cells[0].width + 4), -(-len(cells) // per) * (STRIP_TALL + 4)), "#111")
+    for n, im in enumerate(cells):
+        page.paste(im, (n % per * (im.width + 4), n // per * (STRIP_TALL + 4)))
+    page.save(out, quality=84)
+
+
 def measure_clip(source: str, preview: str) -> dict:
     asked = subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", source], capture_output=True, text=True, check=True)
     info = json.loads(asked.stdout)
@@ -109,6 +128,8 @@ def measure_clip(source: str, preview: str) -> dict:
     for n, f in enumerate(frames):
         grid.paste(f.resize(cell, Image.LANCZOS), (n % side * (cell[0] + 4) + 2, n // side * (cell[1] + 4) + 2))
     grid.save(preview, quality=86)
+    if secs >= STRIP_FROM:
+        strip(source, secs, f"{preview}.dai.jpg")
     taken = str(tags.get("com.apple.quicktime.creationdate", ""))[:19]   # giờ địa phương, cùng kiểu với EXIF của ảnh
     if not taken and tags.get("creation_time"):   # chỉ có giờ UTC: đổi sang giờ Việt Nam
         taken = (datetime.fromisoformat(tags["creation_time"][:19]) + timedelta(hours=7)).isoformat()
@@ -133,7 +154,6 @@ def measure(job: tuple[str, str]) -> dict:
         im.thumbnail((LONG, LONG), Image.LANCZOS)
         if icc:
             try:
-                import io
                 im = ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"))
             except ImageCms.PyCMSError:
                 pass
@@ -211,7 +231,7 @@ def sheets(photos: list[dict], work: Path) -> list[list[str]]:
             with Image.open(work / "previews" / f"{p['id']}.jpg") as im:
                 im.thumbnail((CELL - 6, CELL - 28), Image.LANCZOS)
                 page.paste(im, (x + (CELL - im.width) // 2, y + 25 + (CELL - 28 - im.height) // 2))
-            label = p["id"] + (f"  VID {int(p['secs']) // 60}:{int(p['secs']) % 60:02d}" if "secs" in p else "") + ("  FAV" if p["fav"] else "") + (f"  g{p['group']} {p['rank']}/{p['of']}" if p["of"] > 1 else "")
+            label = p["id"] + (f"  VID {int(p['secs']) // 60}:{int(p['secs']) % 60:02d}{' DOC' if p['h'] > p['w'] else ''}" if "secs" in p else "") + ("  FAV" if p["fav"] else "") + (f"  g{p['group']} {p['rank']}/{p['of']}" if p["of"] > 1 else "")
             draw.text((x + 6, y + 2), label, fill="#ffd84d" if p["fav"] else "#fff", font=font)
         page.save(out / f"sheet-{len(made) + 1:02d}.jpg", quality=88)
         made.append([p["id"] for p in part])
@@ -233,7 +253,8 @@ def main() -> int:
     if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", a.trip):
         raise SystemExit("Tên chuyến chỉ gồm chữ thường không dấu, số và gạch nối, ví dụ da-lat-2026")
     work = Path(os.environ.get("TRIP_WORK", "/tmp/trip-photos")) / a.trip
-    (work / "previews").mkdir(parents=True, exist_ok=True)
+    for d in ("previews", "strips"):
+        (work / d).mkdir(parents=True, exist_ok=True)
     files = listing(a.trip, a.src)
     wanted, skipped = choose(files)
     if not a.src and "work/" in r2("ls").splitlines() and f"{a.trip}/" in r2("ls", "work/").splitlines():
@@ -271,6 +292,8 @@ def main() -> int:
         top = max([int(p["id"][1:]) for p in old.values()], default=0)
         for i, p in enumerate(by_time(fresh), top + 1):
             p["id"] = f"{'v' if 'secs' in p else 'p'}{i:04d}"
+            if Path(f"{p['_at']}.dai.jpg").is_file():
+                shutil.move(f"{p['_at']}.dai.jpg", work / "strips" / f"{p['id']}.jpg")
             shutil.move(p.pop("_at"), work / "previews" / f"{p['id']}.jpg")
     photos = [{"id": p["id"]} | {k: v for k, v in p.items() if k != "id"} for p in by_time(keep + fresh)]
     if not photos:
@@ -289,6 +312,7 @@ def main() -> int:
         (work / "notes.txt").unlink(missing_ok=True)
     if not a.src:
         r2("push", str(work / "previews"), f"work/{a.trip}/previews")
+        r2("push", str(work / "strips"), f"work/{a.trip}/strips")
         r2("put", str(old_file), f"work/{a.trip}/photos.json")
         if (work / "notes.txt").is_file():
             r2("put", str(work / "notes.txt"), f"work/{a.trip}/notes.txt")

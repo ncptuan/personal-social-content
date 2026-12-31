@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 import checks
+import select_episode
 from plan_files import load, save, trip_dir
 from run_step import WORK, StepFailed, prompt
 
@@ -17,6 +18,13 @@ seen: dict[str, int] = {}
 
 def marks(*values: int) -> dict:
     return dict(zip(checks.CRITERIA, values))
+
+
+def film(root: Path, trip: str, n: int, items: list[dict]) -> dict:
+    """Phần dựng của một video giả."""
+    info = {p["id"]: p for p in checks.photos(root, trip)}
+    return {"dai": 10, "khung": "ABCD"[n % 4], "kieu_mo": f"mở {n}", "kieu_ket": f"kết {n}", "tieng": "giả",
+            "anh": [a | ({"khuc": [[0, info[a["id"]]["secs"]]]} if "secs" in info[a["id"]] else {"live": True} if info[a["id"]].get("motion") else {}) for a in items]}
 
 
 def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part: str = "", note: str = "") -> dict:
@@ -30,6 +38,8 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
     ids = [p["id"] for p in checks.photos(root, ident)]
     if step == "look":
         rows = [{"id": i, "co_gi": "ảnh giả", "diem": 3, "nguoi": False, "mat_ro": False, "tre_em": False, "xem_ky": False, "loai_bo": False} for i in checks.parts(root, ident)[part]]
+        secs = {p["id"]: p["secs"] for p in checks.photos(root, ident) if p.get("secs", 0) >= checks.CLIP_LONG}
+        rows = [r | ({"khuc": [{"tu": 0, "den": secs[r["id"]], "co_gi": "giả", "mat_ro": False}]} if r["id"] in secs else {}) for r in rows]
         save(folder / f"catalog/part-{part}.json", rows[1:] if broken else rows)
         (root / "working-space/tools/rac.txt").write_text("một bước không được để lại file này\n")
     elif step == "map":
@@ -46,6 +56,8 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
     elif step == "plan":
         rows = [{"ten": y["ten"], "loai": "carousel", "khoanh_khac": ["K1"], "diem": y["diem"], "y_chinh": "giả", "cam_xuc": "vui", "cau_mo": "Câu mở giả",
                  "anh": [{"id": i, "vai_tro": "giả"} for i in y["anh"]], "can_xac_nhan": ["tên quán?"]} for y in load(folder / "ideas.json")["y"] if y["quyet"] == "vao"]
+        if select_episode.config(root).get("chi_video"):
+            rows = [r | {"loai": "video"} | film(root, ident, n, r["anh"]) for n, r in enumerate(rows)]
         if broken:
             rows[1]["anh"][0]["id"] = rows[0]["anh"][0]["id"]
         used = {a["id"] for r in rows for a in r["anh"]}
@@ -67,6 +79,9 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
     elif step == "revise":
         data = load(folder / "plan.json")
         data["noi_dung"][0]["trang_thai"] = "bo"
-        data["noi_dung"].append({k: v for k, v in data["noi_dung"][1].items() if k != "id"} | {"ten": "Ý chủ kênh thêm", "loai": "mot-anh", "anh": [{"id": ids[-1], "vai_tro": "giả"}]})
+        more = {"ten": "Ý chủ kênh thêm", "loai": "mot-anh", "anh": [{"id": ids[-1], "vai_tro": "giả"}]}
+        if select_episode.config(root).get("chi_video"):
+            more |= {"loai": "video"} | film(root, ident, len(data["noi_dung"]), data["noi_dung"][0]["anh"])
+        data["noi_dung"].append({k: v for k, v in data["noi_dung"][1].items() if k != "id"} | more)
         save(folder / "plan.json", data)
     return {"turns": 0, "secs": 0, "denied": []}

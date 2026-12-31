@@ -54,3 +54,12 @@ Các chỗ nói quá ảnh:
 - AG-16: sửa nhẹ phần cảm xúc. Giọng tỉnh, ảnh đẹp.
 - AG-02: sửa. Thu hẹp khúc lấy từ v0003, dời xuống cuối.
 - AG-01, AG-04, AG-05, AG-06, AG-07, AG-08, AG-11, AG-12, AG-15: vẫn bỏ. Đều sống nhờ mặt người hoặc chuyện tự chụp, trái mục 1.4 và 3.1.
+
+## Cập nhật 31/12/2026: plan toàn video
+
+Chủ kênh chốt chỉ làm video và duyệt bảng gộp. Phần phản biện ở trên viết cho plan cũ; chỗ nào khác thì theo `plan.json`.
+
+- Đã xem lại các clip trên núi và clip chú chó theo từng 1,5 giây. Clip leo núi `v0002` có nhiều khúc tốt mà lưới 9 khung không cho thấy, nên AG-20 lên đầu các bài chưa làm.
+- Gộp: AG-17 vào AG-13, AG-02 vào AG-20, AG-14 vào AG-18, AG-21 vào AG-09. Tạm hoãn AG-10. Bỏ AG-16, AG-19, AG-23.
+- AG-13 là video V01c đã dựng và đã được chọn.
+- Các khúc đã soi bằng khung hình cách nhau 1,5 giây, chưa phải từng khung. Khi dựng vẫn phải soát lại mặt người và số nhà.

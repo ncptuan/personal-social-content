@@ -6,6 +6,8 @@
 **Câu mở (nháp):** Bản tin thời tiết. Ngày một nắng. Rồi thôi.
 **Điểm:** 17/25 (dung_luot 3, cam_xuc 4, rieng 4, du_anh 4, khac 2)
 
+**Bỏ:** đã gộp vào AG-09
+
 ## Thứ tự ảnh
 
 1. `p0018` mở đầu, ngày 1, 12:22: trời nắng trên sườn núi; cắt bỏ bàn tay ở góc dưới trái và mái tóc ở góc dưới phải

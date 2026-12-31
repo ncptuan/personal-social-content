@@ -179,7 +179,7 @@ class Trip(Runner):
             out += [f"**Chưa xong.** {why}", ""]
         if (table := self.folder / "plan.md").is_file():
             plan = json.loads((self.folder / "plan.json").read_text(encoding="utf-8"))
-            live = [c for c in plan["noi_dung"] if c.get("trang_thai") != "bo"]
+            live = [c for c in plan["noi_dung"] if plan_files.alive(c)]
             count = len(live)
             out += [line for line in table.read_text(encoding="utf-8").replace("](contents/", f"](https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/blob/{self.branch}/{rel}/contents/").splitlines() if line.startswith("|")]
             if asks := [f"- {c.get('id') or c.get('ten')}: {a}" for c in live for a in c.get("can_xac_nhan", [])]:

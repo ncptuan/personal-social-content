@@ -1,6 +1,6 @@
 # Luật kênh
 
-> Bản 0.2, ngày 29/12/2026. Hướng nội dung ở mục 1.4, giới hạn lộ mặt ở mục 3.1. Màu và giọng ở phần 5.
+> Bản 0.4, ngày 31/12/2026. Kênh tập trung làm video (mục 1.5). Hướng nội dung ở mục 1.4, giới hạn lộ mặt ở mục 3.1. Màu và giọng ở phần 5. Mới: không lặp lại chính mình (4.3) và kết êm (5.5).
 
 ## 1. Kênh là gì
 
@@ -8,6 +8,7 @@
 2. Mục tiêu bây giờ: đẹp và vui, để nhiều người biết tới kênh. **Không tính chuyện kiếm tiền.**
 3. Người xem nên thấy một trong ba điều: muốn lưu lại, muốn gửi cho bạn, hoặc bật cười.
 4. **Ưu tiên phong cảnh, thiên nhiên và trải nghiệm** (chủ kênh chốt 29/12/2026). Nhân vật chính là nơi chốn và việc đã làm ở đó: rừng, nước, mây, con đường, chiếc thuyền, mâm cơm, thời tiết. Người trong hình là để thấy cảnh rộng tới đâu và đang làm gì, không phải để khoe mặt. Bài mà lý do tồn tại là nét mặt, dáng chụp hay chuyện tự chụp của nhóm thì không làm.
+5. **Tập trung làm video** (chủ kênh chốt 30/12/2026): bắt đầu từ một chủ đề, có kịch bản, clip thật là chính, Kling chỉ để vá chỗ mạch phim đứt (đổi 31/12/2026). Bài ảnh tạm dừng. Cách làm: `working-space/docs/02-quy-trinh-video.md`, `03-dung-phim-kieu-studio.md`, và `04-chung-cat-7-kenh.md` (luật dựng rút từ 7 kênh chủ kênh chọn).
 
 ## 2. Thật
 
@@ -33,10 +34,12 @@
 
 1. Thà ít bài mà hay. Không nâng điểm để đủ số.
 2. Tránh ý ai cũng làm: "top ảnh đẹp", "một vòng quanh…", trừ khi có góc nhìn riêng.
+3. **Không lặp lại chính mình** (chủ kênh chốt 31/12/2026). Mỗi video đổi nhạc, kiểu mở, kiểu kết, đoạn clip và loại cảnh chính so với các video trước. Màu, kiểu chữ và giọng thì giữ nguyên. Máy dựng còn in dòng `TRÙNG` thì chưa giao. Danh sách để xoay vòng: `working-space/docs/04-chung-cat-7-kenh.md`, mục 3.
 
 ## 5. Giọng và hình (chủ kênh chốt 29/12/2026)
 
 1. **Không bánh bèo, không nữ tính quá.** Giọng một người đàn ông 30 tuổi đi chơi với hội bạn thân: thẳng, tỉnh, hài khô, tự trào.
 2. Chữ: câu ngắn, nói chuyện bình thường. Tránh "em" cho đồ vật hay hoa lá, "xinh xinh", "nhẹ nhàng", "chữa lành", "chill", thơ thẩn, sến, chuỗi emoji, tim, lấp lánh.
-3. Hình: kiểu màu "Nắng gắt" (chủ kênh chọn 29/12/2026): sáng, ấm, rực như máy phim du lịch, da thật. Tránh tông hồng phấn, làm mờ mịn da, sticker dễ thương, khung hoa, chữ viết tay uốn lượn. Chữ trên hình dùng phông không chân, dày, gọn.
+3. Hình: kiểu màu "Nắng gắt" (chủ kênh chọn 29/12/2026): sáng, ấm, rực như máy phim du lịch, da thật. Tránh tông hồng phấn, làm mờ mịn da, sticker dễ thương, khung hoa, chữ viết tay uốn lượn. Chữ trên hình dùng phông không chân, dày, gọn, màu trắng, từ nhấn màu vàng, bật ra từng từ, như V01c (chủ kênh chọn 31/12/2026). Riêng tên nơi chốn ở cảnh cuối thì hiện mờ dần.
 4. Vật màu hồng hay hoa sen vẫn dùng được, miễn là kể bằng giọng tỉnh.
+5. **Kết êm, không cụt** (chủ kênh chốt 31/12/2026). Cảnh cuối dài hơn hẳn cảnh thường, có thứ gì đó rời đi hoặc khép lại; hình, chữ và tiếng tắt dần cùng nhau. Riêng video đếm danh sách thì kết gọn. Công thức: `working-space/docs/04-chung-cat-7-kenh.md`, mục 2.

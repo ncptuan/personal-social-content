@@ -2,6 +2,10 @@
 
 Ngày: 29/12/2026. Câu hỏi của chủ kênh: lemo-opuscar, video-shotcraft, Remotion và các thư viện khác có giúp được không? **Có, chủ yếu ở nút 2 "Làm nội dung".** Nút 1 (phân tích) không cần thêm gì.
 
+> Cập nhật 30/12/2026: video thử đầu tiên dựng bằng FFmpeg và Python, chưa cần Remotion. Xem [quy trình video](../../working-space/docs/02-quy-trinh-video.md).
+>
+> Cập nhật 31/12/2026: thêm phông Lora (chữ có chân, giấy phép OFL) và `pysilero-vad` (MIT, tìm chỗ có người nói trong tiếng nền).
+
 ## 1. Thực tế từ chuyến An Giang
 
 Chuyến thử đầu tiên có 87 ảnh và **73 clip** (khoảng 30 phút, clip nào cũng có tiếng; 54 clip ngắn dưới 4 giây). Vì vậy dựng video từ **clip thật** quan trọng hơn mình nghĩ lúc đầu, và là tiêu chí chính để chọn thư viện.

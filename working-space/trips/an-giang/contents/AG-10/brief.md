@@ -6,7 +6,9 @@
 **Câu mở (nháp):** Rơi khỏi tổ, ướt nhẹp. Tụi mình mang theo rồi giao bảo vệ.
 **Điểm:** 21/25 (dung_luot 4, cam_xuc 4, rieng 5, du_anh 3, khac 5)
 
-## Thứ tự ảnh
+**Tạm hoãn:** mới có 4 tấm ảnh gần giống nhau, không có clip con chim. Có clip thì làm lại
+
+## Tư liệu, theo thứ tự
 
 1. `p0127` mở đầu: cận chim trong khăn giấy; cắt khung bỏ người phía sau
 2. `v0102` khúc máy ngước lên tán cây đầy tổ chim, khoảng giây 14 đến 25; chỉ làm cảnh, không nói chim non rơi từ tổ này

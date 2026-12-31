@@ -9,11 +9,14 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from plan_files import KINDS, load, trip_dir
+import select_episode
+from plan_files import FRAMES, KINDS, alive, load, trip_dir
 
 SHEETS_PER_PART = 8   # 8 bảng = 200 ảnh mỗi phiên, để phiên không phải mang theo cả nghìn ảnh
 CRITERIA = ("dung_luot", "cam_xuc", "rieng", "du_anh", "khac")
 PASS, SPARE, ENOUGH_PHOTOS = 17, 13, 3
+CLIP_LONG, LIVE_SECS, STILL_SECS, SLOWEST = 10, 2.5, 2, 2   # clip từ 10 giây phải ghi khúc; một Live Photo, một ảnh tĩnh đáng bao nhiêu giây; làm chậm tối đa 2 lần
+NEAR = 3   # kiểu mở, kiểu kết không lặp lại trong 3 video liền nhau
 FACES_PER_POST, FACE_POSTS = 1, 4   # mục 3.1 luật kênh: mỗi bài tối đa 1 ảnh lộ mặt, tối đa 1/4 số bài có ảnh lộ mặt
 ANGLES = {"dep": "phong cảnh và thiên nhiên; màu sắc, ánh sáng, thời tiết; chi tiết nhỏ",
           "vui": "buồn cười mà không cần thấy mặt ai; kỳ vọng và thực tế; đồ vật, con vật, thời tiết trêu mình",
@@ -91,11 +94,66 @@ def score(item: dict, where: str) -> list[str]:
     return []
 
 
+def spans(rows, secs: float) -> bool:
+    """Danh sách [từ, tới] tính bằng giây, nằm trong clip."""
+    return isinstance(rows, list) and bool(rows) and all(isinstance(r, (list, tuple)) and len(r) == 2 and all(type(v) in (int, float) for v in r) and 0 <= r[0] < r[1] <= secs + 0.5 for r in rows)
+
+
+def clash(a: list, b: list) -> bool:
+    """Hai danh sách khúc đè lên nhau hơn nửa giây."""
+    return any(min(x[1], y[1]) - max(x[0], y[0]) > 0.5 for x in a for y in b)
+
+
+def videos(root: Path, trip: str, live: list[dict]) -> list[str]:
+    """Luật của plan toàn video: đủ chuyển động, đủ dài, không lộ mặt, không lặp lại. `live` xếp theo thứ tự làm."""
+    info, bad, taken = {p["id"]: p for p in photos(root, trip)}, [], []
+    cut = {r["id"]: r.get("khuc") or [] for part in parts(root, trip) for r in load(trip_dir(root, trip) / f"catalog/part-{part}.json")}
+    moving = any("secs" in p or p.get("motion") for p in info.values())
+    for n, r in enumerate(live):
+        w = r.get("id") or f"nội dung {n + 1}"
+        if r.get("loai") != "video":
+            bad.append(f"{w}: kênh chỉ làm video (`chi_video` trong config.json). Chuyển thành video, gộp vào bài khác, hoặc đặt `bo`")
+            continue
+        bad += need(r, w, dai=int, khung=str, kieu_mo=str, kieu_ket=str, tieng=str)
+        if type(r.get("dai")) is int and not 10 <= r["dai"] <= 45:
+            bad.append(f"{w}: `dai` từ 10 đến 45 giây")
+        if r.get("khung") not in FRAMES:
+            bad.append(f"{w}: `khung` phải là {', '.join(FRAMES)}")
+        secs, shots, still = 0.0, 0, 0
+        for a in [a for a in r.get("anh") or [] if isinstance(a, dict) and a.get("id") in info]:
+            p = info[a["id"]]
+            if "secs" in p:
+                if not spans(a.get("khuc"), p["secs"]):
+                    bad.append(f"{w}: {a['id']} cần `khuc`, ví dụ [[12, 18.5]], trong 0–{p['secs']} giây")
+                    continue
+                secs, shots = secs + sum(y - x for x, y in a["khuc"]), shots + len(a["khuc"])
+                if a.get("ne_mat") and clash(a["khuc"], [[k["tu"], k["den"]] for k in cut.get(a["id"], []) if k.get("mat_ro")]):
+                    bad.append(f"{w}: {a['id']} ghi `ne_mat` nhưng khúc đã chọn đè lên khúc lộ mặt trong catalog")
+                bad += [f"{w}: {a['id']} dùng lại khúc của {other}" for other, i, k in taken if i == a["id"] and other != w and clash(a["khuc"], k)]
+                taken.append((w, a["id"], a["khuc"]))
+            elif a.get("live"):
+                if not p.get("motion"):
+                    bad.append(f"{w}: {a['id']} không phải Live Photo, bỏ `live`")
+                secs, shots = secs + LIVE_SECS, shots + 1
+            else:
+                secs, shots, still = secs + STILL_SECS, shots + 1, still + 1
+        if moving and still > max(1, shots // 5):
+            bad.append(f"{w}: {still} ảnh tĩnh trên {shots} cảnh. Ảnh chỉ khoảng 20%: thay bằng clip, Live Photo, hoặc tạm hoãn bài này")
+        if type(r.get("dai")) is int and secs * SLOWEST < r["dai"]:
+            bad.append(f"{w}: có {secs:.0f} giây tư liệu, không đủ cho video {r['dai']} giây. Rút ngắn, thêm khúc, hoặc gộp với bài khác")
+        for before in live[max(0, n - NEAR):n]:
+            bad += [f"{w}: `{k}` giống {before.get('id') or before.get('ten')}, đổi kiểu khác" for k in ("kieu_mo", "kieu_ket") if r.get(k) and str(r[k]).strip().lower() == str(before.get(k, "")).strip().lower()]
+        if n and r.get("khung") and r["khung"] == live[n - 1].get("khung"):
+            bad.append(f"{w}: cùng khung {r['khung']} với bài ngay trước")
+    return bad
+
+
 def look(root, trip, part=""):
     rows, want, bad = read(trip_dir(root, trip) / f"catalog/part-{part}.json"), parts(root, trip)[part], []
     if not isinstance(rows, list):
         raise NotMet("file phải là một danh sách")
     count = Counter(r.get("id") for r in rows)
+    long = {p["id"]: p["secs"] for p in photos(root, trip) if p.get("secs", 0) >= CLIP_LONG}
     if missing := [i for i in want if not count[i]]:
         bad.append(f"thiếu {len(missing)} ảnh: {', '.join(missing[:40])}")
     bad += [f"{i}: không thuộc phần này" for i in count if i not in set(want)] + [f"{i}: có {n} dòng" for i, n in count.items() if n > 1]
@@ -106,6 +164,10 @@ def look(root, trip, part=""):
             bad.append(f"{w}: ảnh `loai_bo` thì `co_gi` phải đúng là \"không dùng\", và để trống chu_y, cam_xuc, rieng_tu. File này công khai")
         if type(r.get("diem")) is int and not 1 <= r["diem"] <= 5:
             bad.append(f"{w}: `diem` ngoài 1–5")
+        if w in long and not r.get("loai_bo"):
+            k = r.get("khuc")
+            if not isinstance(k, list) or not all(isinstance(x, dict) and isinstance(x.get("co_gi"), str) and isinstance(x.get("mat_ro"), bool) for x in k) or not spans([[x.get("tu"), x.get("den")] for x in k], long[w]):
+                bad.append(f"{w}: clip dài {long[w]} giây cần `khuc`: danh sách {{tu, den, co_gi, mat_ro}}, giây nằm trong clip")
     fail(bad)
 
 
@@ -186,7 +248,7 @@ def plan(root, trip, part=""):
     if not rows:
         raise NotMet("plan.json cần `noi_dung` là danh sách không rỗng")
     face, with_face = faces(root, trip), []
-    lead, use, live = Counter(), Counter(), [r for r in rows if r.get("trang_thai") != "bo"]
+    lead, use, live = Counter(), Counter(), [r for r in rows if alive(r)]
     for n, r in enumerate(rows, 1):
         w = r.get("id") or f"nội dung {n}"
         bad += need(r, w, ten=str, y_chinh=str, cam_xuc=str, cau_mo=str, anh=list, khoanh_khac=list) + score(r, w)
@@ -213,6 +275,8 @@ def plan(root, trip, part=""):
         bad.append(f"{len(with_face)} bài có ảnh lộ mặt ({', '.join(with_face)}), plan {len(live)} bài chỉ được {most}")
     bad += [f"{i}: làm ảnh mở đầu cho {n} nội dung, chỉ được 1" for i, n in lead.items() if n > 1]
     bad += [f"{i}: dùng ở {n} nội dung, tối đa 2" for i, n in use.items() if n > 2]
+    if select_episode.config(root).get("chi_video"):
+        bad += videos(root, trip, live)
     given = [r["id"] for r in rows if r.get("id")]
     if len(set(given)) != len(given):
         bad.append("mã nội dung bị trùng")
@@ -293,6 +357,6 @@ def merge_catalog(root: Path, trip: str) -> None:
     for part in parts(root, trip):
         seen |= {r["id"]: r for r in load(folder / f"catalog/part-{part}.json")}
     keep = ("taken", "group", "rank", "of", "fav", "sharp", "burnt", "secs", "sound", "motion")
-    lines = [json.dumps({"id": p["id"]} | {k: p[k] for k in keep if p.get(k) not in (None, False, "")} | {k: v for k, v in seen[p["id"]].items() if k != "id" and v not in (False, "")},
+    lines = [json.dumps({"id": p["id"]} | {k: p[k] for k in keep if p.get(k) not in (None, False, "")} | ({"doc": True} if "secs" in p and p["h"] > p["w"] else {}) | {k: v for k, v in seen[p["id"]].items() if k != "id" and v not in (False, "")},
                         ensure_ascii=False) for p in photos(root, trip)]
     (folder / "catalog.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")

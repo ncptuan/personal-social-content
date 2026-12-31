@@ -6,6 +6,8 @@
 **Câu mở (nháp):** Ngày 1: bịch nước. Ngày 2: gậy.
 **Điểm:** 19/25 (dung_luot 3, cam_xuc 4, rieng 5, du_anh 3, khac 4)
 
+**Bỏ:** chỉ có hai khúc ngắn; clip ngày hai đã thành cảnh kết của AG-20
+
 ## Thứ tự ảnh
 
 1. `v0012` mở đầu, ngày 1: khúc hai người đi trước, bịch nước trên tay, khoảng giây 16 đến 20

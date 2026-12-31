@@ -1,0 +1,26 @@
+{
+ "ten": "Miền Tây mà không giống miền Tây",
+ "chu_de": "Giấu tên nơi tới cuối: rừng tràm Trà Sư và Núi Cấm, An Giang",
+ "nhan_ai": true,
+ "canh": [
+  {"clip": "v0147", "tu": 359.0, "dai": 1.5, "nhanh": 1.6, "khung": [0.42, 0, 0.76], "chu": [{"t": 0.05, "chu": "Đoán thử|đây là *đâu?*"}]},
+  {"clip": "v0147", "tu": 375.0, "dai": 1.4, "nhanh": 1.6, "khung": [0.42, 0, 0.7], "chu": [{"t": 0.05, "chu": "Không phải|*Amazon* nha."}]},
+  {"clip": "v0147", "tu": 321.6, "dai": 0.6, "nhanh": 1.4, "khung": [0.42, 0, 0.76]},
+  {"clip": "v0102", "tu": 16.5, "dai": 2.3, "nhanh": 1.4, "khung": [0.55, 0, 1], "chu": [{"t": 0.3, "chu": "Trên đầu|toàn *tổ chim.*"}]},
+  {"clip": "v0109", "tu": 1.2, "dai": 1.2, "nhanh": 1.3, "khung": [0.5, 0, 1]},
+  {"kling": "k1", "anh": "p0017", "anh_cuoi": "p0071", "khung": [0.5, 0, 0.96], "dai": 4.4, "chan_troi": 0.37, "tien": 0.08,
+   "tieng": {"clip": "v0109", "tu": 40, "to": -4},
+   "dong_ho": {"tu": "12:22", "toi": "16:38", "y": 0.11},
+   "chu": [{"t": 0.3, "het": 2.3, "y": 0.55, "chu": "Hôm trước|còn đứng *trên núi.*"}, {"t": 2.6, "y": 0.55, "chu": "Quay lại đã|thấy *mưa* tới."}],
+   "lenh": "Time-lapse from a fixed tripod viewpoint on a mountain in the Mekong Delta. White cumulus clouds drift and thicken, the sky turns heavy blue-grey, a curtain of rain slowly approaches over the flat green rice fields, light on the land fades from sunny to overcast. Foreground trees sway gently in the wind. The camera does not move. Photorealistic, natural colours.",
+   "tranh": "camera movement, zoom, new buildings, people, birds, text, watermark, lightning, morphing terrain, distorted trees, oversaturated"},
+  {"clip": "v0109", "tu": 18.6, "dai": 2.9, "nhanh": 1.9, "khung": [0.52, 0, 1], "chu": [{"t": 0.1, "chu": "Hôm sau xuống rừng,|chui *cầu tre.*", "co": 92, "y": 0.42}]},
+  {"clip": "v0147", "tu": 330.0, "dai": 1.4, "nhanh": 2.2, "khung": [0.42, 0, 0.76]},
+  {"kling": "k2", "anh": "p0151", "khung": [0.5, 0, 1], "dai": 3.6, "chan_troi": 0.46, "tien": 0.34,
+   "tieng": {"clip": "v0102", "tu": 4, "to": 0},
+   "chu": [{"t": 0.2, "y": 0.22, "chu": "Leo lên tháp|mới thấy rừng|*rộng cỡ này.*"}],
+   "lenh": "Smooth slow aerial drone shot flying forward just above a vast dense green melaleuca forest canopy toward a single lone mountain on the horizon. Treetops pass underneath with natural parallax and sway lightly in the wind, thin clouds drift slowly in an overcast sky. The mountain keeps its exact shape. Photorealistic, natural colours, steady speed.",
+   "tranh": "people, buildings, roads, birds, text, watermark, fast motion, camera shake, changing mountain shape, extra mountains, oversaturated"},
+  {"clip": "v0147", "tu": 409.0, "dai": 3.0, "nhanh": 1.5, "khung": [0.42, 0, 0.76], "chu": [{"t": 0.1, "het": 1.7, "chu": "Rừng tràm|*Trà Sư,* An Giang."}, {"t": 1.75, "chu": "Miền Tây|có *núi* nha."}]}
+ ]
+}

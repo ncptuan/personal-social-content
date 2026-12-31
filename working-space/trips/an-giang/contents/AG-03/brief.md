@@ -2,21 +2,27 @@
 
 **Ý chính:** Lên tới tháp, trước mặt là cả rừng lẫn núi, còn mình thì gục trên lan can.
 **Cảm xúc để lại:** cười, tự trào
-**Định dạng:** Carousel kể chuyện
+**Định dạng:** Video dọc
 **Câu mở (nháp):** Cảnh đẹp lắm. Nghe nói vậy.
 **Điểm:** 23/25 (dung_luot 5, cam_xuc 4, rieng 5, du_anh 4, khac 5)
 
-## Thứ tự ảnh
+## Cách dựng
 
-1. `p0159` mở đầu: mình (mũ hồng) gục trên lan can, sau lưng là rừng và núi
-2. `p0149` đúng khung cảnh đang bị bỏ lỡ
-3. `p0129` kết: tự chụp cả nhóm trên thuyền, hồi còn pin (chụp trước đó nửa tiếng)
+- **Dài:** khoảng 12 giây
+- **Khung:** C, đối lập
+- **Mở:** cảnh rộng nhất lên đầu, giọng tỉnh
+- **Kết:** cú chốt: chiếc mũ gục xuống lan can, giữ yên
+- **Tiếng:** gió trên tháp; nhạc hoành tráng tắt ngang đúng lúc thấy người gục
 
-## Ảnh dự bị
+## Tư liệu, theo thứ tự
 
-- `p0151`
+1. `p0151` (phần chuyển động) mở: biển rừng và ngọn núi đứng riêng
+2. `p0149` (phần chuyển động) rừng tràm, dãy núi, mây dày
+3. `p0153` (phần chuyển động) hai người quay lưng bên lan can, một người giơ máy chụp
+4. `p0159` kết, ảnh tĩnh: mình (mũ hồng) gục trên lan can, sau lưng là cả rừng và núi
 
 ## Lưu ý
 
-- p0129: mặt cả nhóm rõ nét (ảnh lộ mặt duy nhất của plan)
 - p0159: nhãn hiệu trên mũ hiện rõ
+- p0149: mép dưới có mái che, mép phải dính lan can, nên cắt
+- Live Photo chỉ 2,6–2,9 giây và khoảng 1080 điểm sau khi cắt dọc: video phải ngắn

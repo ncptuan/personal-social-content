@@ -6,7 +6,7 @@
 **Câu mở (nháp):** Pin người: theo dõi trực tiếp hai ngày.
 **Điểm:** 21/25 (dung_luot 4, cam_xuc 5, rieng 4, du_anh 5, khac 3)
 
-## Thứ tự ảnh
+## Tư liệu, theo thứ tự
 
 1. `p0005` mở đầu: mặt đẫm mồ hôi, gần 10 giờ sáng
 2. `v0002` khúc ngắn leo bậc đá, tránh sạp hàng và người lạ

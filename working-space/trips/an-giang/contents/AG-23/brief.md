@@ -6,6 +6,8 @@
 **Câu mở (nháp):** Hôm qua đứng trên núi. Hôm nay đứng nhìn núi.
 **Điểm:** 18/25 (dung_luot 3, cam_xuc 4, rieng 4, du_anh 4, khac 3)
 
+**Bỏ:** gần như chỉ có ảnh, dùng chung cảnh với AG-03 và AG-09
+
 ## Thứ tự ảnh
 
 1. `p0149` mở đầu: từ tháp nhìn qua rừng ra núi

@@ -6,7 +6,9 @@
 **Câu mở (nháp):** Phim tài liệu về núi. Mở đầu bằng bê tông.
 **Điểm:** 18/25 (dung_luot 2, cam_xuc 3, rieng 5, du_anh 3, khac 5)
 
-## Thứ tự ảnh
+**Bỏ:** đã gộp vào AG-20
+
+## Tư liệu, theo thứ tự
 
 1. `v0013` mở đầu: hai giây mặt đường và mũi giày, sống nhờ lời bình
 2. `v0003` chỉ lấy khoảng giây 17–20 và 27–29, túi và ống quần lướt sát máy, không có mặt; bỏ khúc quanh giây 23 vì khung hình kém lịch sự

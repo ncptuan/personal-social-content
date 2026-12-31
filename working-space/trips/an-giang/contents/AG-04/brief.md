@@ -6,7 +6,7 @@
 **Câu mở (nháp):** Gửi cho đứa lúc nào cũng phải bám tay bạn mới đi nổi.
 **Điểm:** 21/25 (dung_luot 4, cam_xuc 5, rieng 4, du_anh 4, khac 4)
 
-## Thứ tự ảnh
+## Tư liệu, theo thứ tự
 
 1. `v0015` cả bài là clip này: hai người khoác tay, rồi ba người níu nhau cười; cắt khúc giữa chỉ có đường trống
 

@@ -1,5 +1,7 @@
 # Phân tích chuyến đi và plan tổng thể
 
+> **Cập nhật 31/12/2026:** plan giờ chỉ gồm video. Số bài tuỳ lượng clip (thường 5–12), không còn đích 25; cách chia carousel, bộ ảnh, một ảnh bên dưới đã cũ. Luật hiện hành: skill `trip-plan`.
+
 Ngày: 29/12/2026. Thiết kế công đoạn quan trọng nhất: từ ~1000 ảnh ra một plan tổng, rồi từng nội dung được thực hiện riêng. Bổ sung cho [05](05-plan-thuc-hien.md) và [06](06-phan-tich-trend-ai-video.md); chỗ nào khác thì theo file này.
 
 ## 1. Khung tổng

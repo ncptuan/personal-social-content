@@ -54,15 +54,16 @@ def build(trip: str, work: Path) -> str:
     ideas = json.loads((folder / "ideas.json").read_text(encoding="utf-8"))
     status = plan_files.statuses(folder / "plan.md")
     out = [f"<h1>Plan: {e(trip)}</h1>"]
-    live = [c for c in plan["noi_dung"] if c.get("trang_thai") != "bo"]
+    live = [c for c in plan["noi_dung"] if plan_files.alive(c)]
     out.append(f'<p class="dim">{len(live)} nội dung, theo thứ tự đề xuất đăng. Muốn sửa: chạy lại workflow, gõ vào ô “Ý muốn sửa”, ví dụ '
                f'“bỏ {e(live[0]["id"]) if live else "XX-01"}, bài 5 thêm ảnh con mèo”. Ưng rồi thì merge Pull Request.</p>')
     for c in plan["noi_dung"]:
-        gone = c.get("trang_thai") == "bo"
+        gone = not plan_files.alive(c)
         out.append(f'<article{" class=out" if gone else ""}><h2><span class="id">{e(c["id"])}</span> {e(c["ten"])}</h2>'
                    f'<p class="dim">{e(plan_files.KINDS[c["loai"]])} · {sum(c["diem"].values())}/25 · {e(status.get(c["id"], ""))}</p>'
-                   f'<p>{e(c["y_chinh"])}</p><p>“{e(c["cau_mo"])}”</p>'
-                   f'<div class="strip">{"".join(picture(work, a["id"], a.get("vai_tro", "")) for a in c["anh"])}</div>')
+                   + (f'<p class="dim">{c["dai"]} giây · khung {e(c["khung"])}, {e(plan_files.FRAMES[c["khung"]])} · mở: {e(c["kieu_mo"])} · kết: {e(c["kieu_ket"])}</p>' if c.get("khung") else "")
+                   + f'<p>{e(c["y_chinh"])}</p><p>“{e(c["cau_mo"])}”</p>'
+                   f'<div class="strip">{"".join(picture(work, a["id"], plan_files.material(a).split("` ", 1)[1]) for a in c["anh"])}</div>')
         for ask in c.get("can_xac_nhan", []):
             out.append(f'<p class="ask">Cần bạn xác nhận: {e(ask)}</p>')
         for warn in c.get("canh_bao", []):

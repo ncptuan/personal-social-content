@@ -1,12 +1,28 @@
-# AG-09 – Cùng một chỗ đứng, cách nhau 4 tiếng
+# AG-09 – Cùng một chỗ, trưa nắng, chiều mưa
 
-**Ý chính:** Trên Núi Cấm, cùng con kênh, cùng khoảnh đất trắng: buổi trưa mây bông, buổi chiều mưa kéo tới. Làm kiểu vuốt hoặc chuyển mờ.
+**Ý chính:** Bản tin thời tiết một ngày trên Núi Cấm: 12:22 mây bông, 16:38 mưa kéo tới, cùng con kênh, cùng khoảnh đất trắng.
 **Cảm xúc để lại:** trầm trồ
-**Định dạng:** Thử nghiệm
-**Câu mở (nháp):** Cùng một chỗ. Trưa mây trắng, chiều mưa tới.
+**Định dạng:** Video dọc
+**Câu mở (nháp):** Dự báo hôm nay: nắng.
 **Điểm:** 21/25 (dung_luot 4, cam_xuc 4, rieng 4, du_anh 4, khac 5)
 
-## Thứ tự ảnh
+## Cách dựng
 
-1. `p0017` mở đầu: 12 giờ trưa, dùng Live Photo, căn trùng khung với tấm sau
-2. `p0071` hơn 4 giờ chiều, mưa kéo tới, dùng Live Photo
+- **Dài:** khoảng 14 giây
+- **Khung:** D, một chỗ, một thay đổi
+- **Mở:** giọng bản tin: giờ và một chữ 'nắng' trên trời xanh
+- **Kết:** quay về đúng khung hình đầu, khác thời tiết, chìm vào mưa
+- **Tiếng:** gió, rồi nền trầm dần; gần như không nhạc. Không giả tiếng mưa nếu không có tiếng thật
+
+## Tư liệu, theo thứ tự
+
+1. `p0017` (phần chuyển động) mở, 12:22: mây trắng trên đồng; căn trùng khung với cảnh cuối
+2. `v0014` giây 79–81.5: 12:04: trời xanh trên tán cây
+3. `p0018` (phần chuyển động) 12:22: sườn núi còn nắng
+4. `p0071` (phần chuyển động) kết, 16:38: đúng khung cũ, mưa kéo tới; quay chậm, giữ lâu nhất
+
+## Lưu ý
+
+- Live Photo chỉ 1920×1440 và 2,9 giây: cắt dọc sẽ mềm hình; cảnh rộng có thể ghép ảnh gốc 12 MP với chuyển động nhẹ
+- p0018: mảng mờ trên sườn núi có thể là khói, không gọi là sương
+- Không viết 'phát từ Nhà Của Mây' vì chưa chắc chỗ chụp

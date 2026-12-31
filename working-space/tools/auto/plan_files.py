@@ -7,8 +7,16 @@ from pathlib import Path
 
 import select_episode
 
-TODO, DROPPED = "⬜ chưa làm", "❌ bỏ"
+TODO, DROPPED, HELD = "⬜ chưa làm", "❌ bỏ", "⏸ tạm hoãn"
 KINDS = {"carousel": "Carousel kể chuyện", "bo-anh": "Bộ ảnh một ý", "mot-anh": "Một ảnh, một câu", "video": "Video dọc", "thu-nghiem": "Thử nghiệm"}
+
+
+FRAMES = {"A": "một chuyến đi liền mạch", "B": "đếm danh sách", "C": "đối lập", "D": "một chỗ, một thay đổi"}   # docs/04, mục 9
+
+
+def alive(c: dict) -> bool:
+    """Bài còn trong kế hoạch: chưa bỏ, chưa tạm hoãn."""
+    return c.get("trang_thai") not in ("bo", "hoan")
 
 
 def trip_dir(root: Path, trip: str) -> Path:
@@ -58,24 +66,39 @@ def render(root: Path, trip: str) -> list[str]:
     out = [f"# Plan: {trip}", "", "> Bảng do máy viết từ `plan.json`. Muốn sửa nội dung: chạy lại workflow và gõ vào ô \"Ý muốn sửa\". "
            "Riêng cột Status sửa tay được: đổi `⬜` thành `❌ bỏ` hoặc `⏸ tạm hoãn` thì máy bỏ qua dòng đó.", "",
            "**Status:** `⬜ chưa làm` → `🎨 đang làm` → `👀 chờ duyệt` → `✅ đã duyệt` → `📤 đã đăng`.", "",
-           "| ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Ảnh | Status | Link |", "|---|---|---|---|---|---|---|---|---|"]
+           "| ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Tư liệu | Status | Link |", "|---|---|---|---|---|---|---|---|---|"]
     for n, c in enumerate(plan["noi_dung"], 1):
         now = old.get(c["id"], TODO)
         if c.get("trang_thai") == "bo" and now.startswith(("⬜", "⏸")):
             now = DROPPED
+        if c.get("trang_thai") == "hoan" and now.startswith("⬜"):
+            now = HELD
         out.append(f"| {c['id']} | {n} | {sum(c['diem'].values())} | {cell(c['ten'])} | {KINDS[c['loai']]} | "
                    f"{cell(', '.join(moments[k] for k in c['khoanh_khac']))} | {len(c['anh'])} | {now} | [brief](contents/{c['id']}/brief.md) |")
         brief(folder, c)
     (folder / "plan.md").write_text("\n".join(out) + "\n", encoding="utf-8")
-    return [c["id"] for c in plan["noi_dung"] if c.get("trang_thai") != "bo"]
+    return [c["id"] for c in plan["noi_dung"] if alive(c)]
+
+
+def material(a: dict) -> str:
+    """Một dòng tư liệu: mã, khúc giây, vai trò."""
+    cuts = ", ".join(f"{x:g}–{y:g}" for x, y in a.get("khuc", []))
+    return f"`{a['id']}` " + (f"giây {cuts}: " if cuts else "(phần chuyển động) " if a.get("live") else "") + a.get("vai_tro", "")
 
 
 def brief(folder: Path, c: dict) -> None:
     f = folder / "contents" / c["id"] / "brief.md"
     f.parent.mkdir(parents=True, exist_ok=True)
     out = [f"# {c['id']} – {cell(c['ten'])}", "", f"**Ý chính:** {c['y_chinh']}", f"**Cảm xúc để lại:** {c['cam_xuc']}", f"**Định dạng:** {KINDS[c['loai']]}",
-           f"**Câu mở (nháp):** {c['cau_mo']}", f"**Điểm:** {sum(c['diem'].values())}/25 ({', '.join(f'{k} {v}' for k, v in c['diem'].items())})", "", "## Thứ tự ảnh", ""]
-    out += [f"{i}. `{a['id']}` {a.get('vai_tro', '')}" for i, a in enumerate(c["anh"], 1)]
+           f"**Câu mở (nháp):** {c['cau_mo']}", f"**Điểm:** {sum(c['diem'].values())}/25 ({', '.join(f'{k} {v}' for k, v in c['diem'].items())})", ""]
+    if c.get("khung"):
+        out += ["## Cách dựng", "", f"- **Dài:** khoảng {c['dai']} giây", f"- **Khung:** {c['khung']}, {FRAMES[c['khung']]}", f"- **Mở:** {c['kieu_mo']}", f"- **Kết:** {c['kieu_ket']}", f"- **Tiếng:** {c['tieng']}", ""]
+    if c.get("video"):
+        out += [f"**Đã dựng:** [{c['video']}](../../videos/{c['video']}/video.json)", ""]
+    if c.get("ly_do_bo"):
+        out += [f"**{'Tạm hoãn' if c.get('trang_thai') == 'hoan' else 'Bỏ'}:** {c['ly_do_bo']}", ""]
+    out += ["## Tư liệu, theo thứ tự" if c["loai"] == "video" else "## Thứ tự ảnh", ""]
+    out += [f"{i}. {material(a)}" for i, a in enumerate(c["anh"], 1)]
     for title, items in (("Ảnh dự bị", [f"`{x}`" for x in c.get("du_phong", [])]), ("Cần bạn xác nhận", c.get("can_xac_nhan", [])), ("Lưu ý", c.get("canh_bao", []))):
         if items:
             out += ["", f"## {title}", "", *[f"- {x}" for x in items]]

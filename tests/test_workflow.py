@@ -45,11 +45,17 @@ def anh(tmp_path_factory):
     return d
 
 
+def chi_video(root, bat):
+    f = root / T / "auto/config.json"
+    f.write_text(json.dumps(json.loads(f.read_text()) | {"chi_video": bat}, ensure_ascii=False, indent=2))
+
+
 @pytest.fixture(scope="session")
 def mau(tmp_path_factory):
     d = tmp_path_factory.mktemp("mau") / "repo"; d.mkdir()
     for x in (".claude", ".github", "tests", "working-space", "CLAUDE.md", ".gitignore"):
         (shutil.copytree(GOC / x, d / x, ignore=shutil.ignore_patterns("__pycache__", "trips")) if (GOC / x).is_dir() else shutil.copy(GOC / x, d / x))
+    chi_video(d, False)   # phần lớn test dùng ảnh tự vẽ và bài ảnh; plan toàn video có test riêng
     git(d, "init", "-q", "-b", "main"); git(d, "add", "-A"); git(d, "commit", "-qm", "gốc")
     return d
 
@@ -110,6 +116,53 @@ def test_clip(repo, tmp_path):
     assert [x["id"] for x in p] == ["p0001", "v0002", "p0003"]          # giờ UTC của clip được đổi sang giờ Việt Nam
     assert p[0]["group"] == p[2]["group"] and p[1]["of"] == 1            # clip chen giữa không cắt đôi loạt ảnh
     assert p[1]["secs"] == 5.0 and not p[1]["sound"]
+
+
+def test_plan_toan_video(repo, tmp_path, monkeypatch):
+    """Clip dài có dải khung và khúc; plan chỉ nhận video, đủ tư liệu, không lặp lại, không lộ mặt."""
+    d = tmp_path / "phim"
+    for n, gio in enumerate(("06", "10", "12")):   # ba bài giả, mỗi bài hai clip và một ảnh
+        ve(d / f"A{n}.JPG", n, f"2026:11:01 {gio}:30:00")
+    for n, co in enumerate(("360x640", "640x360", "360x640", "360x640", "640x360", "360x640")):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc=size={co}:rate=5:duration=12", "-metadata", f"creation_time=2026-11-01T0{n}:00:00Z", str(d / f"C{n}.MP4")], check=True)
+    monkeypatch.setenv("TRIP_WORK", str(tmp_path / "w4")); chi_video(repo, True); git(repo, "commit", "-qam", "chỉ video")
+    nhap(repo, d)
+    dai = sorted((tmp_path / "w4" / CH / "strips").glob("*.jpg"))
+    assert len(dai) == 6 and all(f.stem.startswith("v") for f in dai)
+    ma, ra = chay(repo); assert ma == 0, ra
+    git(repo, "checkout", "-q", "main"); ma, ra = chay(repo, "--y-sua", "bỏ bài đầu, thêm một bài"); assert ma == 0, ra
+    assert '"doc": true' in (repo / DIR / "catalog.jsonl").read_text() and "**Khung:**" in (repo / DIR / "contents/DL-02/brief.md").read_text()
+    r = subprocess.run(["uv", "run", "--script", f"{T}/photo/plan_page.py", CH], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 0 and "khung B" in (tmp_path / "w4" / CH / "plan.html").read_text(), r.stderr
+    sys.path.insert(0, str(repo / T / "auto"))
+    import checks, plan_files
+    v = [p["id"] for p in doc(repo, "photos.json")["photos"] if "secs" in p]; p = [x["id"] for x in doc(repo, "photos.json")["photos"] if "secs" not in x]
+    goc = {"loai": "video", "khoanh_khac": ["K1"], "diem": dict.fromkeys(checks.CRITERIA, 4), "y_chinh": "a", "cam_xuc": "b", "cau_mo": "c", "dai": 12, "tieng": "gió"}
+    def bai(n, **k):
+        return goc | {"id": f"DL-0{n}", "ten": f"bài {n}", "khung": "ABCD"[n % 4], "kieu_mo": f"m{n}", "kieu_ket": f"k{n}", "anh": [{"id": v[n], "khuc": [[0, 8]]}]} | k
+    cu = [c | {"trang_thai": "bo"} for c in doc(repo, "plan.json")["noi_dung"] if c["id"] not in ("DL-01", "DL-02", "DL-03")]
+    def thu(*b):
+        plan_files.save(repo / DIR / "plan.json", {"noi_dung": [*b, *cu, *[bai(n, trang_thai="hoan") for n in (1, 2, 3) if f"DL-0{n}" not in {x["id"] for x in b}]], "yeu_thich_bo": {}})
+        try:
+            checks.plan(repo, CH)
+        except checks.NotMet as e:
+            return str(e)
+        return ""
+    assert thu(bai(1), bai(2), bai(3)) == ""
+    assert "chỉ làm video" in thu(bai(1, loai="carousel", anh=[{"id": i} for i in p]))
+    assert "cần `khuc`" in thu(bai(1, anh=[{"id": v[1]}])) and "cần `khuc`" in thu(bai(1, anh=[{"id": v[1], "khuc": [[5, 40]]}]))
+    assert "không đủ cho video 30" in thu(bai(1, dai=30))
+    assert "ảnh tĩnh" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]]}, {"id": p[0]}, {"id": p[1]}]))
+    assert "không phải Live Photo" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]]}, {"id": p[0], "live": True}]))
+    assert "`kieu_ket` giống DL-01" in thu(bai(1), bai(2), bai(3, kieu_ket="K1")) and "cùng khung B" in thu(bai(1), bai(2, khung="B"))
+    assert "dùng lại khúc của DL-01" in thu(bai(1), bai(2, anh=[{"id": v[2], "khuc": [[0, 8]]}, {"id": v[1], "khuc": [[6, 12]]}]))
+    assert thu(bai(1), bai(2, anh=[{"id": v[2], "khuc": [[0, 8]]}, {"id": v[1], "khuc": [[8, 12]]}])) == ""
+    f = repo / DIR / "catalog/part-01.json"; c = json.loads(f.read_text())
+    f.write_text(json.dumps([r | ({"mat_ro": True, "khuc": [{"tu": 5, "den": 7, "co_gi": "mặt", "mat_ro": True}]} if r["id"] == v[1] else {}) for r in c]))
+    assert "đè lên khúc lộ mặt" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]], "ne_mat": True}]))
+    f.write_text(json.dumps([{k: x for k, x in r.items() if k != "khuc"} for r in c]))
+    with pytest.raises(checks.NotMet, match="cần `khuc`"):
+        checks.look(repo, CH, "01")
 
 
 def test_live_photo_va_anh_bi_loai(repo, tmp_path, monkeypatch):
@@ -316,3 +369,61 @@ def test_lam_lai_plan_van_nho_loi_chu_kenh(repo):
     import stage1
     job = stage1.Trip.__new__(stage1.Trip); job.state = doc(repo, "auto/stage1.json")
     assert "Núi Cấm" in job.told()
+
+
+def test_dung_video(repo, tmp_path):
+    """Một clip thật, một cảnh Kling chưa có rồi có: ra đúng khổ, đúng độ dài, có tiếng, và báo cảnh còn thiếu."""
+    work = tmp_path / "anh" / CH; (work / "goc").mkdir(parents=True, exist_ok=True)
+    ve(work / "goc/p0001.jpg", 1, "2026:11:01 06:00:00")
+    def clip(f, size):
+        f.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc=size={size}:rate=30:duration=3", "-f", "lavfi", "-i", "sine=duration=3", "-pix_fmt", "yuv420p", str(f)], check=True)
+    clip(work / "goc/v0002.mp4", "1280x720")
+    f = repo / DIR / "videos/V01/video.json"; f.parent.mkdir(parents=True)
+    f.write_text(json.dumps({"canh": [
+        {"clip": "v0002", "tu": 0, "dai": .5, "nhanh": 1.5, "khung": [.5, 0, 1], "chu": [{"t": 0, "chu": "Một *hai ba* bốn|năm"}]},
+        {"kling": "k1", "anh": "p0001", "khung": [.5, 0, 1], "dai": .5, "tieng": {"clip": "v0002", "tu": 1}, "lenh": "clouds", "tranh": "people"}]}))
+    def dung(*a):
+        r = subprocess.run(["uv", "run", "--script", f"{T}/video/make_video.py", CH, "V01", *a], cwd=repo, capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        return r.stdout
+    assert "CHƯA CÓ KLING: k1" in dung()
+    ra = work / "out/V01/V01.mp4"
+    do = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(ra)], capture_output=True, text=True).stdout)
+    v = next(s for s in do["streams"] if s["codec_type"] == "video")
+    assert (v["width"], v["height"], v["nb_frames"]) == (1080, 1920, "30") and any(s["codec_type"] == "audio" for s in do["streams"])
+    dung("--kling"); assert (work / "out/V01/kling/k1-dau.png").is_file() and "clouds" in (work / "out/V01/kling/cau-lenh.txt").read_text()
+    clip(work / "kling/V01/k1.mp4", "720x1280")
+    assert "CHƯA CÓ KLING" not in dung()
+    (work.parent / "nhac").mkdir()
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=200:duration=4", str(work.parent / "nhac/n.wav")], check=True)
+    f.write_text(json.dumps({"mau": "phim", "nhac": {"file": "n.wav", "tu": 0, "phach": .25}, "canh": [   # cắt theo phách, đổi tốc độ, chữ sau cây, hiệu ứng tiếng
+        {"clip": "v0002", "tu": 0, "phach": 2, "toc_do": [[0, 1], [1, 5]], "khung": [.5, 0, 1], "giat": .05, "am": [{"loai": "vut", "t": .5}, {"loai": "dap", "t": 0}]},
+        {"clip": "v0002", "tu": 1, "phach": 2, "khung": [.5, 0, 1], "nhac_duc": True, "sau_cay": [{"t": 0, "y": .2, "chu": "ABC"}]}]}))
+    assert "1.0 giây, 2 cảnh" in dung()
+
+
+def test_dung_video_ket_em(repo, tmp_path):
+    """Kết êm: nối hai khúc nhạc, tan cảnh, chữ hiện dần, chống rung, hình và tiếng tắt dần. Máy báo hình tự nhảy và nội dung đã dùng ở video khác."""
+    goc, nhac = tmp_path / "anh" / CH / "goc", tmp_path / "anh/nhac"; goc.mkdir(parents=True, exist_ok=True); nhac.mkdir()
+    def ff(*a): return subprocess.run(["ffmpeg", "-y", "-v", "error", *a], check=True, capture_output=True).stdout
+    ff("-f", "lavfi", "-i", "testsrc=size=640x360:rate=60:duration=1", "-f", "lavfi", "-i", "smptebars=size=640x360:rate=60:duration=2", "-f", "lavfi", "-i", "sine=duration=3",
+       "-filter_complex", "[0][1]concat=n=2:v=1,format=yuv420p", "-map", "2:a", str(goc / "v0002.mp4"))   # hình tự nhảy ở giây 1
+    ff("-f", "lavfi", "-i", "sine=frequency=200:duration=4", str(nhac / "n.wav"))
+    def viet(ten, **k):
+        f = repo / DIR / f"videos/{ten}/video.json"; f.parent.mkdir(parents=True); f.write_text(json.dumps({"kieu_mo": "câu đố", "nhac": {"file": "n.wav", "phach": .25, "doan": [[0, 4], [2, 8]], "tat": 1}, **k}))
+    canh = [{"clip": "v0002", "tu": .5, "phach": 4, "khung": [.5, 0, 1], "muot": .2},
+            {"clip": "v0002", "tu": 1.2, "phach": 8, "nhanh": .5, "khung": [.5, 0, 1], "mo": .4, "tua": [{"t": .3, "chu": "TRÀ SƯ", "nho": "Rừng tràm", "phong": "chan", "nen": .5}]}]
+    viet("V01", canh=canh, ngay="2026-01-01"); viet("V01b", canh=canh, ngay="2026-01-02")
+    viet("V02", canh=canh, ngay="2026-01-03", mau="sau", ket={"hinh": .8, "tieng": .8}, tua=[{"t": 0, "het": .8, "hien": .1, "chu": "Đây là đâu?"}])
+    r = subprocess.run(["uv", "run", "--script", f"{T}/video/make_video.py", CH, "V02"], cwd=repo, capture_output=True, text=True); assert r.returncode == 0, r.stdout + r.stderr
+    assert "3.0 giây, 2 cảnh" in r.stdout and "HÌNH NHẢY ở giây 0.5" in r.stdout and r.stdout.count("HÌNH NHẢY") == 1
+    assert "nhạc n.wav đã dùng ở" in r.stdout and "clip v0002 giây 0.5–1.5 đã dùng ở V01" in r.stdout and "kiểu mở “câu đố” giống" in r.stdout
+    ra = str(tmp_path / "anh" / CH / "out/V02/V02.mp4")
+    hinh = ff("-i", ra, "-vf", "scale=9:16", "-f", "rawvideo", "-pix_fmt", "gray", "-"); khung = [sum(hinh[i:i + 144]) / 144 for i in range(0, len(hinh), 144)]
+    assert len(khung) == 90 and khung[-1] < 20 < khung[60] and khung[-1] < khung[-8] < khung[-16]   # tắt dần, không cụt
+    tieng = memoryview(ff("-i", ra, "-ac", "1", "-ar", "8000", "-f", "s16le", "-")).cast("h"); to = lambda a, b: sum(abs(x) for x in tieng[int(a * 8000):int(b * 8000)]) / ((b - a) * 8000)
+    assert to(2.8, 2.95) < to(1.4, 1.9) / 4
+    f = repo / DIR / "videos/V01c/video.json"; f.parent.mkdir(); f.write_text(json.dumps({"canh": canh, "nhac": {"file": "n.wav", "phach": .25, "doan": [[0, 4]]}}))
+    r = subprocess.run(["uv", "run", "--script", f"{T}/video/make_video.py", CH, "V01c", "--tieng"], cwd=repo, capture_output=True, text=True); assert r.returncode and "Các khúc nhạc dài 1.0 giây, video dài 3.0 giây" in r.stderr
+    r = subprocess.run(["uv", "run", "--script", f"{T}/video/make_video.py", CH, "v0002", "--yen"], cwd=repo, capture_output=True, text=True); assert r.returncode == 0 and "Traceback" not in r.stderr

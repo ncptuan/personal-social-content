@@ -6,6 +6,8 @@
 **Câu mở (nháp):** Đủ đồ. Thiếu mỗi lửa.
 **Điểm:** 19/25 (dung_luot 4, cam_xuc 4, rieng 3, du_anh 3, khac 5)
 
+**Bỏ:** đã gộp vào AG-18
+
 ## Thứ tự ảnh
 
 1. `p0082` ảnh duy nhất; phóng gần chi tiết nồi lẩu và bếp trống

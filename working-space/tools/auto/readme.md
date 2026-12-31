@@ -3,8 +3,10 @@
 | Nút | Làm gì | Trạng thái |
 |---|---|---|
 | `1. Phân tích chuyến đi` | Ảnh trên R2 → plan tổng và brief từng nội dung → Pull Request, và trang xem có ảnh trên R2 | Có |
-| `2. Làm nội dung` | Lấy dòng `⬜` đầu tiên của plan → chỉnh ảnh, dàn trang, chú thích | Chưa làm, chờ chọn phong cách |
+| `2. Làm nội dung` | Lấy dòng `⬜` đầu tiên của plan → chỉnh ảnh, dàn trang, chú thích | Có, tạm dừng từ 30/12/2026 để tập trung làm video |
 | `Thử máy chủ` | Chạy khô bằng ảnh giả và Claude giả, không tốn hạn mức | Có |
+
+**Video** hiện dựng trên máy, chưa có nút: xem `working-space/docs/02-quy-trinh-video.md`.
 
 ## Dùng
 
@@ -17,6 +19,14 @@
 **Thêm ảnh vào chuyến đã phân tích:** chạy lại, chỉ phần có ảnh mới được nhìn. Muốn ảnh mới vào plan thì ghi `redo` là `map`.
 
 **Xoá ảnh gốc trên R2:** plan vẫn sửa được vì bản xem 1600px còn ở `work/`, nhưng bước chỉnh ảnh sẽ cần bản gốc. Chỉ xoá `trips/<chuyến>/` khi đã làm xong các nội dung của chuyến đó.
+
+## Plan toàn video
+
+`chi_video: true` trong `config.json` (từ 31/12/2026): workflow 1 chỉ lập plan video.
+
+- Nhập ảnh làm thêm `strips/<mã>.jpg` cho clip từ 10 giây: khung dày, ghi giây. Bước look ghi `khuc` dùng được và khúc lộ mặt.
+- Mỗi video trong plan có độ dài, khung, kiểu mở, kiểu kết, tiếng và khúc clip. `checks.py` bắt làm lại khi thiếu tư liệu, quá nhiều ảnh tĩnh, khúc lộ mặt, hoặc lặp khung, mở, kết, khúc.
+- Chuyến nhập trước ngày này chưa có `strips/`. Muốn có thì nhập lại từ đầu.
 
 ## Khoá
 

@@ -1,0 +1,25 @@
+{
+ "ten": "Miền Tây mà không giống miền Tây (kết êm, chữ và màu theo kiểu kênh mẫu)",
+ "ngay": "2026-12-31",
+ "chu_de": "Một chuyến thuyền liền mạch: chui cầu tre vào rừng tràm, chạy nhanh, ngước nhìn tổ chim, rồi chậm dần ra hồ, một con cò bay lên khỏi rặng cây",
+ "kieu_mo": "câu đố",
+ "kieu_ket": "chim bay đi, tên nơi hiện dần",
+ "mau": "sau",
+ "nhac": {"file": "623.mp3", "ten": "Deep Urban", "nguon": "https://mixkit.co/free-stock-music/tag/drums/", "phach": 0.484, "to": -3, "doan": [[11.638, 28], [67.782, 32]], "tat": 4.5},
+ "ket": {"hinh": 1.6, "tieng": 2.0},
+ "tua": [{"t": 0.1, "het": 3.0, "hien": 0.4, "y": 0.3, "co": 104, "gian": 0.02, "co_nho": 50, "phong": "chan", "tren": "Đoán thử", "chu": "Đây là đâu?"}, {"t": 4.6, "het": 7.6, "hien": 0.5, "y": 0.27, "co": 66, "gian": 0.03, "phong": "chan", "chu": "Không phải Amazon nha."}, {"t": 10.5, "het": 13.4, "hien": 0.5, "y": 0.74, "co": 72, "gian": 0.03, "phong": "chan", "chu": "Trên đầu toàn tổ chim.", "nen": 0.6}],
+ "canh": [
+  {"clip": "v0109", "tu": 16.6, "phach": 8, "toc_do": [[0, 1.5], [0.55, 1.5], [1, 5]], "khung": [0.53, 0, 1], "tieng_to": 10, "nhac_to": 0, "am": [{"loai": "vut", "t": 3.87, "to": 2}]},
+  {"clip": "v0147", "tu": 355.6, "phach": 4, "toc_do": [[0, 5], [0.5, 1.6], [1, 1.6]], "khung": [0.42, 0, 0.7], "giat": 0.09, "am": [{"loai": "dap", "t": 0}], "tieng": {"clip": "v0147", "tu": 368, "to": -12}},
+  {"clip": "v0147", "tu": 374.5, "phach": 4, "toc_do": [[0, 1.6], [0.6, 1.8], [1, 5]], "khung": [0.42, 0, 0.7], "giat": 0.05, "tieng": {"clip": "v0147", "tu": 374.5, "to": -12}},
+  {"clip": "v0147", "tu": 300.9, "phach": 2, "toc_do": [[0, 3], [1, 1.6]], "khung": [0.4, 0, 0.7], "giat": 0.05, "tieng": {"clip": "v0147", "tu": 301.2, "to": -12}},
+  {"clip": "v0147", "tu": 269.95, "phach": 2, "khung": [0.22, 0, 1], "giat": 0.05, "am": [{"loai": "vut", "t": 0.968, "to": -4}], "tieng": {"clip": "v0147", "tu": 376.6, "to": -8}},
+  {"clip": "v0102", "tu": 13.45, "phach": 8, "khung": [0.64, 0.06, 0.7], "nhac_to": -8, "nhac_duc": true, "am": [{"loai": "vut", "t": 3.872, "to": 0}], "sang": 0.37, "tieng": {"clip": "v0102", "tu": 17.5, "to": 10}, "muot": 0.3},
+  {"clip": "v0109", "tu": 1.0, "phach": 2, "toc_do": [[0, 2.5], [1, 1.2]], "khung": [0.42, 0, 1], "giat": 0.07, "am": [{"loai": "dap", "t": 0, "to": -3}], "tieng": {"clip": "v0109", "tu": 5, "to": -4}},
+  {"clip": "v0147", "tu": 319.3, "phach": 2, "khung": [0.35, 0, 0.8], "giat": 0.05, "toc_do": [[0, 2], [1, 3]], "tieng": {"clip": "v0147", "tu": 370, "to": -12}},
+  {"clip": "v0147", "tu": 397.8, "phach": 4, "toc_do": [[0, 2], [0.5, 2], [1, 6]], "khung": [0.42, 0, 0.7], "giat": 0.05, "am": [{"loai": "vut", "t": 1.936, "to": -2}], "tieng": {"clip": "v0147", "tu": 372, "to": -12}},
+  {"clip": "v0147", "tu": 182.3, "phach": 4, "khung": [0.45, 0, 1], "tieng": {"clip": "v0109", "tu": 18.06, "to": 14}, "nhanh": 0.5},
+  {"clip": "v0102", "tu": 2.9, "phach": 6, "nhanh": 0.5, "khung": [0.52, 0, 0.94], "mo": 0.5, "tieng": {"clip": "v0109", "tu": 19.996, "to": 14}},
+  {"clip": "v0147", "tu": 110.1, "phach": 14, "nhanh": 0.5, "khung": [0.47, 0, 1], "mo": 0.9, "tieng": {"clip": "v0109", "tu": 22.9, "to": 14}, "tua": [{"t": 1.9, "y": 0.712, "co": 132, "phong": "chan", "chu": "TRÀ SƯ", "nho": "Rừng tràm, An Giang"}]}
+ ]
+}
