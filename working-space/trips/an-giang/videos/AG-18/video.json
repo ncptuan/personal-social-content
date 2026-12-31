@@ -1,0 +1,253 @@
+{
+ "ten": "Đủ đồ. Thiếu mỗi lửa.",
+ "ngay": "2026-12-31",
+ "chu_de": "Mâm lẩu trên núi đủ cả, chỉ thiếu lửa; và có một vị khách ngồi rất lịch sự",
+ "kieu_mo": "cận trước, lộ nơi chốn sau: nồi lẩu và bàn tay với qua",
+ "kieu_ket": "quay về mâm lẩu sáng, lùi nhìn trọn bàn",
+ "mau": "phim",
+ "nhac": {
+  "file": "13.mp3",
+  "ten": "Summer Fun",
+  "phach": 0.5218,
+  "tu": 2.097,
+  "to": -3,
+  "tat": 2.5,
+  "hien": 0.02
+ },
+ "ket": {
+  "hinh": 1.0,
+  "tieng": 1.6
+ },
+ "canh": [
+  {
+   "clip": "v0079",
+   "tu": 0.75,
+   "phach": 2,
+   "khung": [
+    0.62,
+    0,
+    0.66
+   ],
+   "tieng": {
+    "clip": "v0079",
+    "tu": 0.95,
+    "to": -6
+   },
+   "sang": 0.47,
+   "giat": 0.05,
+   "chu": [
+    {
+     "t": 0.05,
+     "y": 0.56,
+     "co": 136,
+     "chu": "Đủ *đồ.*"
+    }
+   ]
+  },
+  {
+   "clip": "v0079",
+   "tu": 0.2,
+   "phach": 1,
+   "khung": [
+    0.7,
+    0.38,
+    0.36
+   ],
+   "tieng": false,
+   "sang": 0.47,
+   "giat": 0.06
+  },
+  {
+   "anh": "p0080",
+   "phach": 1,
+   "khung": [
+    0.42,
+    0.62,
+    0.34
+   ],
+   "sang": 0.47,
+   "giat": 0.06,
+   "tieng": false
+  },
+  {
+   "clip": "v0079",
+   "tu": 2.2,
+   "phach": 1,
+   "khung": [
+    0.62,
+    0,
+    0.36
+   ],
+   "tieng": false,
+   "sang": 0.47,
+   "giat": 0.06
+  },
+  {
+   "clip": "v0081",
+   "tu": 0,
+   "phach": 3,
+   "khung": [
+    0.2,
+    0.02,
+    0.5
+   ],
+   "tieng": false,
+   "sang": 0.47,
+   "nhanh": 0.7,
+   "giat": 0.05,
+   "chu": [
+    {
+     "t": 0.05,
+     "y": 0.66,
+     "co": 132,
+     "chu": "Thiếu|mỗi *lửa.*"
+    }
+   ]
+  },
+  {
+   "clip": "v0083",
+   "tu": 2.2,
+   "phach": 2,
+   "khung": [
+    0.5,
+    0.06,
+    0.8
+   ],
+   "tieng": false,
+   "sang": 0.42,
+   "khu_nhieu": true,
+   "giat": 0.08,
+   "chu": [
+    {
+     "t": 0.05,
+     "y": 0.7,
+     "co": 112,
+     "chu": "Thêm|một *vị khách.*"
+    }
+   ]
+  },
+  {
+   "clip": "v0083",
+   "tu": 4.6,
+   "phach": 3,
+   "khung": [
+    0.47,
+    0.2,
+    0.58
+   ],
+   "tieng": false,
+   "sang": 0.42,
+   "khu_nhieu": true,
+   "giat": 0.05,
+   "chu": [
+    {
+     "t": 0.05,
+     "y": 0.76,
+     "co": 112,
+     "chu": "Ngồi rất|*lịch sự.*"
+    }
+   ]
+  },
+  {
+   "clip": "v0079",
+   "tu": 2.3,
+   "phach": 1,
+   "khung": [
+    0.8,
+    0.12,
+    0.34
+   ],
+   "sang": 0.47,
+   "giat": 0.05,
+   "tieng": false
+  },
+  {
+   "clip": "v0079",
+   "tu": 0.0,
+   "phach": 1,
+   "khung": [
+    0.3,
+    0.5,
+    0.4
+   ],
+   "tieng": false,
+   "sang": 0.47,
+   "giat": 0.05
+  },
+  {
+   "anh": "p0082",
+   "dai": 3.6,
+   "khung": [
+    0.5,
+    0,
+    1
+   ],
+   "sang": 0.47,
+   "tien": 0.05,
+   "tieng": false,
+   "tua": [
+    {
+     "t": 0.5,
+     "y": 0.5,
+     "co": 124,
+     "chu": "NÚI CẤM",
+     "nho": "An Giang",
+     "nen": 0.45
+    }
+   ]
+  }
+ ],
+ "bia": [
+  {
+   "anh": "p0082",
+   "khung": [
+    0.24,
+    0,
+    0.6
+   ],
+   "y": 0.68,
+   "co": 140,
+   "chu": "Thiếu|mỗi *lửa*"
+  },
+  {
+   "anh": "p0080",
+   "khung": [
+    0.5,
+    0,
+    1
+   ],
+   "y": 0.45,
+   "co": 120,
+   "chu": "Đủ đồ.|Thiếu *một thứ*"
+  },
+  {
+   "clip": "v0079",
+   "tu": 0.2,
+   "khung": [
+    0.7,
+    0.36,
+    0.44
+   ],
+   "sang": 0.47,
+   "y": 0.68,
+   "co": 132,
+   "chu": "Ai *mồi lửa?*"
+  }
+ ],
+ "chu_thich": [
+  "Cả bàn chưa ai ngồi thẳng lưng được như vị này.",
+  "Nồi, rau, xiên, nước chấm lên bàn hết rồi, cái bếp thì vẫn trống. Được cái có khách tới ngồi cùng.",
+  "Nhóm bạn đi chơi, tới bữa ai là người ngồi ngay ngắn nhất?"
+ ],
+ "hashtag": [
+  "#nuicam",
+  "#angiang",
+  "#mientay",
+  "#launong"
+ ],
+ "dang": {
+  "gio": "chiều thứ Sáu, 16:30–17:30",
+  "ly_do": "Trước bữa tối, lúc nhiều người bắt đầu đói; kênh chưa có số liệu nên đây chỉ là giờ để thử."
+ },
+ "cong_cu": []
+}
