@@ -353,6 +353,7 @@ def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
     ma, ra = lam3("make", "DL-01", "--dry-run", FAKE_BREAK="film")
     assert ma == 0 and "thiếu `ket`" in ra and "- check-1: xong" in ra and "Merge = duyệt video" in ra and "Câu mở" in ra, ra
     assert (work / "out/DL-01/DL-01.mp4").is_file() and (work / "out/DL-01/soi-01.jpg").is_file()
+    assert len(list((work / "out/DL-01").glob("bia-*.jpg"))) == 3 and "Bộ đăng bài" in ra and "`bia-2.jpg`: Bìa 1" in ra and "giả ba" in ra and "không cần, video không có cảnh AI" in ra
     assert not git(repo, "status", "--porcelain") and re.search(r"\| DL-01 .*✅ đã duyệt", (repo / DIR / "plan.md").read_text())
     git(repo, "checkout", "-q", "main"); git(repo, "merge", "-q", "dryrun/video-DL-01")
     ma, ra = lam3("make", "DL-01", "--dry-run", "--y-sua", "đổi câu mở")      # sửa video đã merge: không viết lại từ đầu
@@ -373,7 +374,10 @@ def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
     assert thu() == ""
     assert "ngoài khúc trong plan" in thu(canh=[*c[:2], c[2] | {"tu": 6, "nhanh": 2}]) and "không có trong brief" in thu(canh=[c[0] | {"clip": "v9999"}, *c[1:]])
     assert "kết phải êm" in thu(canh=[c[2], c[1], c[0] | {"dai": 3}]) and "không có trong nhac.json" in thu(nhac={"file": "la.mp3", "phach": .5})
-    assert "chữa lành" in thu(chu_thich="một ngày chữa lành") and "tối lâu hơn" in thu(toi_dau=3)
+    assert "chữa lành" in thu(chu_thich=["một ngày chữa lành", "b", "c"]) and "tối lâu hơn" in thu(toi_dau=3)
+    b = goc["bia"]
+    assert "đúng 3 phương án" in thu(chu_thich=["a", "a", "b"]) and "đúng 3 ảnh bìa" in thu(bia=b[:2]) and "trùng hình" in thu(bia=[b[0], b[0], b[2]])
+    assert "không có trong brief" in thu(bia=[{"anh": "p9999", "khung": [.5, 0, 1], "chu": "a"}, *b[1:]]) and "nằm trong khúc" in thu(bia=[b[0] | {"tu": 99}, *b[1:]]) and "`y` từ" in thu(bia=[b[0] | {"y": .9}, *b[1:]])
     anh = next(a["id"] for a in next(x for x in doc(repo, "plan.json")["noi_dung"] if x["id"] == "DL-01")["anh"] if a["id"].startswith("p"))
     assert thu(canh=[c[0], c[1], {"anh": anh, "dai": 4, "khung": [.5, 0, 1]}]) == ""
     assert thu(canh=[c[0], c[1] | {"tieng": False}, {"anh": anh, "dai": 4, "khung": [.5, 0, 1]}]) == ""

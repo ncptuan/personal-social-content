@@ -76,7 +76,8 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
         clip = next(a for a in item["anh"] if a.get("khuc"))
         at = clip["khuc"][0][0]
         save(folder / f"videos/{part}/video.json", {"ten": item["ten"], "ngay": "2026-01-01", "chu_de": "giả", "kieu_mo": item["kieu_mo"], "kieu_ket": item["kieu_ket"], "mau": "phim", "toi_dau": .3,
-             "ket": {} if broken else {"hinh": .5, "tieng": .5}, "chu_thich": "giả", "hashtag": ["#thu", "#giả"],
+             "ket": {} if broken else {"hinh": .5, "tieng": .5}, "chu_thich": ["giả một", "giả hai", "giả ba"], "hashtag": ["#thu", "#giả"], "dang": {"gio": "tối", "ly_do": "giả"},
+             "bia": [{"clip": clip["id"], "tu": at + n * 2, "khung": [.5, 0, 1], "chu": f"Bìa *{n}*"} for n in range(3)],
              "canh": [{"clip": clip["id"], "tu": at + n * 2, "dai": d, "khung": [.5, 0, 1], **({"chu": [{"t": 0, "chu": "Câu *mở*"}]} if n == 0 else {})} for n, d in enumerate((2, 2, 4))]})
     elif step == "film-check":
         assert (WORK / ident / "out" / part / "soi-01.jpg").is_file(), "phải dựng xong mới soát"

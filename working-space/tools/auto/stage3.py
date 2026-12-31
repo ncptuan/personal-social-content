@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import re
 import subprocess
@@ -30,6 +31,7 @@ from stage1 import Runner, Stop  # noqa: E402
 from stage2 import R2, find, rows  # noqa: E402
 
 MAKE = "working-space/tools/video/make_video.py"
+POSTING = ("bia", "chu_thich", "hashtag", "dang", "cong_cu")   # đổi mấy mục này thì không phải dựng lại video
 NOTES = ("HÌNH NHẢY", "TRÙNG", "CÓ TIẾNG NÓI", "CHƯA CÓ KLING")
 ROUNDS = 2   # số lượt Claude soát bản dựng; lượt sau chỉ chạy khi máy còn báo lỗi
 
@@ -100,7 +102,7 @@ def fetch(root: Path, ident: str) -> None:
 class Film(Runner):
     def __init__(self, root: Path, repo: Repo, run, trip: str, ident: str, dry: bool):
         rel = f"working-space/trips/{trip}"
-        self.item, self.folder, self.table, self.notes, self.made = ident, root / rel / "videos" / ident, root / rel / "plan.md", [], ""
+        self.item, self.folder, self.table, self.notes, self.made = ident, root / rel / "videos" / ident, root / rel / "plan.md", [], ("", "")
         super().__init__(root, repo, run, branch(ident, dry), trip, self.folder / "stage3.json", [f"{rel}/videos/{ident}", f"{rel}/plan.md"], dry)
 
     def open(self) -> None:
@@ -112,10 +114,12 @@ class Film(Runner):
     def render(self) -> None:
         """Dựng khi kịch bản đã đổi. Máy dựng chê kịch bản (chữ quá dài, nhạc quá ngắn…) thì cho Claude sửa một lần."""
         for attempt in (1, 2):
-            mark = hashlib.sha1((self.folder / "video.json").read_bytes()).hexdigest()
+            d = load(self.folder / "video.json")
+            mark = tuple(hashlib.sha1(json.dumps(x, sort_keys=True).encode()).hexdigest() for x in ({k: v for k, v in d.items() if k not in POSTING}, d["bia"]))
             if mark == self.made:
                 return
-            done = subprocess.run(["uv", "run", "--script", str(self.root / MAKE), self.id, self.item], cwd=self.root, capture_output=True, text=True)
+            only = ["--bia"] if mark[0] == self.made[0] else []   # chỉ ảnh bìa đổi
+            done = subprocess.run(["uv", "run", "--script", str(self.root / MAKE), self.id, self.item, *only], cwd=self.root, capture_output=True, text=True)
             if done.returncode == 0:
                 break
             why = done.stderr.strip()[-500:]
@@ -123,6 +127,9 @@ class Film(Runner):
                 raise Stop(f"dựng video lỗi: {why}")
             self.do(f"repair-{1 + sum(k.startswith('repair-') for k in self.state['done'])}", "film-fix", self.item, f"Máy dựng không chạy được kịch bản này và báo:\n{why}\nSửa đúng chỗ gây lỗi.")
         self.made, lines = mark, done.stdout.strip().splitlines()
+        if only:
+            say("- làm lại ảnh bìa")
+            return
         self.notes = [x for x in lines if x.startswith(NOTES)]
         say(f"- dựng xong: {lines[-1].split(': ', 1)[-1]}" + (f" Máy báo {len(self.notes)} điều." if self.notes else " Máy không báo gì."))
 
@@ -170,7 +177,10 @@ class Film(Runner):
                 out.append(f"| {at:.1f} | {s.get('clip') or s.get('anh')} | {long:.1f} | {said} |")
                 at += long
             song = (d.get("nhac") or {}).get("ten") or (d.get("nhac") or {}).get("file") or "không có, chỉ tiếng thật"
-            out += ["", f"**Nhạc:** {song}", "", "**Chú thích khi đăng**", "", d["chu_thich"], "", " ".join(f"`{h}`" for h in d["hashtag"]), "", "Claude không nghe được: bạn nghe lại tiếng và nhạc một lần trước khi đăng."]
+            out += ["", f"**Nhạc:** {song}", "", "## Bộ đăng bài", "", "**Ảnh bìa**, chọn một (tải về cùng video):", *[f"- `bia-{n}.jpg`: {c['chu'].replace('|', ' ').replace('*', '')}" for n, c in enumerate(d["bia"], 1)],
+                    "", "**Chú thích**, chọn một:", *[x for c in d["chu_thich"] for x in ("", "```text", c.replace("```", ""), "", " ".join(d["hashtag"]), "```")],
+                    "", f"**Giờ đăng gợi ý:** {d['dang']['gio']}. {d['dang']['ly_do']}",
+                    "", "**Nhãn AI:** " + ("có cảnh AI, **phải bật nhãn nội dung AI** khi đăng." if any(s.get("kling") for s in d["canh"]) else "không cần, video không có cảnh AI."), "", "Claude không nghe được: bạn nghe lại tiếng và nhạc một lần trước khi đăng."]
         if needs := [*item.get("cong_cu", []), *(load(self.folder / "video.json").get("cong_cu", []) if (self.folder / "video.json").is_file() else [])]:
             out += ["", "**Công cụ ngoài có thể làm video này đẹp hơn** (bản này chưa dùng):", *[f"- {JOBS[t['viec']]}, {LEVELS[t['muc']]}: {t['de_lam_gi']}" for t in needs]]
         for title, items in (("Cần bạn xác nhận", item.get("can_xac_nhan", [])), ("Lưu ý", item.get("canh_bao", []))):
@@ -182,11 +192,13 @@ class Film(Runner):
 
 def share(root: Path, ident: str) -> None:
     trip = find(root, ident)[0]
-    subprocess.run([*R2, "put", str(run_step.WORK / trip / "out" / ident / f"{ident}.mp4"), f"out/{trip}/{ident}.mp4"], check=True, capture_output=True)
+    out = run_step.WORK / trip / "out" / ident
+    for f, to in [(out / f"{ident}.mp4", f"{ident}.mp4"), *((f, f"{ident}-{f.name}") for f in sorted(out.glob("bia-*.jpg")))]:
+        subprocess.run([*R2, "put", str(f), f"out/{trip}/{to}"], check=True, capture_output=True)
     # repo public: không để link xem video trong PR
-    body = f"Video nằm trên R2. Tải về Downloads và mở xem:\n\n```sh\nsh working-space/tools/ci/r2.sh video {trip} {ident}\n```\n\nLệnh cũng in một link sống 7 ngày để mở trên điện thoại."
+    body = f"Video và ảnh bìa nằm trên R2. Tải về Downloads và mở xem:\n\n```sh\nsh working-space/tools/ci/r2.sh video {trip} {ident}\n```\n\nLệnh cũng in các link sống 7 ngày để mở trên điện thoại."
     subprocess.run(["gh", "pr", "comment", branch(ident), "--body", body], cwd=root, check=True, capture_output=True)
-    say("Đã cất video lên R2")
+    say("Đã cất video và ảnh bìa lên R2")
 
 
 def main() -> int:

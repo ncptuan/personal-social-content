@@ -8,6 +8,7 @@
     uv run --script make_video.py an-giang V01            ghi $TRIP_WORK/<chuyến>/out/V01/V01.mp4 và bang.jpg
     uv run --script make_video.py an-giang V01 --kling    chỉ xuất ảnh đầu, ảnh cuối và câu lệnh để tạo cảnh Kling
     uv run --script make_video.py an-giang V01 --tieng    chỉ trộn tiếng, để thử nhạc và tiếng nền cho nhanh
+    uv run --script make_video.py an-giang AG-20 --bia    chỉ làm lại ảnh bìa bia-1.jpg… (dựng cả video cũng làm luôn)
     uv run --script make_video.py an-giang v0109 --yen    tìm khoảng không có người nói trong clip v0109, để lấy tiếng nền
     uv run --script make_video.py an-giang AG-20 --soi    chuẩn bị cho Claude viết kịch bản AG-20: strips/, khuc/ và yen.txt
 
@@ -238,6 +239,19 @@ def shot(work: Path, name: str, s: dict, count: int, missing: list, extra: int =
         return clip_frames(made, start, np.full(count + extra, max(.5, (long - start - .05) * FPS / (count + extra))), "", "")   # dùng trọn cảnh, co giãn cho vừa
     missing.append(s["kling"])
     return moving_still(stills(work, s), s, count + extra)
+
+
+def covers(work: Path, name: str, data: dict, out: Path) -> None:
+    """Ảnh bìa: khung nét nhất trong nửa giây tính từ `tu` (hoặc ảnh tĩnh), cùng màu với video, có chữ đứng yên."""
+    for old in out.glob("bia-*.jpg"):
+        old.unlink()
+    for n, c in enumerate(data.get("bia", []), 1):
+        words = Words({"y": .4, "co": 128} | c | {"t": 0}) if c.get("chu") else None   # chữ quá dài thì báo trước khi đọc clip
+        frames = shot(work, name, {"tien": 0} | c | {"mau": LOOKS.get(data.get("mau"))}, 15 if "clip" in c else 1, [])
+        page = Image.fromarray(max(frames, key=lambda im: cv2.Laplacian(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.CV_64F).var()))
+        if words:
+            words.draw(page, 1e6)
+        page.save(out / f"bia-{n}.jpg", quality=93)
 
 
 def font(size: int) -> ImageFont.FreeTypeFont:
@@ -574,6 +588,10 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     if "--kling" in sys.argv:
         for_kling(work, shots, out / "kling")
+        return 0
+    covers(work, name, data, out)
+    if "--bia" in sys.argv:
+        print(f"{out}: {len(data.get('bia', []))} ảnh bìa")
         return 0
     music = data.get("nhac")
     if music and not music.get("phach"):   # bài không có phách: `doan` và `phach` tính bằng giây

@@ -34,7 +34,7 @@
   },
   "film-check": {
     "skill": "video-review", "max_turns": 80,
-    "task": "Soát video {NN} vừa dựng xong. Các tờ khung hình, khoảng bốn khung mỗi giây, có ghi giây: {ANH}/out/{NN}/soi-01.jpg, soi-02.jpg… Sửa thẳng vào {TRIP}/videos/{NN}/video.json nếu cần. Đề bài: {TRIP}/contents/{NN}/brief.md. Khung nguồn: {ANH}/khuc/, {ANH}/strips/, {ANH}/yen.txt."
+    "task": "Soát video {NN} vừa dựng xong. Các tờ khung hình, khoảng bốn khung mỗi giây, có ghi giây: {ANH}/out/{NN}/soi-01.jpg, soi-02.jpg… Ảnh bìa: bia-1.jpg, bia-2.jpg, bia-3.jpg cùng thư mục. Sửa thẳng vào {TRIP}/videos/{NN}/video.json nếu cần. Đề bài: {TRIP}/contents/{NN}/brief.md. Khung nguồn: {ANH}/khuc/, {ANH}/strips/, {ANH}/yen.txt."
   },
   "film-fix": {
     "skill": "video-write", "max_turns": 80,

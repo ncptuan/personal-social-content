@@ -367,12 +367,46 @@ def post(root, trip, part=""):
     fail(bad)
 
 
+def posting(d: dict, clips: dict, stills: set, cut: dict, faces: set) -> list[str]:
+    """Bộ đăng bài: ba ảnh bìa, ba chú thích, giờ đăng."""
+    bad, seen = need(d["dang"], "`dang`", gio=str, ly_do=str), []
+    if len(d["chu_thich"]) != 3 or not all(isinstance(x, str) and 0 < len(x.strip()) <= 300 for x in d["chu_thich"]) or len(set(map(str, d["chu_thich"]))) != 3:
+        bad.append("`chu_thich` cần đúng 3 phương án khác nhau, mỗi cái là một chuỗi tối đa 300 ký tự")
+    if len(d["bia"]) != 3:
+        bad.append("`bia` cần đúng 3 ảnh bìa")
+    for n, c in enumerate(d["bia"], 1):
+        w = f"bìa {n}"
+        if not isinstance(c, dict) or bool(c.get("clip")) == bool(c.get("anh")):
+            bad.append(f"{w}: cần đúng một trong `clip` hoặc `anh`")
+            continue
+        box, at, name = c.get("khung"), c.get("tu", 0), c.get("clip") or c["anh"]
+        if not (isinstance(box, list) and len(box) == 3 and all(type(v) in (int, float) and 0 <= v <= 1 for v in box) and box[2] > .2 and box[1] + box[2] <= 1.001):
+            bad.append(f"{w}: `khung` cần [tâm ngang, mép trên, chiều cao] như ở `canh`")
+        if not isinstance(c.get("chu"), str) or not 1 <= len(c["chu"].replace("|", " ").split()) <= 7:
+            bad.append(f"{w}: `chu` cần 1 đến 7 từ")
+        if type(c.get("y", .4)) not in (int, float) or not .25 <= c.get("y", .4) <= .7:
+            bad.append(f"{w}: `y` từ 0,25 đến 0,7, ngoài khoảng đó lưới trang cá nhân cắt mất chữ")
+        if c.get("anh"):
+            if name not in stills:
+                bad.append(f"{w}: ảnh {name} không có trong brief")
+            elif name in faces:
+                bad.append(f"{w}: ảnh {name} lộ mặt")
+        elif type(c.get("tu")) not in (int, float) or not any(x - .1 <= at and at + .5 <= y + .3 for x, y in clips.get(name, [])):
+            bad.append(f"{w}: {name} từ giây {at} cần nằm trong khúc của brief, còn ít nhất nửa giây")
+        elif clash([[at, at + .5]], [[k["tu"], k["den"]] for k in cut.get(name, []) if k.get("mat_ro")]) or name in faces and not cut.get(name):
+            bad.append(f"{w}: khung này lộ mặt")
+        if type(at) in (int, float) and any(name == other and abs(at - when) < 1 for other, when in seen):
+            bad.append(f"{w}: trùng hình với bìa trước")
+        seen.append((name, at if type(at) in (int, float) else 0))
+    return bad
+
+
 def film(root, trip, part=""):
     """Kịch bản dựng của một video (videos/<mã>/video.json) so với plan, luật kênh và luật kết êm."""
     folder, bad = trip_dir(root, trip), []
     d = read(folder / f"videos/{part}/video.json")
     item = next(c for c in load(folder / "plan.json")["noi_dung"] if c["id"] == part)
-    fail(need(d, "video.json", ten=str, ngay=str, chu_de=str, kieu_mo=str, kieu_ket=str, canh=list, chu_thich=str, hashtag=list) + ([] if d.get("canh") else ["`canh` đang rỗng"]))
+    fail(need(d, "video.json", ten=str, ngay=str, chu_de=str, kieu_mo=str, kieu_ket=str, canh=list, bia=list, chu_thich=list, dang=dict, hashtag=list) + ([] if d.get("canh") else ["`canh` đang rỗng"]))
     info = {p["id"]: p for p in load(folder / "photos.json")["photos"]}
     cut = {r["id"]: r.get("khuc") or [] for q in parts(root, trip) for r in load(folder / f"catalog/part-{q}.json")}
     clips, still_ok = {}, set()   # clip được dùng: {mã: khúc trong plan, hoặc cả clip}
@@ -431,6 +465,7 @@ def film(root, trip, part=""):
             bad.append(f"{w}: {c} chạy từ giây {at:g} tới {end:.1f} (đã tính tốc độ), ngoài khúc trong plan: {', '.join(f'{x:g}–{y:g}' for x, y in clips[c])}")
         if clash([[at, end]], [[k["tu"], k["den"]] for k in cut.get(c, []) if k.get("mat_ro")]) and n == 1:
             bad.append(f"{w}: cảnh mở đầu lộ mặt")
+    bad += posting(d, clips, still_ok, cut, {r["id"] for q in parts(root, trip) for r in load(folder / f"catalog/part-{q}.json") if r.get("mat_ro")})
     fail(bad)
     words += [str(c.get(k) or "") for c in d.get("tua", []) for k in ("chu", "tren", "nho")]
     total, usual = sum(long), sorted(long)[len(long) // 2]
@@ -449,7 +484,7 @@ def film(root, trip, part=""):
         bad.append("chưa có chữ nào trên hình: cần ít nhất câu mở")
     if not 2 <= len(d["hashtag"]) <= 6 or not all(isinstance(h, str) and re.fullmatch(r"#\w+", h) for h in d["hashtag"]):
         bad.append("`hashtag` cần 2 đến 6 thẻ, dạng #chuvietlien")
-    if soft := sorted({m[0].lower() for m in SOFT.finditer(" ".join([d["ten"], d["chu_thich"], *words]))}):
+    if soft := sorted({m[0].lower() for m in SOFT.finditer(" ".join([d["ten"], *d["chu_thich"], *(str(c.get("chu") or "") for c in d["bia"]), *words]))}):
         bad.append(f"phạm luật giọng (phần 5 luật kênh): {', '.join(soft)}")
     fail(bad)
 

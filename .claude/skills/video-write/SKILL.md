@@ -22,7 +22,9 @@ Bạn là người dựng phim của kênh. Ý, khúc clip, kiểu mở và ki�
   {"clip": "v0002", "tu": 58.6, "dai": 1.2, "khung": [0.5, 0, 1], "tieng": {"clip": "v0002", "tu": 64, "to": 2}},
   {"anh": "p0159", "dai": 3, "khung": [0.5, 0.1, 0.9], "tieng": {"clip": "v0154", "tu": 0}},
   {"clip": "v0101", "tu": 0.2, "dai": 7, "nhanh": 0.6, "mo": 0.7, "khung": [0.5, 0, 1], "tua": [{"t": 1.5, "y": 0.71, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang"}]}],
- "chu_thich": "1–2 câu để đăng TikTok", "hashtag": ["#nuicam", "#angiang"]}
+ "bia": [{"clip": "v0101", "tu": 3, "khung": [0.5, 0, 1], "y": 0.4, "co": 128, "chu": "Hết bậc|*chưa?*"}, "… đủ 3 bìa"],
+ "chu_thich": ["phương án 1", "phương án 2", "phương án 3"], "hashtag": ["#nuicam", "#angiang"],
+ "dang": {"gio": "tối thứ Năm, 19–21 giờ", "ly_do": "một câu"}}
 ```
 
 | Trường | Ghi gì |
@@ -54,6 +56,16 @@ Bạn là người dựng phim của kênh. Ý, khúc clip, kiểu mở và ki�
 - **Riêng tư:** theo mục "Lưu ý" của brief. Ảnh chụp màn hình bản đồ thì không cho lên hình; viết nội dung cần kể thành chữ. Số điện thoại, biển số, số nhà thì cắt khỏi khung hoặc bỏ cảnh.
 - Không dùng `kling`. Mục "Công cụ ngoài" của brief: dựng theo cách ghi sau "Không có thì". Lúc xếp cảnh mới thấy thêm chỗ cần công cụ ngoài thì ghi vào `cong_cu` của `video.json`, cùng dạng với skill `trip-plan`; đừng chép lại mục đã có trong brief.
 
+## Bộ đăng bài
+
+Viết cùng lúc với kịch bản, sau khi đã xếp xong cảnh.
+
+- **`bia`, đúng 3 ảnh bìa khác hẳn nhau** về hình hoặc về câu chữ. Lấy từ clip (`clip`, `tu`: máy chọn khung nét nhất trong nửa giây kể từ đó) hoặc ảnh (`anh`) có trong brief; không nhất thiết là khung có trong video. Chọn khung thu nhỏ bằng ngón tay vẫn hiểu: một vật chính, nền thoáng, ưu tiên phong cảnh. Không lộ mặt, không số điện thoại, không biển số.
+- Chữ bìa 2–5 từ, `y` từ 0,25 đến 0,7, không đè lên vật chính. Gợi tò mò nhưng video phải trả lời được: không hứa điều video không có. Không lộ kết quả nếu video dựa vào bất ngờ.
+- **`chu_thich`, đúng 3 phương án khác cách nói:** một câu hài khô, một câu kể thật có chi tiết (giờ, số bậc, thời tiết), một câu hỏi để người ta bình luận. Mỗi cái 1–2 câu, không ghi hashtag trong đó. Đừng lặp lại chữ đã có trên hình.
+- **`hashtag`:** 3–5 thẻ, có tên nơi chốn, không dùng thẻ chung chung kiểu #xuhuong.
+- **`dang`:** gợi ý giờ đăng theo nội dung (đồ ăn thì trước bữa, đi chơi thì gần cuối tuần). Kênh chưa có số liệu, nên nói đây là gợi ý để thử, đừng viết như đã chứng minh.
+
 ## Khi được giao sửa
 
-Làm đúng điều được nêu, giữ nguyên các cảnh khác. Ý chủ kênh cần clip ngoài brief thì chọn cảnh gần nhất trong brief.
+Làm đúng điều được nêu, giữ nguyên các cảnh khác. Chỉ sửa ảnh bìa hay chú thích thì đừng đụng `canh`. Ý chủ kênh cần clip ngoài brief thì chọn cảnh gần nhất trong brief.

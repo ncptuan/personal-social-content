@@ -19,5 +19,6 @@ Xong thì sửa thẳng vào `video.json` (cách ghi các trường và luật d
 5. **Nhịp:** đoạn nào lê thê, đoạn nào không kịp thấy gì? Hai cảnh liền nhau có quá giống nhau?
 6. **Kết:** cảnh cuối có thứ rời đi hoặc khép lại, có trả lời câu mở, chữ tên nơi có đứng đủ lâu?
 7. **Khung:** cảnh nào cắt mất thứ là lý do của nó?
+8. **Bộ đăng bài:** mở `bia-1.jpg`, `bia-2.jpg`, `bia-3.jpg` (cùng chỗ với `soi-01.jpg`). Hình có nét, chữ có đọc được khi thu nhỏ, có đè lên vật chính, có lộ mặt hay số điện thoại? Ba bìa có khác nhau thật? Video có trả lời được câu trên bìa? Chú thích có đúng giọng, có nói điều không có thật?
 
 Sửa vài chỗ quan trọng, đừng viết lại cả video. Không có gì đáng sửa thì để nguyên file. Bạn không xem được chuyển động và không nghe được tiếng, nên đừng đoán về hai thứ đó. Không viết file nào khác.
