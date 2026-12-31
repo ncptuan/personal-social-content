@@ -20,6 +20,7 @@
 #   sh r2.sh link <đường_dẫn_trên_R2>    link xem tạm, sống 7 ngày (ai có link là xem được)
 #   sh r2.sh plan <chuyến>             mở trang xem plan trên máy, và in link 7 ngày cho điện thoại
 #   sh r2.sh bai <chuyến> <mã_bài>    tải ảnh đã dựng và chú thích của một bài về Downloads rồi mở ra xem
+#   sh r2.sh video <chuyến> <mã>      tải video đã dựng về Downloads rồi mở ra xem
 #   sh r2.sh exists <đường_dẫn_trên_R2>   mã 0 có, 1 không có, 2 lỗi
 set -eu
 
@@ -79,6 +80,13 @@ case "$cmd" in
     echo "Ảnh và chú thích: $to"
     echo "Link cho điện thoại (7 ngày, ai có link là xem được):"; rclone link --expire 168h "$B/out/$1/$2.html"
     if command -v open >/dev/null; then open "$to/xem.html"; fi ;;
+  video)
+    [ $# -eq 2 ] || { echo "Dùng: r2.sh video <chuyến> <mã>" >&2; exit 1; }
+    f="$HOME/Downloads/$2-$(date +%H%M%S).mp4"
+    rclone copyto "$B/out/$1/$2.mp4" "$f"
+    echo "Video: $f"
+    echo "Link cho điện thoại (7 ngày, ai có link là xem được):"; rclone link --expire 168h "$B/out/$1/$2.mp4"
+    if command -v open >/dev/null; then open "$f"; fi ;;
   du)  rclone size "$B/${1:-}" ;;
   push)
     [ $# -eq 2 ] || { echo "Dùng: r2.sh push <thư_mục_máy> <tiền_tố>" >&2; exit 1; }
@@ -106,5 +114,5 @@ case "$cmd" in
     # shellcheck disable=SC2086
     rclone copyto $RC_OPTS "$1" "$B/$2" ;;
   *)
-    sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+    sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac

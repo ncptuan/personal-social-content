@@ -9,6 +9,7 @@
     uv run --script make_video.py an-giang V01 --kling    chỉ xuất ảnh đầu, ảnh cuối và câu lệnh để tạo cảnh Kling
     uv run --script make_video.py an-giang V01 --tieng    chỉ trộn tiếng, để thử nhạc và tiếng nền cho nhanh
     uv run --script make_video.py an-giang v0109 --yen    tìm khoảng không có người nói trong clip v0109, để lấy tiếng nền
+    uv run --script make_video.py an-giang AG-20 --soi    chuẩn bị cho Claude viết kịch bản AG-20: strips/, khuc/ và yen.txt
 
 Nguồn: $TRIP_WORK/<chuyến>/goc/<mã>.<đuôi>. Cảnh Kling tải về đặt ở $TRIP_WORK/<chuyến>/kling/<video>/<tên>.mp4.
 Nhạc đặt ở $TRIP_WORK/nhac/<file>. Chưa có cảnh Kling thì ảnh gốc được cho chuyển động tạm, và máy ghi rõ cảnh nào còn thiếu.
@@ -22,6 +23,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import cv2
@@ -93,6 +95,11 @@ def stills(work: Path, s: dict) -> list[np.ndarray]:
     if s.get("anh_cuoi"):
         out.append(frame_of(align(photo(work, s["anh_cuoi"]), first), s["khung"]))
     return out
+
+
+def graded(im: np.ndarray, grade: str) -> np.ndarray:
+    raw = run(["ffmpeg", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-i", "-", "-vf", grade, "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], input=im.tobytes()).stdout
+    return np.frombuffer(raw, np.uint8).reshape(H, W, 3)
 
 
 def moving_still(images: list[np.ndarray], s: dict, count: int):
@@ -220,6 +227,10 @@ def shot(work: Path, name: str, s: dict, count: int, missing: list, extra: int =
             fix = steady([cv2.cvtColor(im, cv2.COLOR_RGB2GRAY) for im in clip_frames(path, s["tu"], v, crop, "", (360, 640))], s["muot"])
             frames = (cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) for im, m in zip(frames, fix))
         return balanced(frames, s) if s["mau"] else frames
+    if "kling" not in s:   # ảnh tĩnh thật: tiến tới rất chậm, cùng màu với clip
+        s = {"tien": .06} | s
+        images = [graded(im, s["mau"][0]) if s["mau"] else im for im in stills(work, s)]
+        return balanced(moving_still(images, s, count + extra), s) if s["mau"] else moving_still(images, s, count + extra)
     made = work / "kling" / name / f"{s['kling']}.mp4"
     if made.is_file():
         long = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", made]).stdout)
@@ -428,9 +439,13 @@ def sound(work: Path, shots: list, out: Path, music: dict | None, close: float =
         thin = sosfilt(butter(2, 420, "low", fs=RATE, output="sos"), bed, axis=0).astype(np.float32)
     level, veil = np.ones(len(mix), np.float32), np.zeros(len(mix), np.float32)
     for n, s in enumerate(shots):
-        src, lead, tail = s.get("tieng") or {"clip": s["clip"], "tu": s["tu"]}, .25 if music and n else 0, .35 if music else .15
+        src = s.get("tieng") or ({"clip": s["clip"], "tu": s["tu"]} if "clip" in s and s.get("tieng") is not False else None)
+        if not src:   # `tieng: false`, hoặc ảnh tĩnh không chỉ định tiếng: im
+            src, x = {"clip": "", "tu": 0}, np.zeros((RATE // 10, 2), np.float32)
+        lead, tail = .25 if music and n else 0, .35 if music else .15
         lead, tail = min(max(lead, s.get("mo", 0) / 2), src["tu"]), max([tail] + [x.get("mo", 0) for x in shots[n + 1:n + 2]])
-        x = pcm(source(work, src["clip"]), src["tu"] - lead, s["dai"] + lead + tail)
+        if src["clip"]:
+            x = pcm(source(work, src["clip"]), src["tu"] - lead, s["dai"] + lead + tail)
         for a, b in [] if s.get("co_loi") else talking(x):
             print(f"CÓ TIẾNG NÓI ở cảnh {n + 1}: {src['clip']} giây {src['tu'] - lead + a:.1f}–{src['tu'] - lead + b:.1f}. Đổi `tieng`, hoặc ghi `co_loi` nếu cố ý giữ")
         put(mix, tidy(x, lead or .08, tail) * 10 ** (src.get("to", s.get("tieng_to", 0)) / 20), at - lead)
@@ -506,16 +521,53 @@ def for_kling(work: Path, shots: list, out: Path) -> None:
     print(f"Ảnh và câu lệnh cho Kling: {out}")
 
 
+def quiet(work: Path, ident: str, least: float = 3) -> list[str]:
+    """Những khoảng từ `least` giây không ai nói trong một clip."""
+    x, last, out = pcm(source(work, ident), 0, 36000), 0.0, []
+    for a, b in [*talking(x), (len(x) / RATE, 0)]:
+        if a - last >= least:
+            part = x[int(last * RATE):int(a * RATE)]
+            out.append(f"{ident} giây {last:.1f}–{a:.1f} ({a - last:.1f} giây), to {20 * np.log10(np.sqrt((part ** 2).mean()) + 1e-6):.0f} dB")
+        last = b
+    return out
+
+
+def prepare(trip: str, work: Path, ident: str) -> None:
+    """Thứ Claude cần để viết kịch bản mà không phải tự mở clip: dải khung cả clip, khung mỗi nửa giây của khúc trong plan, khoảng không ai nói."""
+    sys.path.insert(0, str(ROOT / "working-space/tools/photo"))
+    import ingest
+    here = ROOT / "working-space/trips" / trip
+    item = next(c for c in json.loads((here / "plan.json").read_text(encoding="utf-8"))["noi_dung"] if c["id"] == ident)
+    info = {p["id"]: p for p in json.loads((here / "photos.json").read_text(encoding="utf-8"))["photos"]}
+    todo, calm = [], []
+    for d in ("strips", "khuc"):
+        (work / d).mkdir(parents=True, exist_ok=True)
+    for a in [*item["anh"], *({"id": i} for i in item.get("du_phong", []))]:
+        clip = info[a["id"]] if "secs" in info[a["id"]] else info.get(info[a["id"]].get("motion"))
+        if not clip:
+            continue
+        path, i = str(source(work, clip["id"])), clip["id"]
+        if clip["secs"] >= ingest.STRIP_FROM and not (work / "strips" / f"{i}.jpg").is_file():
+            todo.append((path, clip["secs"], str(work / "strips" / f"{i}.jpg")))
+        for x, y in a.get("khuc") or ([[0, clip["secs"]]] if clip["secs"] < ingest.STRIP_FROM else []):
+            y = min(y, clip["secs"] - .1)
+            todo.append((path, clip["secs"], str(work / "khuc" / f"{i}_{x:g}-{y:g}.jpg"), [x + n * .5 for n in range(int((y - x) / .5) + 1)]))
+        if clip.get("sound"):
+            calm += quiet(work, i, 1.2) or [f"{i}: không có khoảng yên nào từ 1,2 giây"]
+    with ThreadPoolExecutor(2) as pool:
+        list(pool.map(lambda j: ingest.strip(*j), todo))
+    (work / "yen.txt").write_text("\n".join(calm) + "\n", encoding="utf-8")
+    print(f"{ident}: {len(todo)} tờ khung, {len(calm)} dòng về khoảng yên")
+
+
 def main() -> int:
     trip, name = sys.argv[1:3]
     work = Path(os.environ.get("TRIP_WORK", "/tmp/trip-photos")) / trip
+    if "--soi" in sys.argv:
+        prepare(trip, work, name)
+        return 0
     if "--yen" in sys.argv:
-        x, last = pcm(source(work, name), 0, 36000), 0.0
-        for a, b in [*talking(x), (len(x) / RATE, 0)]:
-            if a - last >= 3:
-                part = x[int(last * RATE):int(a * RATE)]
-                print(f"{name} giây {last:.1f}–{a:.1f} ({a - last:.1f} giây), to {20 * np.log10(np.sqrt((part ** 2).mean()) + 1e-6):.0f} dB")
-            last = b
+        print(*quiet(work, name), sep="\n")
         return 0
     data = json.loads((ROOT / "working-space/trips" / trip / "videos" / name / "video.json").read_text(encoding="utf-8"))
     shots, out, missing, thumbs = data["canh"], work / "out" / name, [], []
@@ -524,6 +576,8 @@ def main() -> int:
         for_kling(work, shots, out / "kling")
         return 0
     music = data.get("nhac")
+    if music and not music.get("phach"):   # bài không có phách: `doan` và `phach` tính bằng giây
+        music["phach"] = 1
     for s in shots:
         s["mau"] = LOOKS.get(data.get("mau"))
         if "phach" in s:
@@ -541,7 +595,7 @@ def main() -> int:
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(out / "tieng.wav"),
                             "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "21", "-maxrate", "16M", "-bufsize", "24M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", "-map_metadata", "-1", str(out / f"{name}.mp4")], stdin=subprocess.PIPE)
-    done, over, tiny, starts = 0.0, [], [], []
+    done, over, tiny, starts, checks, black = 0.0, [], [], [], [], data.get("toi_dau", 0)
     for s, words, titles, after in zip(shots, texts, behind, [*shots[1:], {}]):
         first, done = round(done * FPS), done + s["dai"]
         count, before, over = round(done * FPS) - first, over, []   # before: khung chạy lố của cảnh trước
@@ -561,6 +615,9 @@ def main() -> int:
             tiny.append(cv2.resize(raw, (18, 32), interpolation=cv2.INTER_AREA))
             for b in titles:
                 raw = b.draw(raw, t)
+            now = (first + n) / FPS
+            if now < black + .35:   # mở bằng nền tối, chỉ có tiếng và chữ
+                raw = cv2.convertScaleAbs(raw, alpha=max(0, (now - black) / .35))
             page = Image.fromarray(raw)
             if s.get("dong_ho"):
                 clock(page, s["dong_ho"], t, s["dai"])
@@ -573,6 +630,10 @@ def main() -> int:
                 k = left / close["hinh"]
                 page = page.point([int(v * k * k * (3 - 2 * k)) for v in range(256)] * 3)
             enc.stdin.write(page.tobytes())
+            if (first + n) % 8 == 0:
+                cell = page.resize((216, 384), Image.LANCZOS)
+                ImageDraw.Draw(cell).text((6, 4), f"{now:.1f}", fill=YELLOW, font=ImageFont.truetype(PLAIN, 22), stroke_width=3, stroke_fill=(0, 0, 0))
+                checks.append(cell)
             if n in (0, count // 3, count * 2 // 3, count - 1):   # khung đầu và khung cuối: mép cắt hay lọt số điện thoại, mặt người
                 thumbs.append(page.resize((270, 480), Image.LANCZOS))
     enc.stdin.close()
@@ -583,6 +644,14 @@ def main() -> int:
     for n, t in enumerate(thumbs):
         board.paste(t, (n % cols * 274 + 2, n // cols * 484 + 2))
     board.save(out / "bang.jpg", quality=88)
+    for old in out.glob("soi-*.jpg"):
+        old.unlink()
+    for n in range(0, len(checks), 30):   # khoảng bốn khung mỗi giây, để soát mặt người, số điện thoại, chữ
+        part = checks[n:n + 30]
+        sheet = Image.new("RGB", (10 * 220, -(-len(part) // 10) * 388), "#222")
+        for i, c in enumerate(part):
+            sheet.paste(c, (i % 10 * 220 + 2, i // 10 * 388 + 2))
+        sheet.save(out / f"soi-{n // 30 + 1:02d}.jpg", quality=86)
     for t in jumps(tiny, starts):
         print(f"HÌNH NHẢY ở giây {t:.2f}: xem lại clip gốc, đổi chỗ bắt đầu hoặc cắt bỏ đoạn đó")
     print(f"{out / f'{name}.mp4'}: {done:.1f} giây, {len(shots)} cảnh" + (f". CHƯA CÓ KLING: {', '.join(missing)} (đang dùng chuyển động tạm)" if missing else ""))

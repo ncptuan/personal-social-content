@@ -1,10 +1,7 @@
 # Từ plan đã duyệt tới Pull Request có một bài hoàn chỉnh.
-# Tự chạy khi bạn merge Pull Request của plan, hoặc của bài trước. Chạy tay để làm một bài cụ thể hoặc sửa bài.
-name: 2. Làm nội dung
+# Chỉ làm BÀI ẢNH và chỉ chạy tay: kênh đã chuyển sang làm video (31/12/2026), dùng workflow 3. Không phải bước trước của workflow 3.
+name: 2. Làm bài ảnh (tạm dừng)
 on:
-  pull_request:
-    types: [closed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       bai:
@@ -23,10 +20,7 @@ defaults:
     shell: bash
 jobs:
   lam:
-    # Chỉ nhánh do workflow tạo trong chính repo này, và phải được merge (đóng PR không tính).
-    if: >-
-      ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-      (github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'auto/') && github.event.pull_request.head.repo.full_name == github.repository) }}
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -43,8 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BAI: ${{ inputs.bai }}
-          TU_DONG: ${{ github.event_name == 'pull_request' && '--tu-dong' || '' }}
-        run: python3 -B working-space/tools/auto/stage2.py pick --bai "$BAI" $TU_DONG
+        run: python3 -B working-space/tools/auto/stage2.py pick --bai "$BAI"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.chon.outputs.id != ''
         with: { node-version: "22" }

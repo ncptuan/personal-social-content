@@ -91,15 +91,15 @@ def look(im: Image.Image) -> dict:
             "black": round(float((g < 4).mean()) * 100, 1), "hash": f"{int(''.join('1' if b else '0' for b in bits), 2):016x}"}
 
 
-def strip(source: str, secs: float, out: str) -> None:
-    """Dải khung dày của một clip dài, mỗi khung ghi giây của nó. Lưới 9 khung quá thưa để biết khúc nào dùng được."""
+def strip(source: str, secs: float, out: str, times: list[float] | None = None) -> None:
+    """Dải khung dày của một clip dài, mỗi khung ghi giây của nó. Lưới 9 khung quá thưa để biết khúc nào dùng được. `times`: chỉ những giây này."""
     step, font, cells = max(STRIP_STEP, secs / STRIP_MOST), ImageFont.load_default(size=20), []
-    for n in range(int((secs - 0.2) / step) + 1):
-        got = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{n * step:.2f}", "-i", source, "-frames:v", "1", "-vf", f"scale=-2:{STRIP_TALL}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"],
+    for at in times or [n * step for n in range(int((secs - 0.2) / step) + 1)]:
+        got = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.2f}", "-i", source, "-frames:v", "1", "-vf", f"scale=-2:{STRIP_TALL}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"],
                              capture_output=True, check=True).stdout
         if got:
             im = Image.open(io.BytesIO(got)).convert("RGB")
-            ImageDraw.Draw(im).text((5, 3), f"{n * step:.1f}", fill="#ffd84d", font=font, stroke_width=3, stroke_fill="#000")
+            ImageDraw.Draw(im).text((5, 3), f"{at:.1f}", fill="#ffd84d", font=font, stroke_width=3, stroke_fill="#000")
             cells.append(im)
     per = STRIP_ROW if cells[0].width < cells[0].height else STRIP_ROW // 2
     page = Image.new("RGB", (per * (cells[0].width + 4), -(-len(cells) // per) * (STRIP_TALL + 4)), "#111")

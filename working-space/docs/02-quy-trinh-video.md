@@ -4,12 +4,14 @@ Ngày: 30/12/2026. Chủ kênh chốt: **tập trung làm video, dùng Kling nga
 
 > **Cập nhật 31/12/2026:** clip thật là chính, Kling chỉ để vá chỗ đứt mạch. Luật dựng: [03](03-dung-phim-kieu-studio.md). Học từ 7 kênh mẫu, cách kết êm và cách không lặp lại: [04](04-chung-cat-7-kenh.md).
 
+> **Chạy trên GitHub:** Actions > `3. Làm video`, gõ mã trong plan. Claude viết kịch bản, code dựng, Claude soát, rồi mở Pull Request; bạn duyệt một lần khi đã có video. Chi tiết: `working-space/tools/auto/readme.md`.
+
 ## 1. Các bước
 
 | Bước | Ai làm | Ra gì |
 |---|---|---|
 | 1. Chủ đề | Lấy từ plan của chuyến đi, theo thứ tự trong plan | Một mã bài, ví dụ AG-20 |
-| 2. Kịch bản | Claude | `video.json`: từng cảnh, chữ, độ dài. Bạn duyệt trước khi dựng |
+| 2. Kịch bản | Claude | `video.json`: từng cảnh, chữ, độ dài |
 | 3. Cảnh Kling, chỉ khi mạch phim đứt | Claude chuẩn bị ảnh và câu lệnh, Kling tạo | Thường là không có cảnh nào |
 | 4. Dựng | Code | MP4 1080×1920 có chữ động, tiếng thật |
 | 5. Duyệt | Bạn | Giữ, sửa, hoặc bỏ; tự gắn nhạc trend lúc đăng |
@@ -73,5 +75,5 @@ Các trường thêm sau này (nhạc, chữ yên, kết êm, chống rung) ở 
 ## 6. Làm tiếp khi bạn ưng V01
 
 1. Nối Kling API.
-2. Đưa cả quy trình lên GitHub Actions: nhập chủ đề → kịch bản → bạn duyệt → dựng.
-3. Workflow 2 (bài ảnh) tạm dừng. Đừng merge các PR bài ảnh đang mở, vì merge sẽ tự làm bài ảnh kế tiếp.
+2. Đã xong 31/12/2026: cả quy trình chạy trên GitHub Actions, workflow `3. Làm video`.
+3. Workflow 2 (bài ảnh) tạm dừng, chỉ còn chạy tay. Hai PR bài ảnh cũ đã đóng.

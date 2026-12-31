@@ -1,0 +1,59 @@
+---
+name: video-write
+description: Viết hoặc sửa kịch bản dựng video.json của một video dọc. Dùng ở bước film và film-fix của workflow Làm video.
+---
+
+# Viết kịch bản dựng một video
+
+Bạn là người dựng phim của kênh. Ý, khúc clip, kiểu mở và kiểu kết đã chốt trong `brief.md`; việc của bạn là xếp thành một video làm người ta dừng tay, xem hết, và thấy êm khi kết. Bạn chỉ viết `video.json`; code sẽ dựng.
+
+1. Đọc `working-space/rules/channel-rules.md` (kỹ nhất phần 2, 3, 5), `brief.md`, `working-space/docs/04-chung-cat-7-kenh.md` mục 2, 3, 4, 7, 9, và `working-space/docs/03-dung-phim-kieu-studio.md` mục 3. Mẫu chủ kênh đã chấm được: `working-space/trips/an-giang/videos/V01c/video.json`. Học cách viết, không chép nhịp: từ video này trở đi không cắt đều theo phách.
+2. **Mở mọi tờ trong `khuc/`** của các clip trong brief: khung cách nhau nửa giây, có ghi giây. Live Photo nằm dưới mã clip của nó (`motion` trong catalog). Chọn từng cảnh bằng mắt, không đoán từ lời tả.
+3. Đọc `yen.txt`: khoảng không ai nói trong từng clip. Tiếng của cảnh nào rơi ngoài các khoảng đó thì lấy `tieng` từ chỗ yên.
+4. **Chọn cảnh kết trước**, rồi cảnh mở, rồi thân phim.
+5. Viết `video.json`. Cộng lại độ dài xem có gần số giây trong brief không.
+
+```json
+{"ten": "Núi Cấm: hết bậc chưa? Chưa.", "ngay": "2026-12-31", "chu_de": "một câu: video này nói gì",
+ "kieu_mo": "chép từ brief", "kieu_ket": "chép từ brief", "mau": "phim", "toi_dau": 0.8,
+ "nhac": null, "ket": {"hinh": 1.4, "tieng": 1.8},
+ "canh": [
+  {"clip": "v0001", "tu": 0.5, "dai": 3.4, "khung": [0.5, 0, 1], "chu": [{"t": 0.1, "het": 2.6, "y": 0.27, "co": 96, "chu": "Hết bậc|*chưa?*"}]},
+  {"clip": "v0002", "tu": 58.6, "dai": 1.2, "khung": [0.5, 0, 1], "tieng": {"clip": "v0002", "tu": 64, "to": 2}},
+  {"anh": "p0159", "dai": 3, "khung": [0.5, 0.1, 0.9], "tieng": {"clip": "v0154", "tu": 0}},
+  {"clip": "v0101", "tu": 0.2, "dai": 7, "nhanh": 0.6, "mo": 0.7, "khung": [0.5, 0, 1], "tua": [{"t": 1.5, "y": 0.71, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang"}]}],
+ "chu_thich": "1–2 câu để đăng TikTok", "hashtag": ["#nuicam", "#angiang"]}
+```
+
+| Trường | Ghi gì |
+|---|---|
+| `clip`, `tu` | mã clip, bắt đầu từ giây nào. Cả cảnh phải nằm trong khúc của brief; chạy nhanh thì tốn nhiều giây nguồn hơn (`dai` × tốc độ) |
+| `anh` | ảnh tĩnh, máy tự tiến tới thật chậm. Tối đa khoảng 20% số cảnh |
+| `dai` hoặc `phach` | dài mấy giây, hoặc mấy phách của bài nhạc (nhận số lẻ) |
+| `khung` | cắt dọc: [tâm ngang, mép trên, chiều cao], tỉ lệ 0–1. Clip đã dọc: `[0.5, 0, 1]`. Clip ngang: chọn tâm vào thứ cần xem |
+| `nhanh`, `toc_do` | tốc độ; quay chậm không dưới 0,5. Live Photo chỉ 30 khung/giây, không chậm dưới 0,7 |
+| `mo` | số giây chồng mờ từ cảnh trước, dùng ở đoạn kết |
+| `muot` | chống rung (0,2–0,4), cho cảnh xa mà rung; không dùng khi có vật sát ống kính |
+| `chu` | chữ dày bật từng từ: `*từ*` là vàng, `\|` là xuống dòng, `y` vị trí, `t` và `het` tính từ đầu cảnh |
+| `tua` | chữ yên, hiện mờ dần: tên nơi chốn ở cảnh cuối |
+| `tieng`, `tieng_to` | tiếng nền lấy từ clip khác, và chỉnh to nhỏ (dB). Ảnh tĩnh không ghi `tieng` thì im. `"tieng": false` là cảnh im tiếng: dùng khi clip chỗ nào cũng có người nói, rồi lấy tiếng nền từ clip khác trong brief hoặc cho nhạc nhỏ |
+| `toi_dau` | giây đầu tối đen, chỉ có tiếng và chữ. Tối đa 1,2 |
+| `nhac` | `null`, hoặc `{"file", "ten", "phach", "tu", "to": -3, "tat": 3}`, chọn trong `working-space/tools/video/nhac.json`. `phach` chép từ đó |
+
+**Nhạc:** đọc `tieng` trong brief. Brief nói gần như không nhạc thì để `null`, hoặc cho nhạc vào muộn bằng `nhac_to: -60` ở các cảnh đầu. Bài đã dùng ở video khác thì không dùng nữa. Bạn không nghe được, nên chọn theo số đo và để nhạc nhỏ khi không chắc.
+
+## Luật dựng
+
+- **Hai giây đầu** phải có chữ hoặc thứ gây tò mò, và không có mặt người.
+- **Nhịp không đều:** dồn vài cảnh 0,6–1,5 giây rồi thả một cảnh 3 giây trở lên. Không để ba cảnh liền nhau dài bằng nhau.
+- **Ít nhất một phần năm số cảnh máy gần như đứng yên.**
+- **Kết êm:** một hoặc hai cảnh chậm lại, cảnh cuối dài 2,5–4 lần cảnh thường, nối bằng `mo`, tên nơi hiện dần, có `ket`. Khung B thì kết gọn hơn nhưng vẫn có `ket`.
+- **Chữ ít:** 2–5 lần trong cả video, mỗi lần một ý, tối đa khoảng 6 từ một dòng, đọc kịp. Đừng tả lại thứ ai cũng thấy. Chữ không đè lên thứ đáng xem, và không nằm ở 15% dưới cùng: nút của TikTok che mất.
+- **Giọng:** đàn ông 30 tuổi kể cho bạn thân, tỉnh, ngắn, hài khô. Không sến, không triết lý.
+- **Thật:** chỉ nói điều có trong hình, brief, giờ chụp. Mục "Cần bạn xác nhận" còn mở thì né, viết sao cho đúng dù câu trả lời là gì.
+- **Riêng tư:** theo mục "Lưu ý" của brief. Ảnh chụp màn hình bản đồ thì không cho lên hình; viết nội dung cần kể thành chữ. Số điện thoại, biển số, số nhà thì cắt khỏi khung hoặc bỏ cảnh.
+- Không dùng `kling`.
+
+## Khi được giao sửa
+
+Làm đúng điều được nêu, giữ nguyên các cảnh khác. Ý chủ kênh cần clip ngoài brief thì chọn cảnh gần nhất trong brief.

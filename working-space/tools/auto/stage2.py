@@ -139,7 +139,7 @@ class Post(Runner):
         for title, items in (("Cần bạn xác nhận", item.get("can_xac_nhan", [])), ("Lưu ý", item.get("canh_bao", []))):
             if items:
                 out += ["", f"**{title}:**", *[f"- {x}" for x in items]]
-        out += ["", f"**Merge = duyệt bài**, và bài kế tiếp tự chạy. Chưa ưng thì chạy lại workflow \"2. Làm nội dung\" với mã `{self.item}` và gõ vào ô \"Ý muốn sửa\"."]
+        out += ["", f"**Merge = duyệt bài**. Chưa ưng thì chạy lại workflow \"2. Làm bài ảnh\" với mã `{self.item}` và gõ vào ô \"Ý muốn sửa\"."]
         return f"{tag}{self.item}: {item['ten']}", "\n".join(out)
 
 

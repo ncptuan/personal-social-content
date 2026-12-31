@@ -348,7 +348,93 @@ def post(root, trip, part=""):
     fail(bad)
 
 
-CHECKS = {"write": post, "polish": post, "fix": post, "look": look, "map": map_, "ideas": ideas, "score": score_, "plan": plan, "review": review, "revise": plan}
+def film(root, trip, part=""):
+    """Kịch bản dựng của một video (videos/<mã>/video.json) so với plan, luật kênh và luật kết êm."""
+    folder, bad = trip_dir(root, trip), []
+    d = read(folder / f"videos/{part}/video.json")
+    item = next(c for c in load(folder / "plan.json")["noi_dung"] if c["id"] == part)
+    fail(need(d, "video.json", ten=str, ngay=str, chu_de=str, kieu_mo=str, kieu_ket=str, canh=list, chu_thich=str, hashtag=list) + ([] if d.get("canh") else ["`canh` đang rỗng"]))
+    info = {p["id"]: p for p in load(folder / "photos.json")["photos"]}
+    cut = {r["id"]: r.get("khuc") or [] for q in parts(root, trip) for r in load(folder / f"catalog/part-{q}.json")}
+    clips, still_ok = {}, set()   # clip được dùng: {mã: khúc trong plan, hoặc cả clip}
+    for a in [*item["anh"], *({"id": i} for i in item.get("du_phong", []))]:
+        p = info[a["id"]]
+        if "secs" in p:
+            clips[a["id"]] = a.get("khuc") or [[0, p["secs"]]]
+        else:
+            still_ok.add(a["id"])
+            if p.get("motion"):
+                clips[p["motion"]] = [[0, info[p["motion"]]["secs"]]]
+    if d.get("mau") != "phim":
+        bad.append('`mau` phải là "phim": màu chung của kênh')
+    music, songs = d.get("nhac"), {b["file"]: b for b in load(root / "working-space/tools/video/nhac.json")["bai"]}
+    if music and music.get("file") not in songs:
+        bad.append(f"nhạc {music.get('file')} không có trong nhac.json")
+    if music:
+        used = {(json.loads(f.read_text(encoding="utf-8")).get("nhac") or {}).get("file") for f in (root / "working-space/trips").glob("*/videos/*/video.json") if f.parent.name != part}
+        if music.get("file") in used:
+            bad.append(f"nhạc {music['file']} đã dùng ở video khác, chọn bài khác hoặc bỏ nhạc")
+    beat, long, still, words = ((music or {}).get("phach") or 1), [], 0, []
+    for n, s in enumerate(d["canh"], 1):
+        w = f"cảnh {n}"
+        if not isinstance(s, dict) or bool(s.get("clip")) == bool(s.get("anh")) or s.get("kling"):
+            bad.append(f"{w}: cần đúng một trong `clip` hoặc `anh`, và không dùng `kling`")
+            continue
+        box = s.get("khung")
+        if not (isinstance(box, list) and len(box) == 3 and all(type(v) in (int, float) and 0 <= v <= 1 for v in box) and box[2] > .2 and box[1] + box[2] <= 1.001):
+            bad.append(f"{w}: `khung` cần [tâm ngang, mép trên, chiều cao], từ 0 đến 1, mép trên cộng chiều cao không quá 1")
+        size = s.get("dai", s["phach"] * beat if type(s.get("phach")) in (int, float) else None)
+        if type(size) not in (int, float) or not .2 <= size <= 15:
+            bad.append(f"{w}: `dai` (giây) hoặc `phach` phải cho ra 0,2 đến 15 giây")
+            continue
+        long.append(size)
+        words += [str(c.get(k) or "") for c in [*s.get("chu", []), *s.get("tua", []), *s.get("sau_cay", [])] for k in ("chu", "tren", "nho")]
+        if sound := s.get("tieng"):
+            if sound.get("clip") not in clips or type(sound.get("tu")) not in (int, float):
+                bad.append(f"{w}: `tieng` cần `clip` có trong brief và `tu`")
+        if s.get("anh"):
+            still += 1
+            if s["anh"] not in still_ok:
+                bad.append(f"{w}: ảnh {s['anh']} không có trong brief")
+            continue
+        c, at = s["clip"], s.get("tu")
+        if c not in clips:
+            bad.append(f"{w}: clip {c} không có trong brief. Được dùng: {', '.join(clips)}")
+            continue
+        if type(at) not in (int, float) or at < 0:
+            bad.append(f"{w}: thiếu `tu`")
+            continue
+        marks = s.get("toc_do") or [[0, s.get("nhanh", 1)]]
+        speed = sum((b[0] - a[0]) * (a[1] + b[1]) / 2 for a, b in zip(marks, marks[1:])) if len(marks) > 1 else marks[0][1]
+        end = at + size * speed
+        if not any(x - .1 <= at and end <= y + .3 for x, y in clips[c]):
+            bad.append(f"{w}: {c} chạy từ giây {at:g} tới {end:.1f} (đã tính tốc độ), ngoài khúc trong plan: {', '.join(f'{x:g}–{y:g}' for x, y in clips[c])}")
+        if clash([[at, end]], [[k["tu"], k["den"]] for k in cut.get(c, []) if k.get("mat_ro")]) and n == 1:
+            bad.append(f"{w}: cảnh mở đầu lộ mặt")
+    fail(bad)
+    words += [str(c.get(k) or "") for c in d.get("tua", []) for k in ("chu", "tren", "nho")]
+    total, usual = sum(long), sorted(long)[len(long) // 2]
+    if not 8 <= total <= 60:
+        bad.append(f"video dài {total:.1f} giây, cần 8 đến 60 (plan: khoảng {item.get('dai', 25)})")
+    if still > max(1, len(long) // 5):
+        bad.append(f"{still} ảnh tĩnh trên {len(long)} cảnh, tối đa khoảng 20%")
+    if item.get("khung") != "B" and len(long) > 2:
+        if long[-1] < 1.8 * usual:
+            bad.append(f"cảnh cuối {long[-1]:.1f} giây, cảnh thường {usual:.1f} giây: kết phải êm, cảnh cuối dài từ 1,8 lần trở lên")
+    if not (d.get("ket") or {}).get("hinh") or not (d.get("ket") or {}).get("tieng"):
+        bad.append('thiếu `ket`, ví dụ {"hinh": 1.4, "tieng": 1.8}')
+    if d.get("toi_dau", 0) > 1.2:
+        bad.append("`toi_dau` tối đa 1,2 giây: tối lâu hơn thì người ta lướt qua")
+    if not any(w.strip() for w in words):
+        bad.append("chưa có chữ nào trên hình: cần ít nhất câu mở")
+    if not 2 <= len(d["hashtag"]) <= 6 or not all(isinstance(h, str) and re.fullmatch(r"#\w+", h) for h in d["hashtag"]):
+        bad.append("`hashtag` cần 2 đến 6 thẻ, dạng #chuvietlien")
+    if soft := sorted({m[0].lower() for m in SOFT.finditer(" ".join([d["ten"], d["chu_thich"], *words]))}):
+        bad.append(f"phạm luật giọng (phần 5 luật kênh): {', '.join(soft)}")
+    fail(bad)
+
+
+CHECKS = {"film": film, "film-check": film, "film-fix": film, "write": post, "polish": post, "fix": post, "look": look, "map": map_, "ideas": ideas, "score": score_, "plan": plan, "review": review, "revise": plan}
 
 
 def merge_catalog(root: Path, trip: str) -> None:

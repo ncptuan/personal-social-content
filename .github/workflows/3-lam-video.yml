@@ -1,0 +1,98 @@
+# Từ plan đã duyệt tới Pull Request có một video dựng xong. Không cần chạy workflow 2 trước.
+# Tự chạy khi bạn merge Pull Request của plan, hoặc của video trước. Chạy tay để làm một video cụ thể hoặc sửa video.
+name: 3. Làm video
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bai:
+        description: "Mã video, ví dụ AG-20. Để trống thì lấy video ⬜ kế tiếp"
+        default: ""
+      y_sua:
+        description: "Ý muốn sửa ở video đã có, ví dụ: cảnh cuối dài hơn, bỏ chữ ở giây 8"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: lam-video
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  lam:
+    # Chỉ nhánh do workflow tạo trong chính repo này, và phải được merge (đóng PR không tính).
+    if: >-
+      ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.pull_request.merged && (startsWith(github.event.pull_request.head.ref, 'auto/video-') || (startsWith(github.event.pull_request.head.ref, 'auto/') && endsWith(github.event.pull_request.head.ref, '-plan'))) && github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false   # khoá đẩy code không nằm trong .git/config, nơi Claude đọc được
+      - name: Chọn video
+        id: chon
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BAI: ${{ inputs.bai }}
+          TU_DONG: ${{ github.event_name == 'pull_request' && '--tu-dong' || '' }}
+        run: python3 -B working-space/tools/auto/stage3.py pick --bai "$BAI" $TU_DONG
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.chon.outputs.id != ''
+        with: { node-version: "22" }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.chon.outputs.id != ''
+      - name: Cài công cụ
+        if: steps.chon.outputs.id != ''
+        run: |
+          sh working-space/tools/ci/setup-env.sh claude rclone ffmpeg
+          npm install -g --no-audit --no-fund @anthropic-ai/claude-code@2.1.358
+      - name: Lấy clip và nhạc từ R2, soi clip
+        if: steps.chon.outputs.id != ''
+        env:
+          ID: ${{ steps.chon.outputs.id }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python3 -B working-space/tools/auto/stage3.py fetch "$ID"
+      - name: Làm video
+        if: steps.chon.outputs.id != ''
+        timeout-minutes: 110
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ID: ${{ steps.chon.outputs.id }}
+          Y_SUA: ${{ inputs.y_sua }}
+        run: python3 -B working-space/tools/auto/stage3.py make "$ID" --y-sua "$Y_SUA"
+      - name: Cứu phần đang dở
+        if: ${{ (failure() || cancelled()) && steps.chon.outputs.id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B working-space/tools/auto/rescue.py
+      - name: Cất video lên R2
+        if: ${{ success() && steps.chon.outputs.id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.chon.outputs.id }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python3 -B working-space/tools/auto/stage3.py share "$ID"
+      - name: Cất nhật ký lên R2
+        if: ${{ always() && steps.chon.outputs.id != '' }}
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: python3 -B working-space/tools/ci/save_logs.py

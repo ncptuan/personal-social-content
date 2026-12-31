@@ -3,10 +3,11 @@
 | Nút | Làm gì | Trạng thái |
 |---|---|---|
 | `1. Phân tích chuyến đi` | Ảnh trên R2 → plan tổng và brief từng nội dung → Pull Request, và trang xem có ảnh trên R2 | Có |
-| `2. Làm nội dung` | Lấy dòng `⬜` đầu tiên của plan → chỉnh ảnh, dàn trang, chú thích | Có, tạm dừng từ 30/12/2026 để tập trung làm video |
+| `3. Làm video` | Lấy một video `⬜` của plan → kịch bản → dựng → soát → MP4 trên R2 và Pull Request | Có |
+| `2. Làm bài ảnh (tạm dừng)` | Chỉ cho bài ảnh, chỉ chạy tay. **Không phải bước trước của 3** | Tạm dừng từ 30/12/2026 |
 | `Thử máy chủ` | Chạy khô bằng ảnh giả và Claude giả, không tốn hạn mức | Có |
 
-**Video** hiện dựng trên máy, chưa có nút: xem `working-space/docs/02-quy-trinh-video.md`.
+Thứ tự: **1. Phân tích → merge plan → 3. Làm video**.
 
 ## Dùng
 
@@ -46,12 +47,21 @@ uv run --no-project --with pytest,pillow,pyyaml python -m pytest -q tests       
 
 ## File
 
-`steps.json` lời giao việc · `config.json` model từng bước · `run_step.py` mở một phiên Claude · `checks.py` phép kiểm sau mỗi bước · `stage1.py` cả workflow 1 · `plan_files.py` plan.json → bảng và brief · `repo.py` git và PR · `rescue.py` cứu phần dở · `select_episode.py`, `set_status.py` đọc và đổi trạng thái trong bảng (cho workflow 2) · `fake_claude.py` Claude giả · `probe_shell.py` thử quyền và việc giấu khoá · `../photo/ingest.py` nhập ảnh · `../photo/plan_page.py` trang xem.
+`steps.json` lời giao việc · `config.json` model từng bước · `run_step.py` mở một phiên Claude · `checks.py` phép kiểm sau mỗi bước · `stage1.py` cả workflow 1 · `plan_files.py` plan.json → bảng và brief · `repo.py` git và PR · `rescue.py` cứu phần dở · `select_episode.py`, `set_status.py` đọc và đổi trạng thái trong bảng (cho workflow 2 và 3) · `stage3.py` cả workflow 3 · `../video/make_video.py` dựng video · `fake_claude.py` Claude giả · `probe_shell.py` thử quyền và việc giấu khoá · `../photo/ingest.py` nhập ảnh · `../photo/plan_page.py` trang xem.
 
-## Workflow 2: Làm nội dung
+## Workflow 3: Làm video
 
-- **Tự chạy** khi một Pull Request từ nhánh `auto/…` được merge: merge plan thì làm bài ⬜ đầu tiên, merge một bài thì làm bài kế. Mỗi lần một bài. Đóng PR mà không merge thì không chạy gì.
-- **Chạy tay:** Actions > 2. Làm nội dung > gõ mã bài, và ô "Ý muốn sửa" nếu muốn sửa bài đã có.
+- **Chạy tay:** Actions > 3. Làm video > gõ mã, ví dụ `AG-20`. Để trống thì lấy video ⬜ đầu tiên. Muốn sửa video đã có: cùng mã, gõ vào ô "Ý muốn sửa".
+- **Tự chạy** khi merge Pull Request của plan (`auto/<chuyến>-plan`) hoặc của một video (`auto/video-<mã>`): làm video kế tiếp. Đóng PR mà không merge thì không chạy gì.
+- **Các bước:** `stage3.py pick` → `fetch` (clip gốc và nhạc từ R2, rồi tách khung và tìm khoảng không ai nói) → `make` (Claude viết `videos/<mã>/video.json` → code dựng → Claude soát từng tờ khung → dựng lại, tối đa hai lượt) → `share` (R2 `out/<chuyến>/<mã>.mp4`).
+- **Xem video:** `sh working-space/tools/ci/r2.sh video an-giang AG-20`
+- **Máy còn báo lỗi sau hai lượt soát** thì tên PR có `[CẦN XEM]` và liệt kê từng điều.
+- **Nhạc:** file ở R2 `nhac/`, danh sách ở `../video/nhac.json`. Thêm bài: `sh working-space/tools/ci/r2.sh put bai.mp3 nhac/bai.mp3`, rồi thêm một dòng vào danh sách.
+- **Cần clip gốc:** đừng xoá `trips/<chuyến>/` trên R2 khi còn video chưa làm.
+
+## Workflow 2: Làm bài ảnh (tạm dừng)
+
+- **Chạy tay:** Actions > 2. Làm bài ảnh > gõ mã bài, và ô "Ý muốn sửa" nếu muốn sửa bài đã có.
 - **Các bước:** `stage2.py pick` → `fetch` (ảnh gốc từ R2) → `make` (Claude viết `post.json` → code dựng → Claude soát ảnh đã dựng → code dựng lại) → `share` (R2 `out/<chuyến>/<mã>.zip`).
 - **Xem bài:** `sh working-space/tools/ci/r2.sh bai an-giang AG-01`
 - **Đổi màu cả kênh:** `mau` trong `config.json`, rồi chạy lại bài. Không tốn Claude cho phần đã viết.

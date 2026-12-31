@@ -70,6 +70,19 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
         item = next(c for c in load(folder / "plan.json")["noi_dung"] if c["id"] == part)
         save(folder / f"contents/{part}/post.json", {"ten": item["ten"], "slides": [{"anh": a["id"], "kieu": "vien" if n % 2 else "cat", "tam": [.5, .4], "chu": "" if broken else f"Chữ giả {n}", "nhan": "giây 0", "mo_ta": "giả"}
              for n, a in enumerate(item["anh"])], "chu_thich": {"instagram": "giả", "facebook": "giả", "tiktok": "giả"}, "hashtag": ["#thu", "#giả"], "nhac": ""})
+    elif step == "film":
+        item = next(c for c in load(folder / "plan.json")["noi_dung"] if c["id"] == part)
+        clip = next(a for a in item["anh"] if a.get("khuc"))
+        at = clip["khuc"][0][0]
+        save(folder / f"videos/{part}/video.json", {"ten": item["ten"], "ngay": "2026-01-01", "chu_de": "giả", "kieu_mo": item["kieu_mo"], "kieu_ket": item["kieu_ket"], "mau": "phim", "toi_dau": .3,
+             "ket": {} if broken else {"hinh": .5, "tieng": .5}, "chu_thich": "giả", "hashtag": ["#thu", "#giả"],
+             "canh": [{"clip": clip["id"], "tu": at + n * 2, "dai": d, "khung": [.5, 0, 1], **({"chu": [{"t": 0, "chu": "Câu *mở*"}]} if n == 0 else {})} for n, d in enumerate((2, 2, 4))]})
+    elif step == "film-check":
+        assert (WORK / ident / "out" / part / "soi-01.jpg").is_file(), "phải dựng xong mới soát"
+    elif step == "film-fix":
+        data = load(folder / f"videos/{part}/video.json")
+        data["canh"][0]["chu"][0]["chu"] = "Chữ đã sửa"
+        save(folder / f"videos/{part}/video.json", data)
     elif step == "polish":
         assert (WORK / ident / "out" / part / "bang.jpg").is_file(), "phải dựng xong mới soát"
     elif step == "fix":

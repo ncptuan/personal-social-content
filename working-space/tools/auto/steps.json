@@ -28,6 +28,18 @@
     "skill": "trip-plan", "max_turns": 80,
     "task": "Sửa {TRIP}/plan.json theo đúng ý chủ kênh ở cuối lời giao việc. Chỉ sửa điều được nêu, còn lại giữ nguyên. Ảnh ở {ANH}/previews/, dải khung của clip dài ở {ANH}/strips/, mô tả ảnh ở {TRIP}/catalog.jsonl."
   },
+  "film": {
+    "skill": "video-write", "max_turns": 100,
+    "task": "Viết kịch bản dựng cho video {NN} theo {TRIP}/contents/{NN}/brief.md: {TRIP}/videos/{NN}/video.json. Khung mỗi nửa giây của các khúc trong brief: {ANH}/khuc/. Dải khung cả clip: {ANH}/strips/. Ảnh lớn: {ANH}/previews/. Khoảng không ai nói trong từng clip: {ANH}/yen.txt. Mô tả tư liệu: {TRIP}/catalog.jsonl. Hôm nay: {NGAY}."
+  },
+  "film-check": {
+    "skill": "video-review", "max_turns": 80,
+    "task": "Soát video {NN} vừa dựng xong. Các tờ khung hình, khoảng bốn khung mỗi giây, có ghi giây: {ANH}/out/{NN}/soi-01.jpg, soi-02.jpg… Sửa thẳng vào {TRIP}/videos/{NN}/video.json nếu cần. Đề bài: {TRIP}/contents/{NN}/brief.md. Khung nguồn: {ANH}/khuc/, {ANH}/strips/, {ANH}/yen.txt."
+  },
+  "film-fix": {
+    "skill": "video-write", "max_turns": 80,
+    "task": "Sửa {TRIP}/videos/{NN}/video.json theo đúng điều ghi ở cuối lời giao việc. Chỉ sửa điều được nêu. Khung hình của bản hiện tại, nếu đã dựng: {ANH}/out/{NN}/soi-01.jpg… Khung nguồn: {ANH}/khuc/, {ANH}/strips/, {ANH}/yen.txt. Đề bài: {TRIP}/contents/{NN}/brief.md."
+  },
   "write": {
     "skill": "post-write", "max_turns": 60,
     "task": "Làm bài {NN} theo {TRIP}/contents/{NN}/brief.md: viết {TRIP}/contents/{NN}/post.json. Ảnh ở {ANH}/previews/, mô tả ảnh ở {TRIP}/catalog.jsonl."

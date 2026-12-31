@@ -74,4 +74,5 @@ Chưa biết: chỉnh ảnh bằng code đẹp tới đâu so với chỉnh tay.
 - V01 (An Giang): chủ kênh thích bản không Kling hơn, đủ mức đăng nhưng chưa "wow". Bản V01b dựng kiểu studio được 8/10, kết còn cụt và có lỗi nên không đăng. V01c và V01d sửa phần đó; **chủ kênh chọn V01c** (31/12/2026). Video sau làm theo plan của chuyến đi, không chọn đề tài tuỳ hứng.
 - Plan An Giang đổi thành toàn video: V01c đã xong, 5 video chờ làm, bắt đầu từ AG-20 (leo Núi Cấm). AG-10 tạm hoãn.
 - Workflow 1 từ nay chỉ lập plan video (`chi_video` trong `config.json`), có dải khung dày để chọn khúc clip.
-- Chưa có: gọi Kling tự động, dựng video trên GitHub Actions, giọng đọc.
+- Workflow `3. Làm video` dựng video trên GitHub Actions. Workflow 2 chỉ còn cho bài ảnh, chạy tay, tạm dừng.
+- Chưa có: gọi Kling tự động, giọng đọc.

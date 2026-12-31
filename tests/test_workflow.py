@@ -312,10 +312,68 @@ def test_bai_video_va_luat_giong(repo):
     assert "chữa lành" in str(loi.value) and "không có trong brief" in str(loi.value)
 
 
-def test_workflow_2_chi_chay_khi_merge_nhanh_cua_minh():
-    w = yaml.safe_load((GOC / ".github/workflows/2-lam-noi-dung.yml").read_text())["jobs"]["lam"]
-    assert all(x in w["if"] for x in ("merged", "startsWith", "head.repo.full_name == github.repository"))
-    assert not [k for s in w["steps"] if s.get("name") == "Làm bài" for k in s["env"] if k.startswith("R2_")]
+def test_workflow_3_chi_chay_khi_merge_nhanh_cua_minh():
+    doc_yml = lambda f: yaml.safe_load((GOC / ".github/workflows" / f).read_text())
+    w = doc_yml("3-lam-video.yml")["jobs"]["lam"]
+    assert all(x in w["if"] for x in ("merged", "'auto/video-'", "'-plan'", "head.repo.full_name == github.repository"))
+    assert not [k for b in w["steps"] if b.get("name") == "Làm video" for k in b["env"] if k.startswith("R2_")]
+    assert "pull_request" not in doc_yml("2-lam-noi-dung.yml")[True]      # bài ảnh không tự chạy nữa (YAML đọc `on` thành True)
+
+
+def quay(repo, tmp_path, monkeypatch):
+    """Chuyến giả có 6 clip 12 giây, plan video đã merge."""
+    d = tmp_path / "phim"
+    for n, gio in enumerate(("06", "10", "12")):
+        ve(d / f"A{n}.JPG", n, f"2026:11:01 {gio}:30:00")
+    for n in range(6):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=360x640:rate=30:duration=12", "-f", "lavfi", "-i", "anoisesrc=a=0.02:duration=12", "-metadata", f"creation_time=2026-11-01T0{n}:00:00Z", str(d / f"C{n}.MP4")], check=True)
+    monkeypatch.setenv("TRIP_WORK", str(tmp_path / "w5")); chi_video(repo, True); git(repo, "commit", "-qam", "chỉ video")
+    nhap(repo, d); ma, ra = chay(repo); assert ma == 0, ra
+    git(repo, "checkout", "-q", "main"); git(repo, "merge", "-q", f"dryrun/{CH}-plan")
+    work = tmp_path / "w5" / CH; (work / "goc").mkdir()
+    for p in doc(repo, "photos.json")["photos"]:
+        shutil.copy(d / p["file"], work / "goc" / f"{p['id']}{Path(p['file']).suffix.lower()}")
+    return work
+
+
+def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
+    work = quay(repo, tmp_path, monkeypatch)
+    def lam3(*a, **env):
+        r = subprocess.run([sys.executable, "-B", f"{T}/auto/stage3.py", *a, "--no-remote"], cwd=repo, capture_output=True, text=True, env=os.environ | env)
+        return r.returncode, r.stdout + r.stderr
+    chon = tmp_path / "out.txt"
+    assert lam3("pick", GITHUB_OUTPUT=str(chon))[0] == 0 and "id=DL-01\n" in chon.read_text()
+    r = subprocess.run(["uv", "run", "--script", f"{T}/video/make_video.py", CH, "DL-01", "--soi"], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 0 and list((work / "khuc").glob("v*_0-*.jpg")) and " giây " in (work / "yen.txt").read_text(), r.stdout + r.stderr
+    ma, ra = lam3("make", "DL-01", "--dry-run", FAKE_BREAK="film")
+    assert ma == 0 and "thiếu `ket`" in ra and "- check-1: xong" in ra and "Merge = duyệt video" in ra and "Câu mở" in ra, ra
+    assert (work / "out/DL-01/DL-01.mp4").is_file() and (work / "out/DL-01/soi-01.jpg").is_file()
+    assert not git(repo, "status", "--porcelain") and re.search(r"\| DL-01 .*✅ đã duyệt", (repo / DIR / "plan.md").read_text())
+    git(repo, "checkout", "-q", "main"); git(repo, "merge", "-q", "dryrun/video-DL-01")
+    ma, ra = lam3("make", "DL-01", "--dry-run", "--y-sua", "đổi câu mở")      # sửa video đã merge: không viết lại từ đầu
+    assert ma == 0 and "- film: xong" not in ra and "fix-1: xong" in ra and "Chữ đã sửa" in ra, ra
+    git(repo, "checkout", "-q", "main"); chon.write_text("")
+    lam3("pick", GITHUB_OUTPUT=str(chon)); assert "id=DL-02\n" in chon.read_text()
+    # phép kiểm kịch bản, và cảnh ảnh tĩnh
+    sys.path.insert(0, str(repo / T / "auto"))
+    import checks
+    f = repo / DIR / "videos/DL-01/video.json"; goc = json.loads(f.read_text()); c = goc["canh"]
+    def thu(**k):
+        f.write_text(json.dumps(goc | k))
+        try:
+            checks.film(repo, CH, "DL-01")
+        except checks.NotMet as e:
+            return str(e)
+        return ""
+    assert thu() == ""
+    assert "ngoài khúc trong plan" in thu(canh=[*c[:2], c[2] | {"tu": 6, "nhanh": 2}]) and "không có trong brief" in thu(canh=[c[0] | {"clip": "v9999"}, *c[1:]])
+    assert "kết phải êm" in thu(canh=[c[2], c[1], c[0] | {"dai": 3}]) and "không có trong nhac.json" in thu(nhac={"file": "la.mp3", "phach": .5})
+    assert "chữa lành" in thu(chu_thich="một ngày chữa lành") and "tối lâu hơn" in thu(toi_dau=3)
+    anh = next(a["id"] for a in next(x for x in doc(repo, "plan.json")["noi_dung"] if x["id"] == "DL-01")["anh"] if a["id"].startswith("p"))
+    assert thu(canh=[c[0], c[1], {"anh": anh, "dai": 4, "khung": [.5, 0, 1]}]) == ""
+    assert thu(canh=[c[0], c[1] | {"tieng": False}, {"anh": anh, "dai": 4, "khung": [.5, 0, 1]}]) == ""
+    r = subprocess.run(["uv", "run", "--script", f"{T}/video/make_video.py", CH, "DL-01"], cwd=repo, capture_output=True, text=True)
+    assert r.returncode == 0 and "8.0 giây, 3 cảnh" in r.stdout and "CHƯA CÓ KLING" not in r.stdout, r.stdout + r.stderr
 
 
 def test_mau_khong_lam_toi_anh(tmp_path):

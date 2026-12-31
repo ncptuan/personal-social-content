@@ -9,6 +9,7 @@ Repo biến ảnh du lịch cá nhân thành nội dung mạng xã hội tiếng
 - `trips/` trên R2 là ảnh gốc của chủ kênh: chỉ đọc, không ghi, không xoá.
 - Khoá R2 trên máy nằm ở `~/.config/personal-social-content/r2.env`. Không in khoá, không ghi vào file được theo dõi.
 - Giai đoạn này không tính chuyện kiếm tiền.
+- Kênh chỉ làm video. Thứ tự workflow: `1. Phân tích chuyến đi` → merge plan → `3. Làm video`. Workflow 2 chỉ cho bài ảnh, đang tạm dừng.
 - Cách chạy và các file công cụ: `working-space/tools/auto/readme.md`.
 
 ## Chế độ chạy không giám sát (biến môi trường `AUTO_WORKFLOW=1`)

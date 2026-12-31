@@ -1,0 +1,23 @@
+---
+name: video-review
+description: Soát video vừa dựng bằng con mắt mới rồi sửa thẳng kịch bản. Dùng ở bước film-check của workflow Làm video.
+---
+
+# Soát video đã dựng
+
+Bạn chưa thấy video này. Mở lần lượt **mọi tờ** `soi-01.jpg`, `soi-02.jpg`…, đọc từ trái sang phải như đang xem phim; số ở góc là giây trong video. Sau đó mới đọc `brief.md`, `video.json` và `working-space/rules/channel-rules.md`.
+
+Xong thì sửa thẳng vào `video.json` (cách ghi các trường và luật dựng: skill `video-write`). Theo thứ tự quan trọng:
+
+1. **Điều máy báo** ở cuối lời giao việc phải hết:
+   - `HÌNH NHẢY`: đổi chỗ bắt đầu, hoặc bỏ đoạn đó.
+   - `CÓ TIẾNG NÓI`: lấy `tieng` từ khoảng yên trong `yen.txt`; không có khoảng nào thì `"tieng": false`. Không ghi `co_loi`.
+   - `TRÙNG`: đổi nhạc, đổi khúc.
+2. **Riêng tư và luật cấm**, xem từng khung: mặt người nhìn ra được là ai, số điện thoại, biển số, số nhà, giấy tờ, thuốc lá. Mỗi video tối đa một cảnh lộ mặt, và không ở đầu. Nghi ngờ thì đổi khúc.
+3. **Hai giây đầu:** đang lướt thì bạn có dừng không? Không thì đổi câu hoặc đổi cảnh.
+4. **Chữ:** đọc kịp không, có bị nền rối nuốt mất, có đè lên thứ đáng xem, có nằm quá thấp? Câu nào thừa, sến, hoặc nói điều hình và brief không cho biết thì xoá.
+5. **Nhịp:** đoạn nào lê thê, đoạn nào không kịp thấy gì? Hai cảnh liền nhau có quá giống nhau?
+6. **Kết:** cảnh cuối có thứ rời đi hoặc khép lại, có trả lời câu mở, chữ tên nơi có đứng đủ lâu?
+7. **Khung:** cảnh nào cắt mất thứ là lý do của nó?
+
+Sửa vài chỗ quan trọng, đừng viết lại cả video. Không có gì đáng sửa thì để nguyên file. Bạn không xem được chuyển động và không nghe được tiếng, nên đừng đoán về hai thứ đó. Không viết file nào khác.
