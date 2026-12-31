@@ -18,7 +18,8 @@
   {"clip": "v0002", "tu": 122.6, "dai": 4.4, "khung": [0.5, 0, 1], "nhac_to": -60, "tieng": {"clip": "v0002", "tu": 130, "to": 5}, "chu": [{"t": 1.0, "het": 3.8, "y": 0.6, "co": 104, "chu": "Càng lên|càng *ít nói.*"}]},
   {"clip": "v0002", "tu": 154.2, "dai": 1.8, "khung": [0.5, 0, 1], "nhac_to": -34, "tieng": {"clip": "v0002", "tu": 134.6, "to": 5}},
   {"clip": "v0003", "tu": 19.0, "dai": 0.9, "khung": [0.5, 0, 1], "nhac_to": -18, "tieng": {"clip": "v0003", "tu": 26.6, "to": 10}},
-  {"clip": "v0101", "tu": 0.1, "dai": 7.6, "nhanh": 0.6, "mo": 0.7, "khung": [0.5, 0, 1], "tieng": {"clip": "v0002", "tu": 70.4, "to": 4}, "chu": [{"t": 0.7, "het": 3.1, "y": 0.2, "co": 88, "chu": "Hôm sau|mới tới lượt|*đi xuống.*"}], "tua": [{"t": 3.3, "y": 0.71, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang"}]}
+  {"clip": "v0101", "tu": 0.1, "dai": 3.8, "nhanh": 0.5, "mo": 0.7, "khung": [0.5, 0, 1], "tieng": {"clip": "v0002", "tu": 70.4, "to": 4}, "chu": [{"t": 0.7, "het": 3.1, "y": 0.2, "co": 88, "chu": "Hôm sau|mới tới lượt|*đi xuống.*"}]},
+  {"clip": "v0101", "tu": 2.45, "dai": 4.2, "nhanh": 0.5, "mo": 0.6, "khung": [0.5, 0, 1], "tieng": {"clip": "v0002", "tu": 74.2, "to": 4}, "tua": [{"t": 0.1, "y": 0.71, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang"}]}
  ],
  "bia": [
   {"clip": "v0002", "tu": 123.4, "khung": [0.5, 0, 1], "y": 0.55, "co": 140, "chu": "Hết bậc|*chưa?*"},
