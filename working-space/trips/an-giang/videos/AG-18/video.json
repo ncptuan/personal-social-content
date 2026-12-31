@@ -12,12 +12,12 @@
   {"anh": "p0080", "dai": 0.9, "khung": [0.42, 0.46, 0.54], "nhac_to": -60, "tieng": {"clip": "v0079", "tu": 0.6}},
   {"clip": "v0081", "tu": 0, "dai": 1.7, "nhanh": 0.7, "khung": [0.24, 0, 0.6], "nhac_to": -60, "tieng": {"clip": "v0079", "tu": 0.3}, "chu": [{"t": 0.15, "y": 0.72, "co": 128, "chu": "Thiếu|mỗi *lửa.*"}]},
   {"clip": "v0083", "tu": 2.1, "dai": 3.6, "khung": [0.5, 0, 1], "sang": 0.24, "tieng": false, "chu": [{"t": 0.1, "het": 1.5, "y": 0.2, "co": 100, "chu": "Gần một|tiếng sau."}, {"t": 1.7, "het": 3.5, "y": 0.2, "co": 100, "chu": "Một vị ngồi|rất *lịch sự.*"}]},
-  {"clip": "v0083", "tu": 18.85, "dai": 4.4, "nhanh": 0.5, "mo": 0.7, "khung": [0.5, 0, 1], "sang": 0.24, "tieng": false, "tua": [{"t": 0.3, "y": 0.25, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang, 18:35"}]}
+  {"clip": "v0083", "tu": 18.85, "dai": 4.4, "nhanh": 0.5, "mo": 0.7, "khung": [0.42, 0, 0.82], "sang": 0.24, "tieng": false, "tua": [{"t": 0.3, "y": 0.25, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang, 18:35"}]}
  ],
  "bia": [
   {"anh": "p0082", "khung": [0.24, 0, 0.6], "y": 0.68, "co": 140, "chu": "Thiếu|mỗi *lửa*"},
   {"anh": "p0080", "khung": [0.5, 0, 1], "y": 0.45, "co": 120, "chu": "Đủ đồ.|Thiếu *một thứ*"},
-  {"clip": "v0079", "tu": 0, "khung": [0.74, 0.08, 0.56], "y": 0.68, "co": 132, "chu": "Chưa ăn|*được đâu*"}
+  {"clip": "v0079", "tu": 0, "khung": [0.74, 0.08, 0.56], "y": 0.6, "co": 132, "chu": "Chưa ăn|*được đâu*"}
  ],
  "chu_thich": [
   "Mình chưa bữa nào ngồi thẳng lưng được như vị này.",
