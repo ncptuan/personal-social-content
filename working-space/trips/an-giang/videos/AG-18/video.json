@@ -1,0 +1,30 @@
+{
+ "ten": "Đủ đồ. Thiếu mỗi lửa.",
+ "ngay": "2026-12-31",
+ "chu_de": "17:40 mâm lẩu đủ cả, chỉ thiếu lửa; gần một tiếng sau trời tối, có chú chó vàng ngồi ngay ngắn bên bậc đá",
+ "kieu_mo": "cận trước, lộ nơi chốn sau: nồi lẩu và bàn tay với qua",
+ "kieu_ket": "con vật ngồi yên, hình tối dần",
+ "mau": "phim",
+ "nhac": {"file": "594.mp3", "ten": "River Flow", "phach": 0.5, "tu": 0, "to": -8, "tat": 3},
+ "ket": {"hinh": 1.4, "tieng": 1.8},
+ "canh": [
+  {"clip": "v0079", "tu": 0.5, "dai": 2.2, "khung": [0.6, 0, 0.66], "nhac_to": -60, "tieng": {"clip": "v0079", "tu": 0.05}, "chu": [{"t": 0.1, "y": 0.58, "co": 132, "chu": "Đủ đồ."}]},
+  {"anh": "p0080", "dai": 0.9, "khung": [0.42, 0.46, 0.54], "nhac_to": -60, "tieng": {"clip": "v0079", "tu": 0.6}},
+  {"clip": "v0081", "tu": 0, "dai": 1.7, "nhanh": 0.7, "khung": [0.24, 0, 0.6], "nhac_to": -60, "tieng": {"clip": "v0079", "tu": 0.3}, "chu": [{"t": 0.15, "y": 0.72, "co": 128, "chu": "Thiếu|mỗi *lửa.*"}]},
+  {"clip": "v0083", "tu": 2.1, "dai": 3.6, "khung": [0.5, 0, 1], "sang": 0.24, "tieng": false, "chu": [{"t": 0.1, "het": 1.5, "y": 0.2, "co": 100, "chu": "Gần một|tiếng sau."}, {"t": 1.7, "het": 3.5, "y": 0.2, "co": 100, "chu": "Một vị ngồi|rất *lịch sự.*"}]},
+  {"clip": "v0083", "tu": 18.85, "dai": 4.4, "nhanh": 0.5, "mo": 0.7, "khung": [0.5, 0, 1], "sang": 0.24, "tieng": false, "tua": [{"t": 0.3, "y": 0.25, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang, 18:35"}]}
+ ],
+ "bia": [
+  {"anh": "p0082", "khung": [0.24, 0, 0.6], "y": 0.68, "co": 140, "chu": "Thiếu|mỗi *lửa*"},
+  {"anh": "p0080", "khung": [0.5, 0, 1], "y": 0.45, "co": 120, "chu": "Đủ đồ.|Thiếu *một thứ*"},
+  {"clip": "v0079", "tu": 0, "khung": [0.74, 0.08, 0.56], "y": 0.68, "co": 132, "chu": "Chưa ăn|*được đâu*"}
+ ],
+ "chu_thich": [
+  "Mình chưa bữa nào ngồi thẳng lưng được như vị này.",
+  "17 giờ 40, nồi, rau, xiên, nước chấm lên bàn hết, cái bếp thì còn trống. 18 giờ 35 trời tối, bên bậc đá có một chú chó vàng ngồi thẳng lưng.",
+  "Nhóm bạn đi chơi, tới bữa ai là người ngồi ngay ngắn nhất?"
+ ],
+ "hashtag": ["#nuicam", "#angiang", "#mientay", "#launong"],
+ "dang": {"gio": "chiều thứ Sáu, 16:30–17:30", "ly_do": "Trước bữa tối, lúc nhiều người bắt đầu đói; kênh chưa có số liệu nên đây chỉ là giờ để thử."},
+ "cong_cu": []
+}
