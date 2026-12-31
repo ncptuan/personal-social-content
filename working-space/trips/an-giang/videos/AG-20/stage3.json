@@ -1,0 +1,15 @@
+{
+ "id": "an-giang",
+ "dry_run": false,
+ "done": {
+  "film": {
+   "turns": 38,
+   "secs": 164
+  },
+  "check-1": {
+   "turns": 28,
+   "secs": 68
+  }
+ },
+ "failed": {}
+}

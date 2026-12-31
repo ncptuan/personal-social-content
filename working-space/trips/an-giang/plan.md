@@ -7,7 +7,7 @@
 | ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Tư liệu | Status | Link |
 |---|---|---|---|---|---|---|---|---|
 | AG-13 | 1 | 20 | Miền Tây mà không giống miền Tây | Video dọc | Lên thuyền vào kênh rừng, Thuyền phóng nhanh, cả nhóm tự chụp | 3 | ✅ đã duyệt | [brief](contents/AG-13/brief.md) |
-| AG-20 | 2 | 20 | Núi Cấm: hết bậc chưa? Chưa. | Video dọc | Leo bậc đá buổi sáng, Đeo ba lô đi xuống sáng hôm sau | 4 | ⬜ chưa làm | [brief](contents/AG-20/brief.md) |
+| AG-20 | 2 | 20 | Núi Cấm: hết bậc chưa? Chưa. | Video dọc | Leo bậc đá buổi sáng, Đeo ba lô đi xuống sáng hôm sau | 4 | ✅ đã duyệt | [brief](contents/AG-20/brief.md) |
 | AG-18 | 3 | 18 | Khách không mời, ngồi rất lịch sự | Video dọc | Lẩu và xiên nướng | 3 | ⬜ chưa làm | [brief](contents/AG-18/brief.md) |
 | AG-22 | 4 | 22 | Bản đồ nói 4 phút | Video dọc | Coi bản đồ, nghỉ chân dưới bụi tre, Đi bộ xuống đường dốc | 3 | ⬜ chưa làm | [brief](contents/AG-22/brief.md) |
 | AG-09 | 5 | 21 | Cùng một chỗ, trưa nắng, chiều mưa | Video dọc | Đi bộ xuống đường dốc, Nhìn đồng bằng từ trên cao, Mây mưa kéo tới | 4 | ⬜ chưa làm | [brief](contents/AG-09/brief.md) |
