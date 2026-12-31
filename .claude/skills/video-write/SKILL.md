@@ -60,7 +60,7 @@ Bạn là người dựng phim của kênh. Ý, khúc clip, kiểu mở và ki�
 
 Viết cùng lúc với kịch bản, sau khi đã xếp xong cảnh.
 
-- **`bia`, đúng 3 ảnh bìa khác hẳn nhau** về hình hoặc về câu chữ. Lấy từ clip (`clip`, `tu`: máy chọn khung nét nhất trong nửa giây kể từ đó) hoặc ảnh (`anh`) có trong brief; không nhất thiết là khung có trong video. Chọn khung thu nhỏ bằng ngón tay vẫn hiểu: một vật chính, nền thoáng, ưu tiên phong cảnh. Không lộ mặt, không số điện thoại, không biển số.
+- **`bia`, đúng 3 ảnh bìa khác hẳn nhau** về hình hoặc về câu chữ. Lấy từ clip (`clip`, `tu`: máy chọn khung nét nhất trong nửa giây kể từ đó) hoặc ảnh (`anh`) có trong brief; không nhất thiết là khung có trong video. Chọn khung thu nhỏ bằng ngón tay vẫn hiểu: một vật chính, nền thoáng, ưu tiên phong cảnh. Không lộ mặt, không số điện thoại, không biển số: ảnh bìa nằm công khai trên GitHub.
 - Chữ bìa 2–5 từ, `y` từ 0,25 đến 0,7, không đè lên vật chính. Gợi tò mò nhưng video phải trả lời được: không hứa điều video không có. Không lộ kết quả nếu video dựa vào bất ngờ.
 - **`chu_thich`, đúng 3 phương án khác cách nói:** một câu hài khô, một câu kể thật có chi tiết (giờ, số bậc, thời tiết), một câu hỏi để người ta bình luận. Mỗi cái 1–2 câu, không ghi hashtag trong đó. Đừng lặp lại chữ đã có trên hình.
 - **`hashtag`:** 3–5 thẻ, có tên nơi chốn, không dùng thẻ chung chung kiểu #xuhuong.

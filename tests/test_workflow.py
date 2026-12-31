@@ -353,8 +353,9 @@ def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
     ma, ra = lam3("make", "DL-01", "--dry-run", FAKE_BREAK="film")
     assert ma == 0 and "thiếu `ket`" in ra and "- check-1: xong" in ra and "Merge = duyệt video" in ra and "Câu mở" in ra, ra
     assert (work / "out/DL-01/DL-01.mp4").is_file() and (work / "out/DL-01/soi-01.jpg").is_file()
-    assert len(list((work / "out/DL-01").glob("bia-*.jpg"))) == 3 and "Bộ đăng bài" in ra and "`bia-2.jpg`: Bìa 1" in ra and "giả ba" in ra and "không cần, video không có cảnh AI" in ra
+    assert len(list((work / "out/DL-01").glob("bia-*.jpg"))) == 3 and "Bộ đăng bài" in ra and "2. Bìa 1" in ra and "/bia-2.jpg" in ra and "giả ba" in ra and "không cần, video không có cảnh AI" in ra
     assert not git(repo, "status", "--porcelain") and re.search(r"\| DL-01 .*✅ đã duyệt", (repo / DIR / "plan.md").read_text())
+    assert [Path(f).name for f in git(repo, "ls-files", "*.jpg", "*.JPG", "*.mp4", "*.png").splitlines()] == ["bia-1.jpg", "bia-2.jpg", "bia-3.jpg"]
     git(repo, "checkout", "-q", "main"); git(repo, "merge", "-q", "dryrun/video-DL-01")
     ma, ra = lam3("make", "DL-01", "--dry-run", "--y-sua", "đổi câu mở")      # sửa video đã merge: không viết lại từ đầu
     assert ma == 0 and "- film: xong" not in ra and "fix-1: xong" in ra and "Chữ đã sửa" in ra, ra

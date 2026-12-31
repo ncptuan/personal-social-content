@@ -251,7 +251,7 @@ def covers(work: Path, name: str, data: dict, out: Path) -> None:
         page = Image.fromarray(max(frames, key=lambda im: cv2.Laplacian(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.CV_64F).var()))
         if words:
             words.draw(page, 1e6)
-        page.save(out / f"bia-{n}.jpg", quality=93)
+        page.save(out / f"bia-{n}.jpg", quality=88)
 
 
 def font(size: int) -> ImageFont.FreeTypeFont:

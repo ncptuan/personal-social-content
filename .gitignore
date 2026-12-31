@@ -1,4 +1,4 @@
-# Ảnh và video không bao giờ vào git: chúng nằm ở R2
+# Ảnh và video không vào git: chúng nằm ở R2. Riêng ảnh bìa đã soát của video thì có (dòng cuối nhóm này)
 *.[jJ][pP][gG]
 *.[jJ][pP][eE][gG]
 *.[pP][nN][gG]
@@ -11,6 +11,7 @@
 *.[mM][oO][vV]
 *.mp3
 *.wav
+!working-space/trips/*/videos/*/bia-[123].jpg
 # Ghi chú riêng của chuyến đi: nằm ở R2 cạnh ảnh
 notes.txt
 # Khoá

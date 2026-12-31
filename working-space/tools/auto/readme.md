@@ -64,8 +64,8 @@ uv run --no-project --with pytest,pillow,pyyaml python -m pytest -q tests       
 - **Chạy tay:** Actions > 3. Làm video > gõ mã, ví dụ `AG-20`. Để trống thì lấy video ⬜ đầu tiên. Muốn sửa video đã có: cùng mã, gõ vào ô "Ý muốn sửa".
 - **Tự chạy** khi merge Pull Request của plan (`auto/<chuyến>-plan`) hoặc của một video (`auto/video-<mã>`): làm video kế tiếp. Đóng PR mà không merge thì không chạy gì.
 - **Các bước:** `stage3.py pick` → `fetch` (clip gốc và nhạc từ R2, rồi tách khung và tìm khoảng không ai nói) → `make` (Claude viết `videos/<mã>/video.json` → code dựng → Claude soát từng tờ khung → dựng lại, tối đa hai lượt) → `share` (R2 `out/<chuyến>/<mã>.mp4`).
-- **Bộ đăng bài** đi kèm mỗi video: 3 ảnh bìa (R2, cạnh MP4), 3 chú thích kèm hashtag, giờ đăng gợi ý và nhắc nhãn AI (trong Pull Request). Chỉ đổi bìa hay chú thích thì chạy lại với "Ý muốn sửa", cảnh trong video giữ nguyên.
-- **Xem video và ảnh bìa:** `sh working-space/tools/ci/r2.sh video an-giang AG-20`
+- **Bộ đăng bài** đi kèm mỗi video: 3 ảnh bìa (`videos/<mã>/bia-1.jpg`… trong git, hiện sẵn trong Pull Request; chỉ commit sau khi Claude soát xong), 3 chú thích kèm hashtag, giờ đăng gợi ý và nhắc nhãn AI (trong Pull Request). Chỉ đổi bìa hay chú thích thì chạy lại với "Ý muốn sửa", cảnh trong video giữ nguyên.
+- **Xem video:** `sh working-space/tools/ci/r2.sh video an-giang AG-20`
 - **Máy còn báo lỗi sau hai lượt soát** thì tên PR có `[CẦN XEM]` và liệt kê từng điều.
 - **Nhạc:** file ở R2 `nhac/`, danh sách ở `../video/nhac.json`. Thêm bài: `sh working-space/tools/ci/r2.sh put bai.mp3 nhac/bai.mp3`, rồi thêm một dòng vào danh sách.
 - **Cần clip gốc:** đừng xoá `trips/<chuyến>/` trên R2 khi còn video chưa làm.

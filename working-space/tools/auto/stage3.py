@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -153,12 +154,21 @@ class Film(Runner):
                 self.state["done"][f"fix-{n}"]["y"] = wish
                 self.render()
                 self.look(f"recheck-{n}")
+            for f in sorted((run_step.WORK / self.id / "out" / self.item).glob("bia-*.jpg")):   # repo public: ảnh bìa chỉ vào git sau khi đã soát
+                shutil.copy(f, self.folder / f.name)
             # merge nhánh này = duyệt, nên trạng thái trên nhánh là "đã duyệt"
             self.table.write_text(set_status.set_status(self.table.read_text(encoding="utf-8"), self.item, "✅ đã duyệt"), encoding="utf-8")
             self.save("video hoàn chỉnh")
             return ""
         except Stop as stop:
             return str(stop)
+
+    def covers(self, items: list[dict]) -> list[str]:
+        """Ba ảnh bìa đặt cạnh nhau. Link theo mã commit, để sửa ảnh thì PR không hiện ảnh cũ trong bộ nhớ đệm."""
+        base = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/raw/{self.repo.git('rev-parse', 'HEAD')}/{self.folder.relative_to(self.root).as_posix()}"
+        said = [c["chu"].replace("|", " ").replace("*", "") for c in items]
+        return ["| " + " | ".join(f"{n}. {x}" for n, x in enumerate(said, 1)) + " |", "|" + "---|" * len(said),
+                "| " + " | ".join(f'<img src="{base}/bia-{n}.jpg" width="220">' for n in range(1, len(said) + 1)) + " |"]
 
     def report(self, why: str) -> tuple[str, str]:
         _, _, item = find(self.root, self.item)
@@ -177,7 +187,7 @@ class Film(Runner):
                 out.append(f"| {at:.1f} | {s.get('clip') or s.get('anh')} | {long:.1f} | {said} |")
                 at += long
             song = (d.get("nhac") or {}).get("ten") or (d.get("nhac") or {}).get("file") or "không có, chỉ tiếng thật"
-            out += ["", f"**Nhạc:** {song}", "", "## Bộ đăng bài", "", "**Ảnh bìa**, chọn một (tải về cùng video):", *[f"- `bia-{n}.jpg`: {c['chu'].replace('|', ' ').replace('*', '')}" for n, c in enumerate(d["bia"], 1)],
+            out += ["", f"**Nhạc:** {song}", "", "## Bộ đăng bài", "", "**Ảnh bìa**, chọn một (bấm vào ảnh để tải):", "", *self.covers(d["bia"]),
                     "", "**Chú thích**, chọn một:", *[x for c in d["chu_thich"] for x in ("", "```text", c.replace("```", ""), "", " ".join(d["hashtag"]), "```")],
                     "", f"**Giờ đăng gợi ý:** {d['dang']['gio']}. {d['dang']['ly_do']}",
                     "", "**Nhãn AI:** " + ("có cảnh AI, **phải bật nhãn nội dung AI** khi đăng." if any(s.get("kling") for s in d["canh"]) else "không cần, video không có cảnh AI."), "", "Claude không nghe được: bạn nghe lại tiếng và nhạc một lần trước khi đăng."]
@@ -192,13 +202,11 @@ class Film(Runner):
 
 def share(root: Path, ident: str) -> None:
     trip = find(root, ident)[0]
-    out = run_step.WORK / trip / "out" / ident
-    for f, to in [(out / f"{ident}.mp4", f"{ident}.mp4"), *((f, f"{ident}-{f.name}") for f in sorted(out.glob("bia-*.jpg")))]:
-        subprocess.run([*R2, "put", str(f), f"out/{trip}/{to}"], check=True, capture_output=True)
+    subprocess.run([*R2, "put", str(run_step.WORK / trip / "out" / ident / f"{ident}.mp4"), f"out/{trip}/{ident}.mp4"], check=True, capture_output=True)
     # repo public: không để link xem video trong PR
-    body = f"Video và ảnh bìa nằm trên R2. Tải về Downloads và mở xem:\n\n```sh\nsh working-space/tools/ci/r2.sh video {trip} {ident}\n```\n\nLệnh cũng in các link sống 7 ngày để mở trên điện thoại."
+    body = f"Video nằm trên R2. Tải về Downloads và mở xem:\n\n```sh\nsh working-space/tools/ci/r2.sh video {trip} {ident}\n```\n\nLệnh cũng in một link sống 7 ngày để mở trên điện thoại."
     subprocess.run(["gh", "pr", "comment", branch(ident), "--body", body], cwd=root, check=True, capture_output=True)
-    say("Đã cất video và ảnh bìa lên R2")
+    say("Đã cất video lên R2")
 
 
 def main() -> int:

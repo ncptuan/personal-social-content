@@ -20,7 +20,7 @@
 #   sh r2.sh link <đường_dẫn_trên_R2>    link xem tạm, sống 7 ngày (ai có link là xem được)
 #   sh r2.sh plan <chuyến>             mở trang xem plan trên máy, và in link 7 ngày cho điện thoại
 #   sh r2.sh bai <chuyến> <mã_bài>    tải ảnh đã dựng và chú thích của một bài về Downloads rồi mở ra xem
-#   sh r2.sh video <chuyến> <mã>      tải video đã dựng và ảnh bìa về Downloads rồi mở ra xem
+#   sh r2.sh video <chuyến> <mã>      tải video đã dựng về Downloads rồi mở ra xem
 #   sh r2.sh exists <đường_dẫn_trên_R2>   mã 0 có, 1 không có, 2 lỗi
 set -eu
 
@@ -82,13 +82,11 @@ case "$cmd" in
     if command -v open >/dev/null; then open "$to/xem.html"; fi ;;
   video)
     [ $# -eq 2 ] || { echo "Dùng: r2.sh video <chuyến> <mã>" >&2; exit 1; }
-    to="$HOME/Downloads/$2-$(date +%H%M%S)"; mkdir -p "$to"
-    rclone copy --include "$2.mp4" --include "$2-bia-*.jpg" "$B/out/$1" "$to"
-    [ -f "$to/$2.mp4" ] || { rmdir "$to" 2>/dev/null; echo "x  Chưa có video $2 trên R2" >&2; exit 1; }
-    echo "Video và ảnh bìa: $to"
-    echo "Link cho điện thoại (7 ngày, ai có link là xem được):"
-    for f in "$to"/*; do rclone link --expire 168h "$B/out/$1/$(basename "$f")"; done
-    if command -v open >/dev/null; then open "$to" "$to/$2.mp4"; fi ;;
+    f="$HOME/Downloads/$2-$(date +%H%M%S).mp4"
+    rclone copyto "$B/out/$1/$2.mp4" "$f"
+    echo "Video: $f"
+    echo "Link cho điện thoại (7 ngày, ai có link là xem được):"; rclone link --expire 168h "$B/out/$1/$2.mp4"
+    if command -v open >/dev/null; then open "$f"; fi ;;
   du)  rclone size "$B/${1:-}" ;;
   push)
     [ $# -eq 2 ] || { echo "Dùng: r2.sh push <thư_mục_máy> <tiền_tố>" >&2; exit 1; }

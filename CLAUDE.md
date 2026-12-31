@@ -5,7 +5,7 @@ Repo biến ảnh du lịch cá nhân thành nội dung mạng xã hội tiếng
 ## Quy tắc chung
 
 - Trước khi viết hay sửa plan, bài, chú thích: đọc `working-space/rules/channel-rules.md`.
-- **Repo đang public, theo lựa chọn của chủ kênh.** Không bao giờ có ảnh, `notes.txt`, link xem ảnh, toạ độ hay tên thật của ai trong git, Pull Request hoặc log. Ảnh ở R2 (`trips/`, `work/`, `out/`) và ở `/tmp/trip-photos` lúc chạy.
+- **Repo đang public, theo lựa chọn của chủ kênh.** Không bao giờ có ảnh, `notes.txt`, link xem ảnh, toạ độ hay tên thật của ai trong git, Pull Request hoặc log. Ảnh ở R2 (`trips/`, `work/`, `out/`) và ở `/tmp/trip-photos` lúc chạy. Ngoại lệ duy nhất (chủ kênh chốt 31/12/2026): ảnh bìa đã soát của video, `working-space/trips/<chuyến>/videos/<mã>/bia-1.jpg` đến `bia-3.jpg`, nằm trong git; video vẫn ở R2.
 - `trips/` trên R2 là ảnh gốc của chủ kênh: chỉ đọc, không ghi, không xoá.
 - Khoá R2 trên máy nằm ở `~/.config/personal-social-content/r2.env`. Không in khoá, không ghi vào file được theo dõi.
 - Giai đoạn này không tính chuyện kiếm tiền.
