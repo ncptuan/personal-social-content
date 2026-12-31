@@ -137,7 +137,7 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
     sys.path.insert(0, str(repo / T / "auto"))
     import checks, plan_files
     v = [p["id"] for p in doc(repo, "photos.json")["photos"] if "secs" in p]; p = [x["id"] for x in doc(repo, "photos.json")["photos"] if "secs" not in x]
-    goc = {"loai": "video", "khoanh_khac": ["K1"], "diem": dict.fromkeys(checks.CRITERIA, 4), "y_chinh": "a", "cam_xuc": "b", "cau_mo": "c", "dai": 12, "tieng": "gió"}
+    goc = {"loai": "video", "khoanh_khac": ["K1"], "diem": dict.fromkeys(checks.CRITERIA, 4), "y_chinh": "a", "cam_xuc": "b", "cau_mo": "c", "dai": 12, "tieng": "gió", "cong_cu": []}
     def bai(n, **k):
         return goc | {"id": f"DL-0{n}", "ten": f"bài {n}", "khung": "ABCD"[n % 4], "kieu_mo": f"m{n}", "kieu_ket": f"k{n}", "anh": [{"id": v[n], "khuc": [[0, 8]]}]} | k
     cu = [c | {"trang_thai": "bo"} for c in doc(repo, "plan.json")["noi_dung"] if c["id"] not in ("DL-01", "DL-02", "DL-03")]
@@ -152,6 +152,11 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
     assert "chỉ làm video" in thu(bai(1, loai="carousel", anh=[{"id": i} for i in p]))
     assert "cần `khuc`" in thu(bai(1, anh=[{"id": v[1]}])) and "cần `khuc`" in thu(bai(1, anh=[{"id": v[1], "khuc": [[5, 40]]}]))
     assert "không đủ cho video 30" in thu(bai(1, dai=30))
+    net = {"viec": "lam-net", "muc": "nen", "so_canh": 2, "giay": 7.5, "de_lam_gi": "a", "thay_the": "b"}
+    assert "cần `cong_cu`" in thu(bai(1, cong_cu=None)) and "`viec` là một trong" in thu(bai(1, cong_cu=[net | {"viec": "kling"}])) and "`giay` là số giây" in thu(bai(1, cong_cu=[net | {"giay": "7"}]))
+    assert thu(bai(1, cong_cu=[net]), bai(2, cong_cu=[net | {"muc": "can"}])) == ""
+    plan_files.render(repo, CH)
+    assert "| 1/2 | 1/2 | 4 | 15 | DL-01, DL-02 |" in (repo / DIR / "plan.md").read_text() and "Không có thì: b" in (repo / DIR / "contents/DL-01/brief.md").read_text()
     assert "ảnh tĩnh" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]]}, {"id": p[0]}, {"id": p[1]}]))
     assert "không phải Live Photo" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]]}, {"id": p[0], "live": True}]))
     assert "`kieu_ket` giống DL-01" in thu(bai(1), bai(2), bai(3, kieu_ket="K1")) and "cùng khung B" in thu(bai(1), bai(2, khung="B"))

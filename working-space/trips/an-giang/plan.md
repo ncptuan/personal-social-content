@@ -29,3 +29,12 @@
 | AG-07 | 21 | 21 | Thanh pin của một chuyến đi hai ngày | Video dọc | Leo bậc đá buổi sáng, Đi bộ xuống đường dốc, Lẩu và xiên nướng, Buổi tối nằm dài, hát với loa nhỏ, Ngắm rừng từ trên tháp | 6 | ❌ bỏ | [brief](contents/AG-07/brief.md) |
 | AG-11 | 22 | 20 | Tạo dáng sâu lắng được đúng 21 giây | Carousel kể chuyện | Ngắm rừng từ trên tháp | 5 | ❌ bỏ | [brief](contents/AG-11/brief.md) |
 | AG-12 | 23 | 18 | Hai người cùng nghĩ: một người, một chú chó | Thử nghiệm | Lẩu và xiên nướng | 1 | ❌ bỏ | [brief](contents/AG-12/brief.md) |
+
+## Công cụ ngoài
+
+Để cân nhắc mua gói. "Cần": thiếu thì video hỏng ý. "Nên có": vẫn làm được, có thì đẹp hơn.
+
+| Công cụ | Video cần | Video nên có | Số cảnh | Số giây | Ở đâu |
+|---|---|---|---|---|---|
+| Tạo cảnh AI (Kling, Seedance…) | 0/6 | 1/6 | 1 | 5 | AG-09 |
+| Làm nét, khử nhiễu (Topaz…) | 0/6 | 3/6 | 7 | 20 | AG-18, AG-09, AG-03 |

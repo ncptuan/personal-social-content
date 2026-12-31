@@ -21,6 +21,7 @@ description: Viết hoặc sửa plan tổng của chuyến đi, mỗi nội dun
            {"id": "v0002", "khuc": [[37, 44], [58.5, 70]], "ne_mat": true, "vai_tro": "leo tiếp"},
            {"id": "p0018", "live": true, "vai_tro": "sườn núi, lần đầu thấy rộng"},
            {"id": "v0101", "khuc": [[0, 4.8]], "vai_tro": "kết: quay chậm, hai người đi xa"}],
+   "cong_cu": [{"viec": "lam-net", "muc": "nen", "so_canh": 1, "giay": 3, "de_lam_gi": "p0018 là Live Photo ngang, cắt dọc bị mềm", "thay_the": "để cảnh ngắn"}],
    "du_phong": ["v0004"], "can_xac_nhan": [], "canh_bao": []}],
  "yeu_thich_bo": {"p0107": "gần trùng p0108, đã dùng tấm kia"}}
 ```
@@ -33,6 +34,23 @@ description: Viết hoặc sửa plan tổng của chuyến đi, mỗi nội dun
 | `tieng` | tiếng thật nào làm nền, có nhạc hay không, cảm giác gì. Chưa chọn bài nhạc |
 | `khuc` | bắt buộc với clip: `[[từ, tới], …]` tính bằng giây |
 | `live` | `true` khi dùng phần chuyển động của Live Photo (ảnh có `motion`) |
+| `cong_cu` | công cụ ngoài đáng có, xem mục dưới. Bắt buộc có trường; không cần gì thì `[]` |
+
+## Công cụ ngoài
+
+Chủ kênh cộng các mục này lại để biết nên mua gói nào, nên **ghi thật, không ghi cho có**. Với mỗi video, tự hỏi: chỗ nào clip thật và máy dựng của mình không làm tới, mà một công cụ ngoài làm được?
+
+| `viec` | Khi nào |
+|---|---|
+| `tao-canh` | cảnh AI từ ảnh (Kling, Seedance…): mạch phim đứt mà không clip nào vá được. Chỉ cảnh không người, và phải gắn nhãn AI khi đăng |
+| `lam-net` | tăng độ nét, khử nhiễu: clip tối, Live Photo ngang phải cắt dọc |
+| `nhac`, `tieng`, `giong-doc` | kho nhạc, kho tiếng động trả phí, giọng đọc |
+| `khac` | thứ khác, nói rõ trong `de_lam_gi` |
+
+- `muc`: `can` khi thiếu nó thì video hỏng ý; `nen` khi vẫn làm được mà có thì đẹp hơn. Phần lớn phải là `nen`: kênh ưu tiên clip thật.
+- `so_canh`, `giay`: bao nhiêu cảnh, tổng bao nhiêu giây cần xử lý. Đây là số để tính tiền, với `tao-canh` ghi độ dài phải tạo (mỗi cảnh thường 5 giây). Với `nhac`, `giong-doc` ghi độ dài video.
+- `thay_the`: chưa có công cụ thì làm gì. Video phải dựng được bằng cách này, vì workflow chưa gọi công cụ ngoài nào.
+- Chất lượng máy mình làm được sẵn (chỉnh màu, chống rung, quay chậm, chữ, hiệu ứng tiếng cơ bản) thì không ghi.
 
 ## Dựng plan theo thứ tự này
 
@@ -51,7 +69,6 @@ description: Viết hoặc sửa plan tổng của chuyến đi, mỗi nội dun
 - **Ảnh yêu thích** không dùng thì ghi lý do ở `yeu_thich_bo`.
 - **Số bài tuỳ lượng clip**, thường 5–12. Không độn.
 - Clip quay ngang: ghi vào `canh_bao` là phải cắt dọc, và thứ gì ở mép cần né.
-- `clip_ai` (Kling) chỉ ghi khi mạch phim đứt mà không clip nào vá được, và chỉ với cảnh không có người.
 - `canh_bao`: mặt người lạ hay trẻ em, biển số, số điện thoại, số nhà, giấy tờ; rượu bia. Nói loại, không chép số.
 - `can_xac_nhan`: địa danh, tên quán, chuyện mà hình không chứng minh được.
 - Đây là plan, chưa phải kịch bản. Không viết chữ từng cảnh, chú thích, hashtag.

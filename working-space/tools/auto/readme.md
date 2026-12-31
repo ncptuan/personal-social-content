@@ -29,6 +29,16 @@ Thứ tự: **1. Phân tích → merge plan → 3. Làm video**.
 - Mỗi video trong plan có độ dài, khung, kiểu mở, kiểu kết, tiếng và khúc clip. `checks.py` bắt làm lại khi thiếu tư liệu, quá nhiều ảnh tĩnh, khúc lộ mặt, hoặc lặp khung, mở, kết, khúc.
 - Chuyến nhập trước ngày này chưa có `strips/`. Muốn có thì nhập lại từ đầu.
 
+## Công cụ ngoài
+
+Plan ghi mỗi video cần gì từ bên ngoài (tạo cảnh AI, làm nét, nhạc…), mức cần, số cảnh và số giây. Cuối `plan.md` có bảng cộng của chuyến. Cộng mọi chuyến:
+
+```sh
+python3 working-space/tools/auto/plan_files.py cong-cu
+```
+
+Đây chỉ là ghi nhận để chọn gói: workflow chưa gọi công cụ nào, video vẫn dựng bằng cách thay thế.
+
 ## Khoá
 
 GitHub Secrets: `CLAUDE_CODE_OAUTH_TOKEN`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`. Repo cần bật: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". Claude chỉ nhận khoá của chính nó.

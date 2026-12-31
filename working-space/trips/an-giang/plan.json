@@ -96,7 +96,8 @@
    "khung": "A",
    "kieu_mo": "câu đố",
    "kieu_ket": "chim bay đi, tên nơi hiện dần",
-   "tieng": "tiếng nước, tiếng thuyền; nhạc Deep Urban"
+   "tieng": "tiếng nước, tiếng thuyền; nhạc Deep Urban",
+   "cong_cu": []
   },
   {
    "ten": "Núi Cấm: hết bậc chưa? Chưa.",
@@ -193,7 +194,8 @@
    "khung": "C",
    "kieu_mo": "tiếng trước, hình sau: một giây tối chỉ có tiếng bước chân",
    "kieu_ket": "người quay lưng đi xa",
-   "tieng": "bước chân và hơi thở, tiếng rừng; gần như không nhạc, nhạc chỉ vào ở cảnh cuối"
+   "tieng": "bước chân và hơi thở, tiếng rừng; gần như không nhạc, nhạc chỉ vào ở cảnh cuối",
+   "cong_cu": []
   },
   {
    "ten": "Khách không mời, ngồi rất lịch sự",
@@ -253,7 +255,17 @@
    "khung": "D",
    "kieu_mo": "cận trước, lộ nơi chốn sau: nồi lẩu và bàn tay với qua",
    "kieu_ket": "con vật ngồi yên, hình tối dần",
-   "tieng": "tiếng đêm trên núi; nhạc rất ít hoặc không"
+   "tieng": "tiếng đêm trên núi; nhạc rất ít hoặc không",
+   "cong_cu": [
+    {
+     "viec": "lam-net",
+     "muc": "nen",
+     "so_canh": 2,
+     "giay": 7.5,
+     "de_lam_gi": "khử nhiễu và làm sáng hai khúc chú chó quay ban đêm (v0083)",
+     "thay_the": "giữ cảnh tối, để ngắn, không phóng to"
+    }
+   ]
   },
   {
    "ten": "Bản đồ nói 4 phút",
@@ -339,7 +351,8 @@
    "khung": "B",
    "kieu_mo": "cảnh mạnh kèm đồng hồ: dòng 4 phút, rồi 10:38",
    "kieu_ket": "đồng hồ dừng, đường trống",
-   "tieng": "bước chân, ve và gió; nhạc nhẹ, đều"
+   "tieng": "bước chân, ve và gió; nhạc nhẹ, đều",
+   "cong_cu": []
   },
   {
    "ten": "Cùng một chỗ, trưa nắng, chiều mưa",
@@ -399,7 +412,25 @@
    "khung": "D",
    "kieu_mo": "giọng bản tin: giờ và một chữ 'nắng' trên trời xanh",
    "kieu_ket": "quay về đúng khung hình đầu, khác thời tiết, chìm vào mưa",
-   "tieng": "gió, rồi nền trầm dần; gần như không nhạc. Không giả tiếng mưa nếu không có tiếng thật"
+   "tieng": "gió, rồi nền trầm dần; gần như không nhạc. Không giả tiếng mưa nếu không có tiếng thật",
+   "cong_cu": [
+    {
+     "viec": "tao-canh",
+     "muc": "nen",
+     "so_canh": 1,
+     "giay": 5,
+     "de_lam_gi": "trời chuyển từ nắng sang mưa ở cùng một khung, nối p0017 với p0071; phải gắn nhãn AI",
+     "thay_the": "hai ảnh chồng mờ, cùng khung"
+    },
+    {
+     "viec": "lam-net",
+     "muc": "nen",
+     "so_canh": 3,
+     "giay": 7.5,
+     "de_lam_gi": "ba Live Photo ngang (p0017, p0018, p0071) cắt dọc chỉ còn khoảng 810 điểm ngang nên mềm",
+     "thay_the": "dùng ảnh gốc 12 MP với chuyển động rất nhẹ"
+    }
+   ]
   },
   {
    "ten": "Cảnh thì đủ, pin thì hết",
@@ -450,7 +481,17 @@
    "khung": "C",
    "kieu_mo": "cảnh rộng nhất lên đầu, giọng tỉnh",
    "kieu_ket": "cú chốt: chiếc mũ gục xuống lan can, giữ yên",
-   "tieng": "gió trên tháp; nhạc hoành tráng tắt ngang đúng lúc thấy người gục"
+   "tieng": "gió trên tháp; nhạc hoành tráng tắt ngang đúng lúc thấy người gục",
+   "cong_cu": [
+    {
+     "viec": "lam-net",
+     "muc": "nen",
+     "so_canh": 2,
+     "giay": 5,
+     "de_lam_gi": "hai Live Photo ngang trên tháp (p0149, p0151) cắt dọc bị mềm",
+     "thay_the": "để ngắn, hoặc dùng ảnh gốc 12 MP"
+    }
+   ]
   },
   {
    "ten": "Đi chơi gặp mưa, nhặt được con chim non",

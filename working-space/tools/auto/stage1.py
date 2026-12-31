@@ -181,7 +181,9 @@ class Trip(Runner):
             plan = json.loads((self.folder / "plan.json").read_text(encoding="utf-8"))
             live = [c for c in plan["noi_dung"] if plan_files.alive(c)]
             count = len(live)
-            out += [line for line in table.read_text(encoding="utf-8").replace("](contents/", f"](https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/blob/{self.branch}/{rel}/contents/").splitlines() if line.startswith("|")]
+            out += [line for line in table.read_text(encoding="utf-8").replace("](contents/", f"](https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/blob/{self.branch}/{rel}/contents/").split("## Công cụ ngoài")[0].splitlines() if line.startswith("|")]
+            if "## Công cụ ngoài" in (text := table.read_text(encoding="utf-8")):
+                out += ["", "**" + text.split("## ")[-1].replace("\n", "**\n", 1).strip()]
             if asks := [f"- {c.get('id') or c.get('ten')}: {a}" for c in live for a in c.get("can_xac_nhan", [])]:
                 out += ["", "**Cần bạn xác nhận:**", *asks]
         out += ["", "**Merge = duyệt plan.** Chưa ưng thì chạy lại workflow với cùng tên chuyến và gõ vào ô \"Ý muốn sửa\". "

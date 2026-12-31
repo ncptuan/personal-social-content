@@ -24,6 +24,7 @@ def film(root: Path, trip: str, n: int, items: list[dict]) -> dict:
     """Phần dựng của một video giả."""
     info = {p["id"]: p for p in checks.photos(root, trip)}
     return {"dai": 10, "khung": "ABCD"[n % 4], "kieu_mo": f"mở {n}", "kieu_ket": f"kết {n}", "tieng": "giả",
+            "cong_cu": [{"viec": "tao-canh", "muc": "nen", "so_canh": 1, "giay": 5, "de_lam_gi": "giả", "thay_the": "giả"}] if n == 0 else [],
             "anh": [a | ({"khuc": [[0, info[a["id"]]["secs"]]]} if "secs" in info[a["id"]] else {"live": True} if info[a["id"]].get("motion") else {}) for a in items]}
 
 

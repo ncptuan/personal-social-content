@@ -24,7 +24,7 @@ sys.path.insert(0, str(HERE))
 import run_step  # noqa: E402
 import select_episode  # noqa: E402
 import set_status  # noqa: E402
-from plan_files import alive, load, trip_dir  # noqa: E402
+from plan_files import JOBS, LEVELS, alive, load, trip_dir  # noqa: E402
 from repo import Repo, say  # noqa: E402
 from stage1 import Runner, Stop  # noqa: E402
 from stage2 import R2, find, rows  # noqa: E402
@@ -171,6 +171,8 @@ class Film(Runner):
                 at += long
             song = (d.get("nhac") or {}).get("ten") or (d.get("nhac") or {}).get("file") or "không có, chỉ tiếng thật"
             out += ["", f"**Nhạc:** {song}", "", "**Chú thích khi đăng**", "", d["chu_thich"], "", " ".join(f"`{h}`" for h in d["hashtag"]), "", "Claude không nghe được: bạn nghe lại tiếng và nhạc một lần trước khi đăng."]
+        if needs := [*item.get("cong_cu", []), *(load(self.folder / "video.json").get("cong_cu", []) if (self.folder / "video.json").is_file() else [])]:
+            out += ["", "**Công cụ ngoài có thể làm video này đẹp hơn** (bản này chưa dùng):", *[f"- {JOBS[t['viec']]}, {LEVELS[t['muc']]}: {t['de_lam_gi']}" for t in needs]]
         for title, items in (("Cần bạn xác nhận", item.get("can_xac_nhan", [])), ("Lưu ý", item.get("canh_bao", []))):
             if items:
                 out += ["", f"**{title}:**", *[f"- {x}" for x in items]]

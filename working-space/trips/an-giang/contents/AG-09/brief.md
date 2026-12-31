@@ -26,3 +26,8 @@
 - Live Photo chỉ 1920×1440 và 2,9 giây: cắt dọc sẽ mềm hình; cảnh rộng có thể ghép ảnh gốc 12 MP với chuyển động nhẹ
 - p0018: mảng mờ trên sườn núi có thể là khói, không gọi là sương
 - Không viết 'phát từ Nhà Của Mây' vì chưa chắc chỗ chụp
+
+## Công cụ ngoài
+
+- **Tạo cảnh AI (Kling, Seedance…)**, nên có, 1 cảnh, 5 giây: trời chuyển từ nắng sang mưa ở cùng một khung, nối p0017 với p0071; phải gắn nhãn AI. Không có thì: hai ảnh chồng mờ, cùng khung
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 3 cảnh, 7.5 giây: ba Live Photo ngang (p0017, p0018, p0071) cắt dọc chỉ còn khoảng 810 điểm ngang nên mềm. Không có thì: dùng ảnh gốc 12 MP với chuyển động rất nhẹ

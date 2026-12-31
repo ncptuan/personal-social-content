@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 import select_episode
-from plan_files import FRAMES, KINDS, alive, load, trip_dir
+from plan_files import FRAMES, JOBS, KINDS, LEVELS, alive, load, trip_dir
 
 SHEETS_PER_PART = 8   # 8 bảng = 200 ảnh mỗi phiên, để phiên không phải mang theo cả nghìn ảnh
 CRITERIA = ("dung_luot", "cam_xuc", "rieng", "du_anh", "khac")
@@ -104,6 +104,24 @@ def clash(a: list, b: list) -> bool:
     return any(min(x[1], y[1]) - max(x[0], y[0]) > 0.5 for x in a for y in b)
 
 
+def outside(rows, where: str) -> list[str]:
+    """Nhu cầu công cụ ngoài: đủ số liệu để cộng lại mà chọn gói."""
+    if not isinstance(rows, list):
+        return [f"{where}: cần `cong_cu`, là danh sách công cụ ngoài làm video đẹp hơn. Không cần gì thì ghi []"]
+    bad = []
+    for n, t in enumerate(rows, 1):
+        w = f"{where}: cong_cu {n}"
+        if not isinstance(t, dict):
+            bad.append(f"{w} phải là một object")
+            continue
+        bad += need(t, w, de_lam_gi=str, thay_the=str, so_canh=int)
+        if t.get("viec") not in JOBS or t.get("muc") not in LEVELS:
+            bad.append(f"{w}: `viec` là một trong {', '.join(JOBS)}; `muc` là {' hoặc '.join(LEVELS)}")
+        if type(t.get("giay")) not in (int, float) or t["giay"] < 0 or type(t.get("so_canh")) is int and t["so_canh"] < 1:
+            bad.append(f"{w}: `giay` là số giây, `so_canh` từ 1")
+    return bad
+
+
 def videos(root: Path, trip: str, live: list[dict]) -> list[str]:
     """Luật của plan toàn video: đủ chuyển động, đủ dài, không lộ mặt, không lặp lại. `live` xếp theo thứ tự làm."""
     info, bad, taken = {p["id"]: p for p in photos(root, trip)}, [], []
@@ -115,6 +133,7 @@ def videos(root: Path, trip: str, live: list[dict]) -> list[str]:
             bad.append(f"{w}: kênh chỉ làm video (`chi_video` trong config.json). Chuyển thành video, gộp vào bài khác, hoặc đặt `bo`")
             continue
         bad += need(r, w, dai=int, khung=str, kieu_mo=str, kieu_ket=str, tieng=str)
+        bad += outside(r.get("cong_cu"), w)
         if type(r.get("dai")) is int and not 10 <= r["dai"] <= 45:
             bad.append(f"{w}: `dai` từ 10 đến 45 giây")
         if r.get("khung") not in FRAMES:
@@ -365,6 +384,7 @@ def film(root, trip, part=""):
             still_ok.add(a["id"])
             if p.get("motion"):
                 clips[p["motion"]] = [[0, info[p["motion"]]["secs"]]]
+    bad += outside(d.get("cong_cu", []), "video.json")
     if d.get("mau") != "phim":
         bad.append('`mau` phải là "phim": màu chung của kênh')
     music, songs = d.get("nhac"), {b["file"]: b for b in load(root / "working-space/tools/video/nhac.json")["bai"]}

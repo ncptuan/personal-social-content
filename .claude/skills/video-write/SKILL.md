@@ -52,7 +52,7 @@ Bạn là người dựng phim của kênh. Ý, khúc clip, kiểu mở và ki�
 - **Giọng:** đàn ông 30 tuổi kể cho bạn thân, tỉnh, ngắn, hài khô. Không sến, không triết lý.
 - **Thật:** chỉ nói điều có trong hình, brief, giờ chụp. Mục "Cần bạn xác nhận" còn mở thì né, viết sao cho đúng dù câu trả lời là gì.
 - **Riêng tư:** theo mục "Lưu ý" của brief. Ảnh chụp màn hình bản đồ thì không cho lên hình; viết nội dung cần kể thành chữ. Số điện thoại, biển số, số nhà thì cắt khỏi khung hoặc bỏ cảnh.
-- Không dùng `kling`.
+- Không dùng `kling`. Mục "Công cụ ngoài" của brief: dựng theo cách ghi sau "Không có thì". Lúc xếp cảnh mới thấy thêm chỗ cần công cụ ngoài thì ghi vào `cong_cu` của `video.json`, cùng dạng với skill `trip-plan`; đừng chép lại mục đã có trong brief.
 
 ## Khi được giao sửa
 

@@ -64,6 +64,8 @@ def build(trip: str, work: Path) -> str:
                    + (f'<p class="dim">{c["dai"]} giây · khung {e(c["khung"])}, {e(plan_files.FRAMES[c["khung"]])} · mở: {e(c["kieu_mo"])} · kết: {e(c["kieu_ket"])}</p>' if c.get("khung") else "")
                    + f'<p>{e(c["y_chinh"])}</p><p>“{e(c["cau_mo"])}”</p>'
                    f'<div class="strip">{"".join(picture(work, a["id"], plan_files.material(a).split("` ", 1)[1]) for a in c["anh"])}</div>')
+        for t in c.get("cong_cu", []):
+            out.append(f'<p class="dim">Công cụ ngoài ({e(plan_files.LEVELS[t["muc"]])}): {e(plan_files.JOBS[t["viec"]])}. {e(t["de_lam_gi"])}</p>')
         for ask in c.get("can_xac_nhan", []):
             out.append(f'<p class="ask">Cần bạn xác nhận: {e(ask)}</p>')
         for warn in c.get("canh_bao", []):

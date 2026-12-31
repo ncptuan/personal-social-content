@@ -1,8 +1,12 @@
-"""Từ plan.json (Claude viết) ra plan.md và brief của từng nội dung. Code đặt mã và định dạng, để bảng luôn đọc được bằng máy."""
+"""Từ plan.json (Claude viết) ra plan.md và brief của từng nội dung. Code đặt mã và định dạng, để bảng luôn đọc được bằng máy.
+
+    python3 plan_files.py cong-cu     cộng nhu cầu công cụ ngoài (Kling, Seedance, làm nét…) của mọi chuyến, để chọn gói mà mua
+"""
 from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import select_episode
@@ -12,6 +16,10 @@ KINDS = {"carousel": "Carousel kể chuyện", "bo-anh": "Bộ ảnh một ý", 
 
 
 FRAMES = {"A": "một chuyến đi liền mạch", "B": "đếm danh sách", "C": "đối lập", "D": "một chỗ, một thay đổi"}   # docs/04, mục 9
+
+# Công cụ ngoài mà một video cần, ghi theo việc để đếm được trước khi chọn hãng.
+JOBS = {"tao-canh": "Tạo cảnh AI (Kling, Seedance…)", "lam-net": "Làm nét, khử nhiễu (Topaz…)", "nhac": "Kho nhạc trả phí", "giong-doc": "Giọng đọc", "tieng": "Kho tiếng động", "khac": "Khác"}
+LEVELS = {"can": "cần", "nen": "nên có"}
 
 
 def alive(c: dict) -> bool:
@@ -76,6 +84,9 @@ def render(root: Path, trip: str) -> list[str]:
         out.append(f"| {c['id']} | {n} | {sum(c['diem'].values())} | {cell(c['ten'])} | {KINDS[c['loai']]} | "
                    f"{cell(', '.join(moments[k] for k in c['khoanh_khac']))} | {len(c['anh'])} | {now} | [brief](contents/{c['id']}/brief.md) |")
         brief(folder, c)
+    live = [c for c in plan["noi_dung"] if alive(c)]
+    if any("cong_cu" in c for c in live):
+        out += ["", "## Công cụ ngoài", "", "Để cân nhắc mua gói. \"Cần\": thiếu thì video hỏng ý. \"Nên có\": vẫn làm được, có thì đẹp hơn.", "", *tool_table(tools(folder, plan), len(live))]
     (folder / "plan.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     return [c["id"] for c in plan["noi_dung"] if alive(c)]
 
@@ -84,6 +95,26 @@ def material(a: dict) -> str:
     """Một dòng tư liệu: mã, khúc giây, vai trò."""
     cuts = ", ".join(f"{x:g}–{y:g}" for x, y in a.get("khuc", []))
     return f"`{a['id']}` " + (f"giây {cuts}: " if cuts else "(phần chuyển động) " if a.get("live") else "") + a.get("vai_tro", "")
+
+
+def tools(folder: Path, plan: dict) -> list[tuple[str, dict]]:
+    """(mã video, nhu cầu) của các video còn trong plan, kể cả nhu cầu chỉ lộ ra lúc viết kịch bản."""
+    out = []
+    for c in filter(alive, plan["noi_dung"]):
+        film = folder / "videos" / c.get("id", "-") / "video.json"
+        out += [(c["id"], t) for t in [*c.get("cong_cu", []), *(load(film).get("cong_cu", []) if film.is_file() else [])]]
+    return out
+
+
+def tool_table(needs: list[tuple[str, dict]], count: int) -> list[str]:
+    """Tần suất từng loại công cụ trên `count` video."""
+    out = ["| Công cụ | Video cần | Video nên có | Số cảnh | Số giây | Ở đâu |", "|---|---|---|---|---|---|"]
+    for job, name in JOBS.items():
+        if mine := [(i, t) for i, t in needs if t["viec"] == job]:
+            must = {i for i, t in mine if t["muc"] == "can"}
+            nice = {i for i, _ in mine} - must
+            out.append(f"| {name} | {len(must)}/{count} | {len(nice)}/{count} | {sum(t['so_canh'] for _, t in mine)} | {sum(t['giay'] for _, t in mine):g} | {', '.join(dict.fromkeys(i for i, _ in mine))} |")
+    return out if len(out) > 2 else ["Không video nào cần công cụ ngoài."]
 
 
 def brief(folder: Path, c: dict) -> None:
@@ -102,6 +133,24 @@ def brief(folder: Path, c: dict) -> None:
     for title, items in (("Ảnh dự bị", [f"`{x}`" for x in c.get("du_phong", [])]), ("Cần bạn xác nhận", c.get("can_xac_nhan", [])), ("Lưu ý", c.get("canh_bao", []))):
         if items:
             out += ["", f"## {title}", "", *[f"- {x}" for x in items]]
+    if c.get("cong_cu"):
+        out += ["", "## Công cụ ngoài", "", *[f"- **{JOBS[t['viec']]}**, {LEVELS[t['muc']]}, {t['so_canh']} cảnh, {t['giay']:g} giây: {t['de_lam_gi']}. Không có thì: {t['thay_the']}" for t in c["cong_cu"]]]
     if c.get("clip_ai"):
         out += ["", "## Clip AI", "", f"{c['clip_ai']} (phải gắn nhãn AI khi đăng)"]
     f.write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+def main() -> int:
+    if sys.argv[1:] != ["cong-cu"]:
+        print(__doc__)
+        return 2
+    needs, count = [], 0
+    for f in sorted((Path(__file__).resolve().parents[3] / "working-space/trips").glob("*/plan.json")):
+        plan = load(f)
+        needs, count = needs + tools(f.parent, plan), count + sum(map(alive, plan["noi_dung"]))
+    print(f"{count} video trong mọi plan\n", *tool_table(needs, count), sep="\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

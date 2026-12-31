@@ -30,3 +30,7 @@
 - v0083: tối, hơi mờ; giữa hai khúc là mặt bạn, không lấy
 - Live Photo chỉ 1440×1920 và 1,6–2,9 giây: để ngắn, quay chậm vừa phải
 - Không viết là chó xin ăn
+
+## Công cụ ngoài
+
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 2 cảnh, 7.5 giây: khử nhiễu và làm sáng hai khúc chú chó quay ban đêm (v0083). Không có thì: giữ cảnh tối, để ngắn, không phóng to

@@ -26,3 +26,7 @@
 - p0159: nhãn hiệu trên mũ hiện rõ
 - p0149: mép dưới có mái che, mép phải dính lan can, nên cắt
 - Live Photo chỉ 2,6–2,9 giây và khoảng 1080 điểm sau khi cắt dọc: video phải ngắn
+
+## Công cụ ngoài
+
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 2 cảnh, 5 giây: hai Live Photo ngang trên tháp (p0149, p0151) cắt dọc bị mềm. Không có thì: để ngắn, hoặc dùng ảnh gốc 12 MP
