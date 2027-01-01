@@ -5,6 +5,10 @@
   "film": {
    "turns": 76,
    "secs": 425
+  },
+  "check-1": {
+   "turns": 30,
+   "secs": 60
   }
  },
  "failed": {}
