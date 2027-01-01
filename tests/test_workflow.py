@@ -150,7 +150,9 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
             return str(e)
         return ""
     assert thu(bai(1), bai(2), bai(3)) == ""
+    assert thu(bai(1, cau_mo="")) == "" and "`cau_mo`" in thu(bai(1, cau_mo=None))   # video không cần câu mở
     hinh = {"loai": "carousel", "anh": [{"id": i} for i in p], "nhac_goi_y": "vui", "ly_do_anh": "ảnh mạnh"}
+    assert "`cau_mo`" in thu(bai(1), bai(2, **hinh, cau_mo=""))
     assert thu(bai(1), bai(2, **hinh), bai(3)) == "" and "phải là video" in thu(bai(1, **hinh)) and "`ly_do_anh`" in thu(bai(1), bai(2, **hinh | {"ly_do_anh": None}))
     assert "2 bài ảnh trên 3 bài, tối đa 1" in thu(bai(1), bai(2, **hinh), bai(3, **hinh | {"loai": "mot-anh", "anh": [{"id": p[1]}]}))
     assert "chỉ gồm ảnh" in thu(bai(1), bai(2, **hinh | {"anh": [{"id": i} for i in [*p[:2], v[2]]]}))
@@ -391,6 +393,8 @@ def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
     assert "chữa lành" in thu(chu_thich=["một ngày chữa lành", "b", "c"]) and "tối lâu hơn" in thu(toi_dau=3)
     assert "trầm" in thu(nhac={"file": "594.mp3", "phach": .5}) and thu(nhac={"file": "594.mp3", "phach": .5, "ly_do": "chủ kênh muốn"}) == "" == thu(nhac={"file": "13.mp3", "phach": .5})
     b = goc["bia"]
+    assert thu(canh=[{k: v for k, v in x.items() if k != "chu"} for x in c], bia=[{k: v for k, v in x.items() if k != "chu"} for x in b]) == ""   # không chữ nào vẫn đạt
+    assert "tối đa 7 từ" in thu(bia=[b[0] | {"chu": "a b c d e f g h"}, *b[1:]])
     assert "đúng 3 phương án" in thu(chu_thich=["a", "a", "b"]) and "đúng 3 ảnh bìa" in thu(bia=b[:2]) and "trùng hình" in thu(bia=[b[0], b[0], b[2]])
     assert "không có trong brief" in thu(bia=[{"anh": "p9999", "khung": [.5, 0, 1], "chu": "a"}, *b[1:]]) and "nằm trong khúc" in thu(bia=[b[0] | {"tu": 99}, *b[1:]]) and "`y` từ" in thu(bia=[b[0] | {"y": .9}, *b[1:]])
     anh = next(a["id"] for a in next(x for x in doc(repo, "plan.json")["noi_dung"] if x["id"] == "DL-01")["anh"] if a["id"].startswith("p"))

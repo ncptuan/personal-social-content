@@ -62,8 +62,8 @@ def build(trip: str, work: Path) -> str:
         out.append(f'<article{" class=out" if gone else ""}><h2><span class="id">{e(c["id"])}</span> {e(c["ten"])}</h2>'
                    f'<p class="dim">{e(plan_files.KINDS[c["loai"]])} · {sum(c["diem"].values())}/25 · {e(status.get(c["id"], ""))}</p>'
                    + (f'<p class="dim">{c["dai"]} giây · khung {e(c["khung"])}, {e(plan_files.FRAMES[c["khung"]])} · mở: {e(c["kieu_mo"])} · kết: {e(c["kieu_ket"])}</p>' if c.get("khung") else "")
-                   + f'<p>{e(c["y_chinh"])}</p><p>“{e(c["cau_mo"])}”</p>'
-                   f'<div class="strip">{"".join(picture(work, a["id"], plan_files.material(a).split("` ", 1)[1]) for a in c["anh"])}</div>')
+                   + f'<p>{e(c["y_chinh"])}</p>' + (f'<p>“{e(c["cau_mo"])}”</p>' if c["cau_mo"].strip() else "")
+                   + f'<div class="strip">{"".join(picture(work, a["id"], plan_files.material(a).split("` ", 1)[1]) for a in c["anh"])}</div>')
         for t in c.get("cong_cu", []):
             out.append(f'<p class="dim">Công cụ ngoài ({e(plan_files.LEVELS[t["muc"]])}): {e(plan_files.JOBS[t["viec"]])}. {e(t["de_lam_gi"])}</p>')
         for ask in c.get("can_xac_nhan", []):

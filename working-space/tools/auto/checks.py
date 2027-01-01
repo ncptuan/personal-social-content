@@ -309,7 +309,9 @@ def plan(root, trip, part=""):
     lead, use, live = Counter(), Counter(), [r for r in rows if alive(r)]
     for n, r in enumerate(rows, 1):
         w = r.get("id") or f"nội dung {n}"
-        bad += need(r, w, ten=str, y_chinh=str, cam_xuc=str, cau_mo=str, anh=list, khoanh_khac=list) + score(r, w)
+        bad += need(r, w, ten=str, y_chinh=str, cam_xuc=str, anh=list, khoanh_khac=list) + score(r, w)
+        if not isinstance(r.get("cau_mo"), str) or r.get("loai") != "video" and not r["cau_mo"].strip():   # video không cần chữ thì để rỗng (mục 5.6 luật kênh)
+            bad.append(f"{w}: trường `cau_mo` thiếu hoặc sai kiểu")
         if r.get("loai") not in KINDS:
             bad.append(f"{w}: `loai` phải là một trong {', '.join(KINDS)}")
         elif r["loai"] == "mot-anh" and len(r.get("anh") or []) != 1:
@@ -422,8 +424,8 @@ def posting(d: dict, clips: dict, stills: set, cut: dict, faces: set, info: dict
             continue
         at, name = c.get("tu", 0), c.get("clip") or c["anh"]
         bad += boxed(c, info.get(name), w)
-        if not isinstance(c.get("chu"), str) or not 1 <= len(c["chu"].replace("|", " ").split()) <= 7:
-            bad.append(f"{w}: `chu` cần 1 đến 7 từ")
+        if not isinstance(c.get("chu", ""), str) or len(c.get("chu", "").replace("|", " ").split()) > 7:   # bìa không chữ cũng được (mục 5.6 luật kênh)
+            bad.append(f"{w}: `chu` tối đa 7 từ, không cần chữ thì bỏ trường này")
         if type(c.get("y", .4)) not in (int, float) or not .25 <= c.get("y", .4) <= .7:
             bad.append(f"{w}: `y` từ 0,25 đến 0,7, ngoài khoảng đó lưới trang cá nhân cắt mất chữ")
         if c.get("anh"):
@@ -520,8 +522,6 @@ def film(root, trip, part=""):
         bad.append('thiếu `ket`, ví dụ {"hinh": 1.4, "tieng": 1.8}')
     if d.get("toi_dau", 0) > 1.2:
         bad.append("`toi_dau` tối đa 1,2 giây: tối lâu hơn thì người ta lướt qua")
-    if not any(w.strip() for w in words):
-        bad.append("chưa có chữ nào trên hình: cần ít nhất câu mở")
     if not 2 <= len(d["hashtag"]) <= 6 or not all(isinstance(h, str) and re.fullmatch(r"#\w+", h) for h in d["hashtag"]):
         bad.append("`hashtag` cần 2 đến 6 thẻ, dạng #chuvietlien")
     if soft := sorted({m[0].lower() for m in SOFT.finditer(" ".join([d["ten"], *d["chu_thich"], *(str(c.get("chu") or "") for c in d["bia"]), *words]))}):

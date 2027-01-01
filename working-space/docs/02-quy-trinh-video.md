@@ -18,11 +18,11 @@ Ngày: 30/12/2026. Chủ kênh chốt: **tập trung làm video, dùng Kling nga
 
 ## 2. Luật làm video
 
-- **Dài 15–30 giây.** Câu mở hiện ngay trong giây đầu và phải làm người ta muốn biết tiếp.
+- **Dài 15–30 giây.** Giây đầu phải giữ người xem bằng hình và nhạc; câu mở chỉ có khi cần.
 - **Đổi cảnh nhanh:** phần lớn cảnh 1–3 giây. Cảnh dài hơn phải có thứ đang thay đổi trong hình.
 - **Clip thật là chính, tiếng thật giữ lại.** Kling để làm ảnh phong cảnh chuyển động, hoặc nối hai lúc của cùng một nơi.
 - **Kling chỉ dùng ảnh phong cảnh không có người.** Không thêm vật, nhà, núi không có thật. Đăng thì bật nhãn AI.
-- Chữ ngắn, một ý mỗi lần. Không phủ đen lên hình. Kiểu chữ và màu theo V01c: [04, mục 7](04-chung-cat-7-kenh.md#7-chữ).
+- **Mặc định không chữ**, chỉ thêm khi muốn hỏi, làm rõ, giới thiệu (mục 5.6 luật kênh). Có thì ngắn, một ý mỗi lần. Không phủ đen lên hình. Kiểu chữ và màu theo V01c: [04, mục 7](04-chung-cat-7-kenh.md#7-chữ).
 - **Kết êm**, trừ video đếm danh sách: [04, mục 2](04-chung-cat-7-kenh.md#2-kết-êm).
 - **Không lặp lại** nhạc, kiểu mở, kiểu kết và đoạn clip của video trước: [04, mục 3](04-chung-cat-7-kenh.md#3-không-lặp-lại).
 - Giọng, riêng tư, giới hạn lộ mặt: theo `working-space/rules/channel-rules.md`.
