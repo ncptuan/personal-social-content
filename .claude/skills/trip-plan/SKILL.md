@@ -29,6 +29,7 @@ description: Viết hoặc sửa plan tổng của chuyến đi, chủ yếu là
 
 | Trường của video | Ghi gì |
 |---|---|
+| `cau_mo` | câu hỏi hoặc câu nói tự nhiên mở video, chỉ khi video thật sự có điều để hỏi, làm rõ hay giới thiệu (mục 5.6 luật kênh). Video chỉ cần hình và nhạc thì ghi `""` |
 | `dai` | số giây, 10–45. Tư liệu ít thì làm ngắn, đừng kéo |
 | `khung` | `A` một chuyến đi liền mạch · `B` đếm danh sách · `C` đối lập · `D` một chỗ, một thay đổi |
 | `kieu_mo`, `kieu_ket` | chọn từ bảng ở mục 3 của file 04, hoặc nghĩ kiểu mới |
@@ -81,6 +82,7 @@ Catalog có dòng `nho` thì đọc `working-space/docs/05-tu-lieu-chat-luong-ke
 
 ## Luật
 
+- **Ý phải sống được khi không có chữ** (mục 5.6). Đừng gán một ý tưởng lên cảnh rồi dựa vào chữ để giải thích: "nghề ngồi ghế sau" với danh sách việc 1, 2, 3 đã bị chủ kênh chê. Chạy xe ngắm cảnh thì cứ là chạy xe ngắm cảnh, chọn nhạc hay.
 - **Tươi sáng, có động lực, có nhiệt huyết tuổi trẻ** (mục 1.6): chọn khúc ban ngày, có người đang đi, leo, cười, làm. Clip đêm hoặc tối chỉ chen ngắn, không quá một phần tư `dai`, không mở và không kết. `tieng` ghi nhạc có nhịp, vui hoặc hào hứng; không ghi "gần như không nhạc" hay "nhạc trầm". Ý nào chỉ sống được nhờ không khí tối, buồn thì `bo`.
 
 - **Ưu tiên tư liệu:** clip dọc 4K, rồi clip ngang cắt dọc được, rồi Live Photo, cuối cùng là ảnh tĩnh. Ảnh tĩnh khoảng 20% số cảnh. Ý hay mà chỉ có ảnh thì xét mục "Bài ảnh", không cố dựng thành video.

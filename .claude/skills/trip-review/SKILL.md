@@ -12,7 +12,7 @@ Bạn chưa thấy plan này bao giờ. Hãy là hai người: một người l�
    - **Bỏ sót:** cảnh nào trong 10 cảnh của bạn, khoảnh khắc nào, không có mặt trong plan? Clip dọc nào có nhiều khúc tốt mà bị xếp thấp hay bỏ quên? Có lý do đáng không?
    - **Clip bị bỏ oan:** đọc từng dòng `clip_bo` rồi mở lại `strips/` của clip đó. Lý do có đúng với hình không? "Phải xoay", "độ phân giải thấp", "giống clip kia" mà clip kia xấu hơn thì đưa vào plan.
    - **Tư liệu nhỏ** (`nho` trong catalog): clip ngang đã có `vien` chưa? Cảnh chính, cảnh kết có rơi vào loại dễ bệt không? (`working-space/docs/05-tu-lieu-chat-luong-kem.md` mục 3) Clip có người giơ máy chụp đã ghép với tấm ảnh cùng góc chưa?
-   - **Nhạt:** bài nào bạn sẽ lướt qua? Vì hai giây đầu, vì ý, hay vì câu mở?
+   - **Nhạt:** bài nào bạn sẽ lướt qua? Vì hai giây đầu, vì ý, hay vì câu mở? Câu mở nào gượng, hoặc video không có gì để hỏi, thì đổi `cau_mo` thành `""`.
    - **Trùng hoặc mỏng:** hai bài nào thật ra là một? Bài nào phải kéo dài mới đủ giây? Gộp lại.
    - **Khúc:** từng khúc trong `khuc` có đúng như `vai_tro` tả không, có lộ mặt, số điện thoại, hay hình vung nhoè không? Soi trên `strips/`, không tin lời plan.
    - **Nhịp cả plan:** các bài liền nhau có khác khung, kiểu mở, kiểu kết và loại cảnh không? Cảnh kết có thứ rời đi hoặc khép lại không?

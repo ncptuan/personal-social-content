@@ -17,7 +17,7 @@ Trong file này, "cảnh thường" là độ dài ở giữa của một phim: 
 7. **Có cảnh để máy đứng yên**, cho vật trong hình tự động đậy. V01b không có cảnh nào như vậy.
 8. **Mỗi nơi lấy bốn thứ:** rộng, vừa, cận, và một thứ ngoài dự tính ([Sam, 8:33](https://youtu.be/y_uQHoVhhcw?t=513)).
 9. **Tiếng thật là lớp nền của cả phim.** Sam tắt nhạc rồi dựng tiếng, sao cho không có nhạc phim vẫn đủ nghe ([12:11](https://youtu.be/y_uQHoVhhcw?t=731)).
-10. **Chữ ít, nằm yên một chỗ, hiện mờ dần**, đủ lâu để đọc.
+10. **Chữ ít, nằm yên một chỗ, hiện mờ dần**, đủ lâu để đọc. Kênh mình: mặc định không chữ (mục 7).
 
 ## 2. Kết êm
 
@@ -45,11 +45,11 @@ Cảnh cuối của cả 50 phim được soi lại bằng mắt, bỏ logo, l�
 1. Sau đoạn nhanh nhất, cho một hoặc hai cảnh chậm lại, cảnh sau dài hơn cảnh trước khoảng một rưỡi.
 2. Cảnh cuối dài 2,5–4 lần cảnh thường, khoảng 3–8 giây; có chữ để đọc thì từ 5 giây. Chọn cảnh có thứ rời đi: chim bay, thuyền xa, mưa kéo tới, người quay lưng, máy lùi.
 3. Nối các cảnh này bằng hai hình chồng mờ 0,5–1 giây (`mo`), không cắt phụt.
-4. Tên nơi chốn hiện mờ dần 1–3 giây sau khi vào cảnh cuối, giữ ít nhất 2 giây (`tua`).
+4. Nếu cần giới thiệu nơi chốn: tên hiện mờ dần 1–3 giây sau khi vào cảnh cuối, giữ ít nhất 2 giây (`tua`).
 5. Nhạc phải tới đoạn tự lắng của chính bài đó rồi mới nhỏ dần (`nhac.doan`, `nhac.tat`). Không cắt ngang câu nhạc.
 6. Tiếng nước, tiếng chim ở lại lâu hơn nhạc.
 7. Hình, chữ, tiếng cùng tắt trong 1–2 giây cuối (`ket`). Không để màn đen nằm lại.
-8. Kết trả lời câu mở. V01 hỏi "đây là đâu?", cảnh cuối trả lời "Trà Sư".
+8. Có câu mở dạng câu hỏi thì kết trả lời nó. V01 hỏi "đây là đâu?", cảnh cuối trả lời "Trà Sư".
 
 Video đếm danh sách thì ngược lại: kết gọn bằng nhịp của thân phim.
 
@@ -146,6 +146,8 @@ Rừng của mình sáng hơn và chỗ tối vàng hơn họ. V01d vẫn ấm, 
 Kop khuyên thử màu khác cam và xanh mòng két cho dễ nhớ ([2:35](https://youtu.be/vI_u2fDbE7I?t=155)). Cả kênh giữ một bộ màu, không đổi theo từng video.
 
 ## 7. Chữ
+
+**Chủ kênh chốt 02/01/2027:** mặc định không chữ; chỉ thêm khi muốn hỏi, làm rõ hoặc giới thiệu, và phải tự nhiên, hài hước (mục 5.6 luật kênh). Phần dưới là cách 7 kênh làm và kiểu chữ dùng khi có chữ.
 
 - **Jay:** 6 trên 15 reel chỉ có một nhãn tên nơi, chữ nhỏ có chân, màu kem, nằm yên suốt phim ở khoảng hai phần ba tới bốn phần năm chiều cao. Phim có lời kể thì thay bằng một dòng phụ đề nhỏ. Tên lớn chỉ hiện ở đầu hoặc cuối.
 - **Pindy:** câu mở kèm đếm ngược, giữ khoảng 3–4,5 giây ở phần ba trên. Sau đó mỗi nơi một nhãn tên ở khoảng ba phần tư chiều cao.

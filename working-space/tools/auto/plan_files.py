@@ -124,7 +124,7 @@ def brief(folder: Path, c: dict) -> None:
     f = folder / "contents" / c["id"] / "brief.md"
     f.parent.mkdir(parents=True, exist_ok=True)
     out = [f"# {c['id']} – {cell(c['ten'])}", "", f"**Ý chính:** {c['y_chinh']}", f"**Cảm xúc để lại:** {c['cam_xuc']}", f"**Định dạng:** {KINDS[c['loai']]}",
-           f"**Câu mở (nháp):** {c['cau_mo']}", f"**Điểm:** {sum(c['diem'].values())}/25 ({', '.join(f'{k} {v}' for k, v in c['diem'].items())})", ""]
+           f"**Câu mở (nháp):** {c['cau_mo'].strip() or 'không cần, để hình và nhạc tự kể'}", f"**Điểm:** {sum(c['diem'].values())}/25 ({', '.join(f'{k} {v}' for k, v in c['diem'].items())})", ""]
     if c.get("khung"):
         out += ["## Cách dựng", "", f"- **Dài:** khoảng {c['dai']} giây", f"- **Khung:** {c['khung']}, {FRAMES[c['khung']]}", f"- **Mở:** {c['kieu_mo']}", f"- **Kết:** {c['kieu_ket']}", f"- **Tiếng:** {c['tieng']}", ""]
     if c.get("nhac_goi_y"):
