@@ -11,8 +11,8 @@
   {"clip": "v0016", "tu": 0, "phach": 3.5, "nhanh": 0.7, "khung": [0.565, 0, 0.94], "tieng": false, "dong_ho": {"tu": "12:22", "toi": "12:22", "y": 0.07}, "chu": [{"t": 0.05, "y": 0.28, "co": 104, "chu": "Dự báo hôm nay:|*nắng.*"}]},
   {"clip": "v0014", "tu": 79.3, "phach": 2.5, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": false},
   {"clip": "v0019", "tu": 0.2, "phach": 3, "khung": [0.68, 0, 1], "giat": 0.05, "tieng": false, "chu": [{"t": 0.05, "y": 0.2, "co": 120, "chu": "Khỏi mang|*áo mưa.*"}]},
-  {"anh": "p0017", "anh_cuoi": "p0071", "phach": 7, "khung": [0.565, 0, 0.9], "tien": 0.03, "tieng": {"clip": "v0072", "tu": 0, "to": 8}, "dong_ho": {"tu": "12:22", "toi": "16:38", "y": 0.07}},
-  {"clip": "v0072", "tu": 0, "dai": 4.0, "nhanh": 0.7, "mo": 0.5, "khung": [0.552, 0.045, 0.89], "tieng": {"clip": "v0019", "tu": 0, "to": 10}, "chu": [{"t": 0.3, "het": 2.9, "y": 0.2, "co": 120, "chu": "Đính chính:|*nên mang.*"}], "tua": [{"t": 0.9, "hien": 0.7, "y": 0.67, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang", "nen": 0.35}]}
+  {"anh": "p0017", "anh_cuoi": "p0071", "phach": 8, "khung": [0.565, 0, 0.9], "tien": 0.03, "tieng": {"clip": "v0072", "tu": 0, "to": 8}, "dong_ho": {"tu": "12:22", "toi": "16:38", "y": 0.07}, "chu": [{"t": 3.2, "y": 0.28, "co": 108, "chu": "Đính chính:|*mang áo mưa.*"}]},
+  {"clip": "v0072", "tu": 0, "dai": 4.0, "nhanh": 0.7, "mo": 0.5, "khung": [0.552, 0.045, 0.89], "tieng": {"clip": "v0019", "tu": 0, "to": 10}, "tua": [{"t": 0.5, "hien": 0.7, "y": 0.27, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang"}]}
  ],
  "bia": [
   {"anh": "p0017", "khung": [0.565, 0, 0.94], "y": 0.315, "co": 136, "chu": "Dự báo:|*nắng*"},
