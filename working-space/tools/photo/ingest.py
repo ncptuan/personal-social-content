@@ -6,7 +6,7 @@
 """Lượt A: nhập ảnh và clip của một chuyến. Đo từng ảnh, làm bản xem 1600px, gom ảnh gần giống, xếp bảng 25 ô.
 
 Clip được đại diện bằng một lưới khung hình trích đều từ đầu tới cuối (4 khung, hoặc 9 khung nếu dài hơn 30 giây). Mã ảnh bắt đầu
-bằng p, mã clip bằng v. Clip từ 10 giây trở lên có thêm strips/<mã>.jpg: khung dày, ghi rõ giây, để chọn khúc. Cần ffmpeg.
+bằng p, mã clip bằng v. Clip dài hơn 4 giây có thêm strips/<mã>.jpg: khung dày, ghi rõ giây, để chọn khúc. Cần ffmpeg.
 
     uv run --script ingest.py da-lat-2026                    lấy từ R2 (trips/da-lat-2026/)
     uv run --script ingest.py da-lat-2026 --src ~/Anh/DaLat  lấy từ thư mục trên máy, không đụng R2
@@ -39,7 +39,8 @@ R2 = Path(__file__).resolve().parents[1] / "ci/r2.sh"
 PHOTO, VIDEO = {".jpg", ".jpeg", ".heic", ".heif", ".png"}, {".mov", ".mp4", ".m4v"}
 LONG, CELL, PER_ROW, PER_SHEET, BATCH, BATCH_BYTES = 1600, 312, 5, 25, 40, 2_000_000_000
 FAV = "yeu-thich"
-STRIP_FROM, STRIP_MOST, STRIP_STEP, STRIP_ROW, STRIP_TALL = 10, 60, 1.5, 10, 300   # dải khung: clip từ 10 giây, tối đa 60 khung, cách nhau ít nhất 1,5 giây
+STRIP_FROM, STRIP_MOST, STRIP_LEAST, STRIP_STEP, STRIP_ROW, STRIP_TALL = 4.1, 60, 8, 1.5, 10, 300   # dải khung: clip dài hơn Live Photo, 8 đến 60 khung, thường cách nhau 1,5 giây
+SMALL_CLIP, SMALL_PHOTO = 720, 1600   # cạnh ngắn của clip, cạnh dài của ảnh: dưới mức này là bản nhỏ, thường là bản xem trước chứ không phải bản gốc
 
 
 def r2(*args: str, quiet: bool = True) -> str:
@@ -93,7 +94,7 @@ def look(im: Image.Image) -> dict:
 
 def strip(source: str, secs: float, out: str, times: list[float] | None = None) -> None:
     """Dải khung dày của một clip dài, mỗi khung ghi giây của nó. Lưới 9 khung quá thưa để biết khúc nào dùng được. `times`: chỉ những giây này."""
-    step, font, cells = max(STRIP_STEP, secs / STRIP_MOST), ImageFont.load_default(size=20), []
+    step, font, cells = max(min(STRIP_STEP, secs / STRIP_LEAST), secs / STRIP_MOST), ImageFont.load_default(size=20), []
     for at in times or [n * step for n in range(int((secs - 0.2) / step) + 1)]:
         got = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{at:.2f}", "-i", source, "-frames:v", "1", "-vf", f"scale=-2:{STRIP_TALL}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"],
                              capture_output=True, check=True).stdout
@@ -231,11 +232,15 @@ def sheets(photos: list[dict], work: Path) -> list[list[str]]:
             with Image.open(work / "previews" / f"{p['id']}.jpg") as im:
                 im.thumbnail((CELL - 6, CELL - 28), Image.LANCZOS)
                 page.paste(im, (x + (CELL - im.width) // 2, y + 25 + (CELL - 28 - im.height) // 2))
-            label = p["id"] + (f"  VID {int(p['secs']) // 60}:{int(p['secs']) % 60:02d}{' DOC' if p['h'] > p['w'] else ''}" if "secs" in p else "") + ("  FAV" if p["fav"] else "") + (f"  g{p['group']} {p['rank']}/{p['of']}" if p["of"] > 1 else "")
+            label = p["id"] + (f"  VID {int(p['secs']) // 60}:{int(p['secs']) % 60:02d}{' DOC' if p['h'] > p['w'] else ''}" if "secs" in p else "") + ("  NHO" if small(p) else "") + ("  FAV" if p["fav"] else "") + (f"  g{p['group']} {p['rank']}/{p['of']}" if p["of"] > 1 else "")
             draw.text((x + 6, y + 2), label, fill="#ffd84d" if p["fav"] else "#fff", font=font)
         page.save(out / f"sheet-{len(made) + 1:02d}.jpg", quality=88)
         made.append([p["id"] for p in part])
     return made
+
+
+def small(p: dict) -> bool:
+    return min(p["w"], p["h"]) < SMALL_CLIP if "secs" in p else max(p["w"], p["h"]) < SMALL_PHOTO
 
 
 def dump(data: dict) -> str:
@@ -319,6 +324,11 @@ def main() -> int:
     broken = sum("không mở được" in s["why"] for s in skipped)
     text = (f"Đã nhập {sum('secs' not in p for p in photos)} ảnh và {sum('secs' in p and 'live_of' not in p for p in photos)} clip ({sum('live_of' in p for p in photos)} Live Photo gắn vào ảnh), {max(p['group'] for p in photos)} nhóm, {len(made)} bảng, {sum(p['fav'] for p in photos)} ảnh yêu thích, "
             f"{'có' if (work / 'notes.txt').is_file() else 'KHÔNG có'} notes.txt" + (f". **{broken} file không mở được**" if broken else ""))
+    clips, pics = [p for p in photos if "secs" in p and "live_of" not in p], [p for p in photos if "secs" not in p]
+    tiny = sum(map(small, clips)), sum(map(small, pics))
+    if any(tiny):
+        text += (f"\n**Bản nhỏ:** {tiny[0]}/{len(clips)} clip dưới {SMALL_CLIP}p, {tiny[1]}/{len(pics)} ảnh cạnh dài dưới {SMALL_PHOTO}px. Thường là bản xem trước của iCloud hoặc bản gửi qua chat. "
+                 "Còn bản gốc thì đưa lên trước khi làm plan; không còn thì cứ chạy tiếp, máy tự dựng theo cách cho clip nhỏ")
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:

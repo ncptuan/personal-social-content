@@ -23,6 +23,7 @@ Bạn là người biên tập khó tính. Đọc mọi file trong `ideas/`, g�
 
 - `vao`: tổng từ 17 và `du_anh` từ 3. `du-bi`: tổng từ 13. Còn lại `bo`.
 - **Đếm tư liệu trước khi cho `du_anh`:** cộng giây của các `khuc` không lộ mặt, mỗi Live Photo tính 2,5 giây. Dưới 6 giây thì `du_anh` tối đa 2. Ý video mà chỉ có ảnh tĩnh thì `du_anh` tối đa 2, dù ảnh đẹp.
+- **Độ phân giải thấp (`nho`) không phải lý do để hạ `du_anh` hay `bo`.** Xét loại cảnh: trời, nước, ruộng, núi chịu phóng tốt; hàng cây lướt nhanh thì chỉ tính là nhịp ngắn 1 giây. Xem `working-space/docs/05-tu-lieu-chat-luong-kem.md` mục 2 và 3.
 - **Gộp ý mỏng.** Hai ý cùng nơi, cùng buổi, hoặc dùng chung cảnh thì gộp thành một video dày hơn. Ví dụ "mâm lẩu lúc 17:40" và "chú chó ngồi chờ lúc 18:35" là một video, không phải hai.
 - Số video tuỳ lượng clip, không tuỳ số ảnh: thường 5–12 cho một chuyến. **Không có chỉ tiêu**; đừng nâng điểm cho đủ số.
 - **Hướng kênh** (mục 1.4 và 3.1 luật kênh): ý sống nhờ nét mặt, dáng chụp, chuyện tự chụp thì `bo`, dù vui. Clip có `mat_ro` vẫn dùng được nếu có khúc `mat_ro: false`: chấm theo khúc đó. `dung_luot` chấm trên cảnh mở đầu không lộ mặt.

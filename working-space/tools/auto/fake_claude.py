@@ -25,7 +25,7 @@ def film(root: Path, trip: str, n: int, items: list[dict]) -> dict:
     info = {p["id"]: p for p in checks.photos(root, trip)}
     return {"dai": 10, "khung": "ABCD"[n % 4], "kieu_mo": f"mở {n}", "kieu_ket": f"kết {n}", "tieng": "giả",
             "cong_cu": [{"viec": "tao-canh", "muc": "nen", "so_canh": 1, "giay": 5, "de_lam_gi": "giả", "thay_the": "giả"}] if n == 0 else [],
-            "anh": [a | ({"khuc": [[0, info[a["id"]]["secs"]]]} if "secs" in info[a["id"]] else {"live": True} if info[a["id"]].get("motion") else {}) for a in items]}
+            "anh": [a | ({"khuc": [[0, info[a["id"]]["secs"]]], "vien": checks.blown(info[a["id"]]) > checks.BLOWN} if "secs" in info[a["id"]] else {"live": True} if info[a["id"]].get("motion") else {}) for a in items]}
 
 
 def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part: str = "", note: str = "") -> dict:
@@ -64,7 +64,8 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
         used = {a["id"] for r in rows for a in r["anh"]}
         old = load(folder / "plan.json")["noi_dung"] if (folder / "plan.json").is_file() else []   # làm lại: bài cũ ở lại, đánh dấu bỏ
         rows += [c | {"trang_thai": "bo"} for c in old]
-        save(folder / "plan.json", {"noi_dung": rows, "yeu_thich_bo": {p["id"]: "giả" for p in checks.photos(root, ident) if p["fav"] and p["id"] not in used}})
+        save(folder / "plan.json", {"noi_dung": rows, "yeu_thich_bo": {p["id"]: "giả" for p in checks.photos(root, ident) if p["fav"] and p["id"] not in used},
+                                       "clip_bo": {p["id"]: "giả" for p in checks.photos(root, ident) if "secs" in p and p["id"] not in used}})
     elif step == "review":
         (folder / "review.md").write_text("# Chạy khô\n\n## Đã kiểm\n", encoding="utf-8")
     elif step == "write":
@@ -77,8 +78,8 @@ def run(root: Path, step: str, ident: str, claude: dict, transcript: Path, part:
         at = clip["khuc"][0][0]
         save(folder / f"videos/{part}/video.json", {"ten": item["ten"], "ngay": "2026-01-01", "chu_de": "giả", "kieu_mo": item["kieu_mo"], "kieu_ket": item["kieu_ket"], "mau": "phim", "toi_dau": .3,
              "ket": {} if broken else {"hinh": .5, "tieng": .5}, "chu_thich": ["giả một", "giả hai", "giả ba"], "hashtag": ["#thu", "#giả"], "dang": {"gio": "tối", "ly_do": "giả"},
-             "bia": [{"clip": clip["id"], "tu": at + n * 2, "khung": [.5, 0, 1], "chu": f"Bìa *{n}*"} for n in range(3)],
-             "canh": [{"clip": clip["id"], "tu": at + n * 2, "dai": d, "khung": [.5, 0, 1], **({"chu": [{"t": 0, "chu": "Câu *mở*"}]} if n == 0 else {})} for n, d in enumerate((2, 2, 4))]})
+             "bia": [{"clip": clip["id"], "tu": at + n * 2, "khung": [.5, 0, 1], "vien": clip.get("vien", False), "chu": f"Bìa *{n}*"} for n in range(3)],
+             "canh": [{"clip": clip["id"], "tu": at + n * 2, "dai": d, "khung": [.5, 0, 1], "vien": clip.get("vien", False), **({"chu": [{"t": 0, "chu": "Câu *mở*"}]} if n == 0 else {})} for n, d in enumerate((2, 2, 4))]})
     elif step == "film-check":
         assert (WORK / ident / "out" / part / "soi-01.jpg").is_file(), "phải dựng xong mới soát"
     elif step == "film-fix":

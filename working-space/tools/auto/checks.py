@@ -15,7 +15,8 @@ from plan_files import FRAMES, JOBS, KINDS, LEVELS, alive, load, trip_dir
 SHEETS_PER_PART = 8   # 8 bảng = 200 ảnh mỗi phiên, để phiên không phải mang theo cả nghìn ảnh
 CRITERIA = ("dung_luot", "cam_xuc", "rieng", "du_anh", "khac")
 PASS, SPARE, ENOUGH_PHOTOS = 17, 13, 3
-CLIP_LONG, LIVE_SECS, STILL_SECS, SLOWEST = 10, 2.5, 2, 2   # clip từ 10 giây phải ghi khúc; một Live Photo, một ảnh tĩnh đáng bao nhiêu giây; làm chậm tối đa 2 lần
+CLIP_LONG, LIVE_SECS, STILL_SECS, SLOWEST = 4.1, 2.5, 2, 2   # clip dài hơn Live Photo phải ghi khúc; một Live Photo, một ảnh tĩnh đáng bao nhiêu giây; làm chậm tối đa 2 lần
+SMALL_CLIP, SMALL_PHOTO, BLOWN = 720, 1600, 4   # cạnh ngắn của clip, cạnh dài của ảnh: dưới mức này là bản nhỏ. Phóng quá 4 lần thì cây cỏ bệt, thấy rõ trên điện thoại
 NEAR = 3   # kiểu mở, kiểu kết không lặp lại trong 3 video liền nhau
 FACES_PER_POST, FACE_POSTS = 1, 4   # mục 3.1 luật kênh: mỗi bài tối đa 1 ảnh lộ mặt, tối đa 1/4 số bài có ảnh lộ mặt
 ANGLES = {"dep": "phong cảnh và thiên nhiên; màu sắc, ánh sáng, thời tiết; chi tiết nhỏ",
@@ -99,6 +100,34 @@ def spans(rows, secs: float) -> bool:
     return isinstance(rows, list) and bool(rows) and all(isinstance(r, (list, tuple)) and len(r) == 2 and all(type(v) in (int, float) for v in r) and 0 <= r[0] < r[1] <= secs + 0.5 for r in rows)
 
 
+def small(p: dict) -> bool:
+    """Bản nhỏ: clip dưới 720p, ảnh cạnh dài dưới 1600px."""
+    return min(p["w"], p["h"]) < SMALL_CLIP if "secs" in p else max(p["w"], p["h"]) < SMALL_PHOTO
+
+
+def blown(p: dict, turn=0, tall: float = 1) -> float:
+    """Phóng kín màn hình dọc thì phải phóng mấy lần. `tall`: phần chiều cao được giữ lại."""
+    return 1920 / ((p["w"] if turn in (90, -90) else p["h"]) * tall)
+
+
+def boxed(s: dict, p: dict | None, where: str) -> list[str]:
+    """Cách đặt một cảnh vào màn hình dọc: `khung` (phóng kín) hoặc `vien` (clip ngang nằm trong khung), và `xoay`."""
+    turn, inset, box = s.get("xoay", 0), s.get("vien"), s.get("khung")
+    if turn not in (0, 90, -90, 180) or (turn or inset) and not s.get("clip"):
+        return [f"{where}: `xoay` là 90, -90 hoặc 180; `xoay` và `vien` chỉ dùng cho clip"]
+    if type(s.get("am_hon", 0)) not in (int, float) or not 0 <= s.get("am_hon", 0) <= .6:
+        return [f"{where}: `am_hon` từ 0 đến 0,6, cao hơn thì da đỏ"]
+    if inset:
+        d = {} if inset is True else inset
+        ok = isinstance(d, dict) and all(type(d.get(k, v)) in (int, float) and a <= d.get(k, v) <= b for k, v, a, b in (("tam", .5, 0, 1), ("y", .5, .2, .8), ("ti_le", 1.33, 1, 1.8)))
+        return [] if ok and re.fullmatch(r"mo|#[0-9a-fA-F]{6}", str(d.get("nen", "mo"))) else [f"{where}: `vien` là true, hoặc {{tam 0–1, y 0,2–0,8, ti_le 1–1,8, nen \"mo\" hay \"#RRGGBB\"}}"]
+    if not (isinstance(box, list) and len(box) == 3 and all(type(v) in (int, float) and 0 <= v <= 1 for v in box) and box[2] > .2 and box[1] + box[2] <= 1.001):
+        return [f"{where}: `khung` cần [tâm ngang, mép trên, chiều cao], từ 0 đến 1, mép trên cộng chiều cao không quá 1. Clip ngang nhỏ thì thay bằng `vien`"]
+    if p and "secs" in p and (big := blown(p, turn, box[2])) > BLOWN:
+        return [f"{where}: {p['id']} phải phóng {big:.1f} lần mới kín màn hình, hình sẽ bệt. Dùng `vien` thay cho `khung`" + ("" if box[2] > .95 else ", hoặc giữ trọn chiều cao")]
+    return []
+
+
 def clash(a: list, b: list) -> bool:
     """Hai danh sách khúc đè lên nhau hơn nửa giây."""
     return any(min(x[1], y[1]) - max(x[0], y[0]) > 0.5 for x in a for y in b)
@@ -152,6 +181,10 @@ def videos(root: Path, trip: str, live: list[dict]) -> list[str]:
                     bad.append(f"{w}: {a['id']} cần `khuc`, ví dụ [[12, 18.5]], trong 0–{p['secs']} giây")
                     continue
                 secs, shots = secs + sum(y - x for x, y in a["khuc"]), shots + len(a["khuc"])
+                if a.get("xoay", 0) not in (0, 90, -90, 180):
+                    bad.append(f"{w}: {a['id']} `xoay` là 90, -90 hoặc 180")
+                elif not a.get("vien") and not r.get("video") and (big := blown(p, a.get("xoay", 0))) > BLOWN:
+                    bad.append(f"{w}: {a['id']} là clip ngang nhỏ, cắt dọc phải phóng {big:.1f} lần. Ghi `\"vien\": true` để đặt trong khung")
                 if a.get("ne_mat") and clash(a["khuc"], [[k["tu"], k["den"]] for k in cut.get(a["id"], []) if k.get("mat_ro")]):
                     bad.append(f"{w}: {a['id']} ghi `ne_mat` nhưng khúc đã chọn đè lên khúc lộ mặt trong catalog")
                 bad += [f"{w}: {a['id']} dùng lại khúc của {other}" for other, i, k in taken if i == a["id"] and other != w and clash(a["khuc"], k)]
@@ -302,6 +335,8 @@ def plan(root, trip, part=""):
     bad += [f"{i}: dùng ở {n} nội dung, tối đa 2" for i, n in use.items() if n > 2]
     if select_episode.config(root).get("chi_video"):
         bad += videos(root, trip, live)
+        reason = data.get("clip_bo") or {}
+        bad += [f"{p['id']}: clip chưa có trong bài nào, và chưa ghi lý do ở `clip_bo`. Mở strips/{p['id']}.jpg xem lại trước khi bỏ" for p in all_ if "secs" in p and p["id"] in ids and not use[p["id"]] and not str(reason.get(p["id"]) or "").strip()]
     given = [r["id"] for r in rows if r.get("id")]
     if len(set(given)) != len(given):
         bad.append("mã nội dung bị trùng")
@@ -373,7 +408,7 @@ def post(root, trip, part=""):
     fail(bad)
 
 
-def posting(d: dict, clips: dict, stills: set, cut: dict, faces: set) -> list[str]:
+def posting(d: dict, clips: dict, stills: set, cut: dict, faces: set, info: dict) -> list[str]:
     """Bộ đăng bài: ba ảnh bìa, ba chú thích, giờ đăng."""
     bad, seen = need(d["dang"], "`dang`", gio=str, ly_do=str), []
     if len(d["chu_thich"]) != 3 or not all(isinstance(x, str) and 0 < len(x.strip()) <= 300 for x in d["chu_thich"]) or len(set(map(str, d["chu_thich"]))) != 3:
@@ -385,9 +420,8 @@ def posting(d: dict, clips: dict, stills: set, cut: dict, faces: set) -> list[st
         if not isinstance(c, dict) or bool(c.get("clip")) == bool(c.get("anh")):
             bad.append(f"{w}: cần đúng một trong `clip` hoặc `anh`")
             continue
-        box, at, name = c.get("khung"), c.get("tu", 0), c.get("clip") or c["anh"]
-        if not (isinstance(box, list) and len(box) == 3 and all(type(v) in (int, float) and 0 <= v <= 1 for v in box) and box[2] > .2 and box[1] + box[2] <= 1.001):
-            bad.append(f"{w}: `khung` cần [tâm ngang, mép trên, chiều cao] như ở `canh`")
+        at, name = c.get("tu", 0), c.get("clip") or c["anh"]
+        bad += boxed(c, info.get(name), w)
         if not isinstance(c.get("chu"), str) or not 1 <= len(c["chu"].replace("|", " ").split()) <= 7:
             bad.append(f"{w}: `chu` cần 1 đến 7 từ")
         if type(c.get("y", .4)) not in (int, float) or not .25 <= c.get("y", .4) <= .7:
@@ -442,9 +476,7 @@ def film(root, trip, part=""):
         if not isinstance(s, dict) or bool(s.get("clip")) == bool(s.get("anh")) or s.get("kling"):
             bad.append(f"{w}: cần đúng một trong `clip` hoặc `anh`, và không dùng `kling`")
             continue
-        box = s.get("khung")
-        if not (isinstance(box, list) and len(box) == 3 and all(type(v) in (int, float) and 0 <= v <= 1 for v in box) and box[2] > .2 and box[1] + box[2] <= 1.001):
-            bad.append(f"{w}: `khung` cần [tâm ngang, mép trên, chiều cao], từ 0 đến 1, mép trên cộng chiều cao không quá 1")
+        bad += boxed(s, info.get(s.get("clip") or s.get("anh")), w)
         size = s.get("dai", s["phach"] * beat if type(s.get("phach")) in (int, float) else None)
         if type(size) not in (int, float) or not .2 <= size <= 15:
             bad.append(f"{w}: `dai` (giây) hoặc `phach` phải cho ra 0,2 đến 15 giây")
@@ -473,7 +505,7 @@ def film(root, trip, part=""):
             bad.append(f"{w}: {c} chạy từ giây {at:g} tới {end:.1f} (đã tính tốc độ), ngoài khúc trong plan: {', '.join(f'{x:g}–{y:g}' for x, y in clips[c])}")
         if clash([[at, end]], [[k["tu"], k["den"]] for k in cut.get(c, []) if k.get("mat_ro")]) and n == 1:
             bad.append(f"{w}: cảnh mở đầu lộ mặt")
-    bad += posting(d, clips, still_ok, cut, {r["id"] for q in parts(root, trip) for r in load(folder / f"catalog/part-{q}.json") if r.get("mat_ro")})
+    bad += posting(d, clips, still_ok, cut, {r["id"] for q in parts(root, trip) for r in load(folder / f"catalog/part-{q}.json") if r.get("mat_ro")}, info)
     fail(bad)
     words += [str(c.get(k) or "") for c in d.get("tua", []) for k in ("chu", "tren", "nho")]
     total, usual = sum(long), sorted(long)[len(long) // 2]
@@ -506,6 +538,6 @@ def merge_catalog(root: Path, trip: str) -> None:
     for part in parts(root, trip):
         seen |= {r["id"]: r for r in load(folder / f"catalog/part-{part}.json")}
     keep = ("taken", "group", "rank", "of", "fav", "sharp", "burnt", "secs", "sound", "motion")
-    lines = [json.dumps({"id": p["id"]} | {k: p[k] for k in keep if p.get(k) not in (None, False, "")} | ({"doc": True} if "secs" in p and p["h"] > p["w"] else {}) | {k: v for k, v in seen[p["id"]].items() if k != "id" and v not in (False, "")},
+    lines = [json.dumps({"id": p["id"]} | {k: p[k] for k in keep if p.get(k) not in (None, False, "")} | ({"doc": True} if "secs" in p and p["h"] > p["w"] else {}) | ({"nho": f"{p['w']}x{p['h']}"} if small(p) else {}) | {k: v for k, v in seen[p["id"]].items() if k != "id" and v not in (False, "")},
                         ensure_ascii=False) for p in photos(root, trip)]
     (folder / "catalog.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")

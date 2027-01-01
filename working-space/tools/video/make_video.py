@@ -44,6 +44,8 @@ GRADE = "curves=master='0/.01 .12/.105 .5/.53 .82/.87 1/.985',vibrance=intensity
 DEEP = "huesaturation=hue=12:saturation=-.26:colors=y+g,curves=master='0/0 .10/.06 .25/.20 .5/.505 .75/.80 .9/.93 1/.985',vibrance=intensity=.16,colorbalance=rs=.01:gs=-.012:bs=.055:rm=.03:bm=-.02:rh=.04:bh=-.05,unsharp=5:5:.3"
 LOOKS = {"phim": (GRADE, .40), "sau": (DEEP, .34)}   # `mau` của video: bộ màu, độ sáng giữa khung
 DARK = 78   # độ sáng trung bình 0–255; AG-20 và V01c đều trên 85, cảnh đêm bị chê u ám ở AG-18 là 60–68
+TURN = {90: "transpose=1,", -90: "transpose=2,", 180: "hflip,vflip,"}   # `xoay`: độ, theo chiều kim đồng hồ
+SMALL = 720   # cạnh ngắn dưới mức này là clip nhỏ: tự khử vỡ khối trước khi phóng, rồi thêm nét và hạt mịn
 OLD_GRADE = "eq=contrast=1.07:saturation=1.20:gamma=1.05,colorbalance=rm=.02:bm=-.02"
 
 
@@ -206,13 +208,30 @@ def steady(small: list[np.ndarray], soft: float) -> list[np.ndarray]:
     return out
 
 
+def framed(frames, spec: dict):
+    """Clip ngang nằm trong khung ở giữa màn hình dọc, không cắt mất hai bên. Nền là chính cảnh đó làm nhoè (`mo`), hoặc một màu `#RRGGBB`."""
+    back = spec.get("nen", "mo")
+    for im in frames:
+        h = im.shape[0]
+        if back == "mo":
+            wide = round(h * W / H)
+            tiny = cv2.resize(im[:, (W - wide) // 2:(W + wide) // 2], (54, 96), interpolation=cv2.INTER_AREA)
+            page = cv2.resize(cv2.GaussianBlur(tiny, (0, 0), 5), (W, H), interpolation=cv2.INTER_CUBIC)
+        else:
+            page = np.full((H, W, 3), [int(back[i:i + 2], 16) for i in (1, 3, 5)], np.uint8)
+        top = round((H - h) * spec.get("y", .5))
+        page[top:top + h] = im
+        yield page
+
+
 def balanced(frames, s: dict):
     """Cân sáng cho các cảnh đều nhau, và dịu mép trên để trời trắng không loá."""
     table = None
-    shade = 1 - s.get("diu_troi", .16) * np.clip(1 - np.arange(H) / (H * .45), 0, 1) ** 1.3
-    shade = np.repeat(np.repeat((shade * 255).astype(np.uint8)[:, None, None], W, 1), 3, 2)
     for im in frames:
         if table is None:
+            h = im.shape[0]
+            shade = 1 - s.get("diu_troi", .16) * np.clip(1 - np.arange(h) / (h * .45), 0, 1) ** 1.3
+            shade = np.repeat(np.repeat((shade * 255).astype(np.uint8)[:, None, None], W, 1), 3, 2)
             mid = float(np.median(cv2.cvtColor(im[::8, ::8], cv2.COLOR_RGB2GRAY))) / 255
             g = np.clip(np.log(s.get("sang", s["mau"][1])) / np.log(min(.95, max(.05, mid))), .42 if "sang" in s else .72, 1.2)   # ghi `sang` là cố ý kéo sáng clip tối
             table = (255 * (np.arange(256) / 255) ** g).astype(np.uint8)
@@ -221,15 +240,28 @@ def balanced(frames, s: dict):
 
 def shot(work: Path, name: str, s: dict, count: int, missing: list, extra: int = 0):
     if "clip" in s:
-        x, y, tall = s["khung"]
-        crop = f"crop=ih*{tall}*9/16:ih*{tall}:min(max(iw*{x}-ow/2\\,0)\\,iw-ow):ih*{y},"
-        path, v = source(work, s["clip"]), speeds(s, count, extra)
-        crop = ("hqdn3d=3:3:9:9," if s.get("khu_nhieu") else "") + crop
-        frames = clip_frames(path, s["tu"], v, crop, s["mau"][0] if s["mau"] else OLD_GRADE)
+        path, v, inset = source(work, s["clip"]), speeds(s, count, extra), s.get("vien")
+        if inset:
+            inset = {} if inset is True else inset
+            shape = inset.get("ti_le", 4 / 3)
+            tall = round(W / shape / 2) * 2
+            crop = f"crop=min(iw\\,ih*{shape}):min(ih\\,iw/{shape}):min(max(iw*{inset.get('tam', .5)}-ow/2\\,0)\\,iw-ow):(ih-oh)/2,"
+        else:
+            x, y, part = s["khung"]
+            tall = H
+            crop = f"crop=ih*{part}*9/16:ih*{part}:min(max(iw*{x}-ow/2\\,0)\\,iw-ow):ih*{y},"
+        size = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", path]).stdout.decode().split()[0].split(",")
+        weak = min(int(size[0]), int(size[1])) < SMALL
+        crop = ("hqdn3d=3:3:9:9," if s.get("khu_nhieu") else "hqdn3d=2:2:4:4," if weak else "") + TURN.get(s.get("xoay"), "") + crop
+        k = s.get("am_hon", 0)   # kéo clip ngả xanh về ấm trước khi lên màu chung
+        warm = f"colorbalance=rs={.30 * k:.3f}:gs={-.05 * k:.3f}:bs={-.22 * k:.3f}:rm={.30 * k:.3f}:gm={-.05 * k:.3f}:bm={-.20 * k:.3f}:rh={.16 * k:.3f}:bh={-.14 * k:.3f}," if k else ""
+        grade = warm + (s["mau"][0] if s["mau"] else OLD_GRADE) + (",unsharp=5:5:.35,noise=alls=6:allf=t" if weak else "")
+        frames = clip_frames(path, s["tu"], v, crop, grade, (W, tall))
         if s.get("muot"):
-            fix = steady([cv2.cvtColor(im, cv2.COLOR_RGB2GRAY) for im in clip_frames(path, s["tu"], v, crop, "", (360, 640))], s["muot"])
-            frames = (cv2.warpAffine(im, m, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) for im, m in zip(frames, fix))
-        return balanced(frames, s) if s["mau"] else frames
+            fix = steady([cv2.cvtColor(im, cv2.COLOR_RGB2GRAY) for im in clip_frames(path, s["tu"], v, crop, "", (360, round(tall / 6) * 2))], s["muot"])
+            frames = (cv2.warpAffine(im, m, (W, tall), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) for im, m in zip(frames, fix))
+        frames = balanced(frames, s) if s["mau"] else frames
+        return frames if inset is None or inset is False else framed(frames, inset)
     if "kling" not in s:   # ảnh tĩnh thật: tiến tới rất chậm, cùng màu với clip
         s = {"tien": .06} | s
         images = [graded(im, s["mau"][0]) if s["mau"] else im for im in stills(work, s)]

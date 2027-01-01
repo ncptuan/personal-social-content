@@ -1,0 +1,73 @@
+[
+  {"ten": "7 rưỡi sáng trắng xoá, 9 rưỡi sáng xanh ngắt",
+   "y": "Cùng một buổi sáng mà như hai chuyến đi khác nhau. Mở: v0408 giây 5–8.5 (hàng thông chìm trong sương), chữ '7:34, không thấy gì'. Cắt thẳng vào nhịp nhạc sang v0418 giây 0–3 (ruộng vàng, thốt nốt, trời xanh), chữ '9:26'. Rồi chạy tiếp: v0413 giây 10–14 và 19.5–21.5, v0421 giây 4.5–14. Sương chỉ chiếm vài giây đầu, kéo sáng, phần lớn video là nắng. Kết: v0422 giây 13–15, xe phía trước nhỏ dần cuối đường cây. Muốn cảnh mở sáng hẳn thì đảo lại: mở bằng ruộng vàng rồi tua về hai tiếng trước.",
+   "goc": "thời tiết đổi trong hai tiếng", "anh": ["v0408", "p0406", "v0418", "v0413", "v0421", "v0422"], "dinh_dang": "video"},
+
+  {"ten": "Con đường này không có điểm đến cũng đáng đi",
+   "y": "Chỉ đường hầm cây tràm, nhìn từ yên sau. Lúc đi: v0421 giây 4.5–14, v0422 giây 1.5–10.5. Lúc về, nắng gắt hơn, bóng lá đốm trên mặt đường: v0639 giây 1–7 và 16–22. Câu mở: 'Chưa tới nơi mà đã muốn quay đầu chạy lại'. Trả lời: lượt về chạy lại đúng kiểu đường rợp cây ấy. Cần hỏi: lượt đi và lượt về có cùng một con đường không. Kết: v0422 giây 13–15, xe nhỏ dần ở cuối đường. Nhạc có nhịp đều, cắt theo vệt nắng.",
+   "goc": "ánh sáng dưới tán cây", "anh": ["v0421", "v0639", "v0422"], "dinh_dang": "video"},
+
+  {"ten": "Xuồng số 19",
+   "y": "Cả video nhìn từ sau một mũi xuồng trắng dán số 19, như trò chơi góc nhìn thứ nhất. Mở: v0616 giây 0–6, mũi xuồng rẽ kênh, xuồng đỏ nhỏ xíu phía trước, chữ 'Nhiệm vụ: bám theo xuồng trước'. Giữa: v0591 (kênh rợp bóng), v0596 (từ lá sen lia lên mũi xuồng), chen p0592 và p0600. Giây 6–12 của v0616 xuồng trước gần dần: câu trả lời là có đuổi kịp hay không, nói tỉnh. Kết: mũi xuồng đi vào kênh hẹp, hình chậm và mờ dần (p0615).",
+   "goc": "thiên nhiên nhìn từ mũi xuồng", "anh": ["v0616", "v0591", "v0596", "p0592", "p0600", "p0615"], "dinh_dang": "video"},
+
+  {"ten": "Cả đầm toàn lá, đi tìm một bông sen",
+   "y": "Tháng 12, đầm gần như chỉ có lá. Câu mở trên v0616 giây 0–3: 'Đi đầm sen. Sen đâu?'. Lướt qua lá, bèo, lá, bèo: v0591, v0596, p0614, mỗi cảnh đếm '0 bông'. Trong v0616 quanh giây 6 có một chấm hồng ở mép phải: khoanh vàng, dừng hình. Trả lời bằng p0594: một bông hồng vươn cao giữa nắng, '1 bông. Đủ.' Kết: v0616 giây 9–12, xuồng đi tiếp. Người dựng xem lại clip gốc để chắc chấm hồng là sen và không có bông nào khác trước đó; p0594 còn vài nụ nhỏ ở mép trái nên chữ nói là bông đã nở.",
+   "goc": "chi tiết nhỏ, trò tìm vật", "anh": ["v0616", "v0591", "v0596", "p0614", "p0594"], "dinh_dang": "video"},
+
+  {"ten": "Hố sâu nguy hiểm, và lý do không ai sợ",
+   "y": "Mở: p0305, biển xanh 'HỐ SÂU NGUY HIỂM !' chiếm khung, đẩy máy chậm sang phải thì lộ ra mặt nước đặc cá cam. Rồi v0319 (cá quẫy sát bờ kè) và v0307 (tay thò vào góc phải), chen p0300 cận những cái miệng há. Chữ: 'Nguy hiểm thật. Nguy hiểm cho bịch đồ ăn.' (chỉ dùng nếu chủ kênh xác nhận có cho cá ăn; cần hỏi). Kết: p0318 hoặc v0319, nước loang trên mặt hồ rộng, cá mờ dần. Ngắn 10–15 giây, màu cam chọi xanh rất bắt mắt.",
+   "goc": "màu cam trên nước xanh", "anh": ["p0305", "v0319", "v0307", "p0300", "p0318"], "dinh_dang": "video"},
+
+  {"ten": "Bảng màu An Giang trong 20 giây",
+   "y": "Mỗi màu một nhịp nhạc, chữ chỉ là tên màu đặt theo đồ thật: 'Xanh bánh lọt' (p0268), 'Cam cá' (v0319), 'Đỏ cầu' (p0261), 'Vàng lúa' (v0418 giây 0–3), 'Trắng chuồng chim' (p0555), 'Xanh lá sen' (v0616), 'Xanh trời không mây' (v0122 giây 3–6). Câu mở: 'Nơi này có mấy màu?'. Cảnh cuối trả lời: p0654 hoặc v0648, lúa, núi, trời chung một khung, 'Đếm không hết', xe chạy qua và hình mờ dần. Ảnh tĩnh hơi nhiều, ưu tiên clip và cho ảnh chuyển động nhẹ.",
+   "goc": "màu sắc chạy ngang cả chuyến", "anh": ["v0319", "p0268", "p0261", "v0418", "p0555", "v0616", "v0122", "v0648", "p0654"], "dinh_dang": "video"},
+
+  {"ten": "Chấm đỏ giữa rừng",
+   "y": "Trò nhìn kỹ. Mở: p0121 cắt khung sao cho chỉ thấy đồi xanh mênh mông, chữ 'Có gì đó đang bay qua khu rừng này'. Nới khung dần: một cabin cáp treo đỏ bé xíu. Sau đó v0122 giây 2.5–8 lia qua hồ và núi để thấy rừng rộng cỡ nào, p0126 có hai cabin vàng đi ngang vai người đứng ngắm. Gần cuối v0127 (từ giây 10.5) có vật đỏ nhỏ ló ra ở mép trái trên tán cây, xem lại clip gốc xem có phải cabin không. Kết: v0127, tán cây trôi vào che dần mặt hồ như kéo rèm.",
+   "goc": "chi tiết nhỏ trong cảnh rộng", "anh": ["p0121", "v0122", "p0126", "v0127"], "dinh_dang": "video"},
+
+  {"ten": "Cái cây tự kéo rèm",
+   "y": "Một cảnh gần như nguyên khúc: v0127 giây 0–12, mặt hồ xanh đục, tán cây lá kim nhỏ trôi vào che dần cho tới khi kín nửa khung. Chữ mở: 'Ngắm được đúng 12 giây'. Kết: 'Hết giờ.' và mờ dần. Ngắn 12 giây, có thể lặp vòng vì đầu clip lại thoáng. Cần nhạc có nhịp để không thành buồn ngủ.",
+   "goc": "thiên nhiên, một cảnh duy nhất", "anh": ["v0127"], "dinh_dang": "video"},
+
+  {"ten": "Từ dưới nhìn lên, từ trên nhìn xuống",
+   "y": "Câu hỏi: 'Trên đó nhìn xuống thấy gì?'. Mở: v0021 giây 13.5–20, chạy xe thẳng về dãy núi phía cuối đường. Leo nhanh: p0033, p0069, p0078 (dốc dựng đứng). Trả lời: p0184 cành thông hé ra khoảng xa, rồi p0187 đồng bằng, ruộng và nước tới tận chân trời. Kết: p0188, người quay lưng đứng trước đồng bằng, hình đẩy ra chậm. Cần hỏi: dãy núi trong v0021 có đúng là ngọn núi đã leo không. Phần leo không có clip, chỉ có ảnh, nên phải cắt nhanh, hoặc chen v0122 để có chuyển động.",
+   "goc": "phong cảnh theo độ cao", "anh": ["v0021", "p0033", "p0069", "p0078", "v0122", "p0184", "p0187", "p0188"], "dinh_dang": "video"},
+
+  {"ten": "Ngọn tháp lúc 2 rưỡi và lúc 3 giờ 21",
+   "y": "Cùng khu hồ, chưa tới một tiếng, hai bộ phim khác nhau. Lúc 14:30 tháp nhiều tầng sau cầu đỏ, trời xanh, màu rực (p0258, p0259). Lúc 15:21 khói phủ quanh chân tháp, trông như phim kiếm hiệp (p0291, p0289, p0288). Câu mở: 'Cùng một cái tháp, cách nhau 51 phút'. Nói thật: đó là khói, không phải sương, và chưa rõ khói gì (cần hỏi). Kết trở lại cảnh sáng: v0356 giây 3–12, lia qua hồ xanh tới chiếc xuồng. Khúc khói giữ ngắn, kéo sáng để không u ám.",
+   "goc": "ánh sáng đổi theo giờ", "anh": ["p0258", "p0259", "p0291", "p0289", "p0288", "v0356"], "dinh_dang": "video"},
+
+  {"ten": "Một vòng hồ, một chiếc xuồng đợi sẵn",
+   "y": "v0356 là cú lia liền một mạch: hoa tím ven kè (giây 1–3), mặt hồ và tháp vàng (3–8), dừng ở chiếc xuồng trắng xanh (8–12). Chữ mở: 'Đoán xem cuối cú lia này có gì'. Chen v0329 (nắng lấp lánh trên nước) ở giữa để kéo dài. Trả lời: chiếc xuồng nằm không, 'Có xuồng. Không có người chèo.' Kết: giữ ở p0351, hình tối dần rất chậm nhưng vẫn vàng nắng.",
+   "goc": "ánh sáng trên mặt nước", "anh": ["v0356", "v0329", "p0360", "p0351"], "dinh_dang": "video"},
+
+  {"ten": "Đồng lúa tháng 12 có mấy tuổi",
+   "y": "Chạy xe một ngày thấy lúa ở đủ giai đoạn: còn xanh, chín vàng, đã gặt còn gốc rạ và nước. Câu mở trên v0418 giây 0–3: 'Cùng một ngày, lúa chỗ nào cũng khác'. Tiếp v0413 giây 10–14 (ruộng xanh vàng), v0644 giây 3–8 (lúa vàng, dừa lướt qua, phải xoay khung), v0648 (ruộng và núi), v0660 (ruộng đã gặt, phải xoay khung). Kết: p0659 bông lau ngả trong nắng, hoặc p0655 ruộng trống có đàn chim trắng: lúa về nhà rồi, chim vào ca.",
+   "goc": "màu lúa chạy ngang cả ngày", "anh": ["v0418", "v0413", "v0644", "v0648", "v0660", "p0655", "p0659"], "dinh_dang": "video"},
+
+  {"ten": "Ngọn núi đi theo mình suốt đường về",
+   "y": "Trên đường về chiều, ngoài lan can luôn có núi đứng giữa đồng bằng phẳng lì. Câu mở trên v0648: 'Về rồi mà núi cứ đi theo'. Nối v0648, v0660 (xoay khung), p0654, p0657, p0658, mỗi cảnh canh núi vào đúng cùng một vị trí trong khung để đồng ruộng đổi còn núi đứng yên. Kết: p0650, núi thu nhỏ ở chân trời rồi mờ dần. Lưu ý: có thể là vài ngọn khác nhau, nên chữ nói 'núi' chứ không nói 'ngọn núi này'; cần hỏi tên núi.",
+   "goc": "phong cảnh, một vật lặp lại", "anh": ["v0648", "v0660", "p0654", "p0657", "p0658", "p0650"], "dinh_dang": "video"},
+
+  {"ten": "Làng toàn nhà trắng, dân cư có cánh",
+   "y": "Giới thiệu chuồng bồ câu như giới thiệu khu dân cư: nhà trắng mái nhọn, ba tầng, mỗi phòng một ban công, view sông. Mở: p0555 cắt khung chỉ thấy mấy mái nhà trắng, chữ 'Khu này nhà nào cũng có ban công'. Nới ra p0562 cho thấy cả dãy trên cọc, p0561 có biển 'Thành Phố Bồ Câu'. Cư dân: p0558 con chim nhìn thẳng máy. Kết: p0567, chim bay lên quanh người quay lưng. Không có clip ở đoạn này nên hợp bài ảnh, hoặc video ngắn 10 giây cắt theo nhạc vui nhịp nhanh. Biển hiệu cửa hàng phía sau p0555 nên cắt khỏi khung.",
+   "goc": "chi tiết kiến trúc nhỏ, màu trắng trong nắng", "anh": ["p0555", "p0562", "p0561", "p0558", "p0567"], "dinh_dang": "bài ảnh"},
+
+  {"ten": "Ly cà phê từ lúc còn trăng tới lúc có nắng",
+   "y": "Cùng một góc bàn nhựa: 5:21 còn trăng và đèn đường (p0005), 5:50 trời đã sáng (p0008). Câu mở: 'Dậy sớm để làm gì?'. Ghép hai ảnh chồng khít cho trời chuyển từ đêm sang ngày, rồi p0011 đường vắng chân trời ửng vàng, bung sang v0021 giây 1.5–7.5 chạy về phía núi, trời xanh. Câu trả lời là con đường trống phía trước. Để đúng luật hình sáng: mở bằng p0008 hoặc v0021, cảnh đêm chỉ chớp một giây. Kết: v0021 giây 13.5–20, xe phía trước chạy xa.",
+   "goc": "ánh sáng từ đêm sang ngày", "anh": ["p0008", "p0005", "p0011", "v0021"], "dinh_dang": "video"},
+
+  {"ten": "Buổi sáng trên núi đổi màu bốn lần",
+   "y": "6:11 sáng trên núi, mây cam cuộn sau rặng cây đen (p0386). 6:22 nắng vàng đã rọi vào vườn qua khung cửa gỗ (p0390). 6:41 mây trắng phủ rừng (p0398). 7:34 sương trắng tràn vào sân (v0408). Câu mở trên p0390: 'Buổi sáng ở đây đổi màu bốn lần'. Đếm 1, 2, 3, 4 kèm giờ. Kết: ra khỏi sương, v0418 giây 8.5–10.5, đường thẳng giữa đồng nắng. Đoạn trên núi chủ yếu là ảnh và hơi tối: p0386 chỉ hiện ngắn, kéo sáng.",
+   "goc": "ánh sáng và thời tiết theo giờ", "anh": ["p0390", "p0386", "p0398", "v0408", "v0418"], "dinh_dang": "video"},
+
+  {"ten": "Khu vườn lá đỏ giữa núi xanh",
+   "y": "Giữa cả quả núi xanh có mấy luống lá đỏ rực. Mở: v0123 giây 2.5–11, máy lia từ hồ xanh, núi xanh tới khi màu đỏ tràn vào góc khung, chữ 'Xanh. Xanh. Xanh.' rồi 'Ủa.' đúng lúc đỏ xuất hiện. Tiếp p0105 lá đỏ trước núi, p0112 hàng lá đỏ trước thung lũng. Kết: p0162, người quay lưng đi vào lối giữa hai luống đỏ, xa dần. Cần hỏi tên cây; chưa biết thì chỉ gọi là lá đỏ.",
+   "goc": "tương phản đỏ và xanh", "anh": ["v0123", "p0105", "p0112", "p0162"], "dinh_dang": "video"},
+
+  {"ten": "Người bé cỡ nào so với chỗ này",
+   "y": "Một loạt cảnh mà người chỉ là chấm nhỏ. Câu mở trên p0349: 'Tìm người trong hình này' (hai người dưới chân tượng Phật cười khổng lồ). Tiếp p0078 hai người trên cầu thang dựng đứng, p0398 hai người trước rừng mây, v0421 giây 16.5–24 chiếc xe bạn từ chấm nhỏ giữa hai hàng cây lớn dần lên, v0616 xuồng đỏ cuối kênh. Mỗi cảnh một vòng khoanh vàng. Kết: p0188 người đứng trước cả đồng bằng, không khoanh nữa. Mặt người lạ trong p0349 rất nhỏ, vẫn nên soát lại.",
+   "goc": "tỉ lệ người và cảnh", "anh": ["p0349", "p0078", "v0421", "v0616", "p0398", "p0188"], "dinh_dang": "video"}
+]
