@@ -1,0 +1,29 @@
+{
+ "ten": "Cảnh thì đủ, pin thì hết",
+ "ngay": "2027-01-01",
+ "chu_de": "Lên tới tháp, trước mặt là cả rừng lẫn núi, còn mình thì gục trên lan can",
+ "kieu_mo": "cảnh rộng nhất lên đầu, giọng tỉnh",
+ "kieu_ket": "cú chốt: chiếc mũ gục xuống lan can, giữ yên",
+ "mau": "phim",
+ "nhac": {"file": "79.mp3", "ten": "The Journey", "phach": 0.6664, "tu": 48.141, "to": -3, "tat": 2.5, "hien": 0.02},
+ "ket": {"hinh": 1.4, "tieng": 1.8},
+ "canh": [
+  {"clip": "v0152", "tu": 0, "phach": 3.3, "nhanh": 0.7, "khung": [0.5, 0, 1], "sang": 0.45, "tieng": false, "chu": [{"t": 0.05, "y": 0.62, "co": 120, "chu": "Cảnh ở đây|*đẹp lắm.*"}]},
+  {"clip": "v0150", "tu": 0.2, "phach": 1.7, "khung": [0.56, 0, 0.84], "sang": 0.45, "giat": 0.05, "tieng": false},
+  {"clip": "v0154", "tu": 0, "phach": 2.1, "khung": [0.5, 0, 1], "sang": 0.45},
+  {"clip": "v0152", "tu": 1.6, "phach": 0.9, "nhanh": 1.2, "khung": [0.5, 0, 1], "sang": 0.41,"tieng": false},
+  {"anh": "p0159", "phach": 10.5, "khung": [0.58, 0, 1], "tien": 0.05, "chan_troi": 0.62, "sang": 0.45, "nhac_duc": true, "nhac_to": -6, "tieng": {"clip": "v0150", "tu": 0, "to": 14}, "chu": [{"t": 0.5, "het": 2.1, "y": 0.43, "co": 120, "chu": "Nghe|*nói vậy.*"}], "tua": [{"t": 2.4, "hien": 0.7, "y": 0.45, "co": 120, "chu": "TRÀ SƯ", "nho": "Rừng tràm, An Giang", "nen": 0.25}]}
+ ],
+ "bia": [
+  {"anh": "p0151", "khung": [0.51, 0, 1], "y": 0.25, "co": 136, "chu": "Đẹp không?|*Không biết*"},
+  {"anh": "p0149", "khung": [0.58, 0, 0.84], "y": 0.27, "co": 132, "chu": "Lên tới nơi|*hết pin*"},
+  {"anh": "p0153", "khung": [0.5, 0, 1], "y": 0.25, "co": 128, "chu": "Ngắm cảnh|*hộ mình*"}
+ ],
+ "chu_thich": [
+  "Rừng ở sau lưng, núi cũng ở sau lưng. Trước mặt mình là cái sàn.",
+  "13:41 còn giơ máy chụp núi. 13:51 đã gục trên lan can tháp. Pin của mình được đúng mười phút.",
+  "Hội bạn nào đi chơi cũng có một người hết pin trước. Hội bạn là ai?"
+ ],
+ "hashtag": ["#trasu", "#rungtramtrasu", "#angiang", "#mientay"],
+ "dang": {"gio": "tối Chủ nhật, 19–21 giờ", "ly_do": "Gợi ý để thử: cuối tuần đi chơi về, nhiều người cũng đang hết pin như trong video."}
+}
