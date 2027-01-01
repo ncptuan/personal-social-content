@@ -45,6 +45,10 @@
   "score": {
    "turns": 70,
    "secs": 151
+  },
+  "plan": {
+   "turns": 17,
+   "secs": 54
   }
  },
  "failed": {}
