@@ -97,7 +97,8 @@
     "v0413 từ giây 14 tới 19 có mặt người rõ, không lấn vào; từ giây 22 tay che và máy xoay, không dùng",
     "Soát biển số xe chạy ngang và người đi đường lạ trong v0418, v0413",
     "v0408 chỉ dùng đoạn 5–8.5, đoạn đầu clip có người đứng"
-   ]
+   ],
+   "id": "AGB-01"
   },
   {
    "ten": "Xuồng số 19 đuổi xuồng trước, tiện thể đi tìm một bông sen",
@@ -186,7 +187,8 @@
     "Không viết chữ đếm '0 bông': v0591 có vật màu hồng nổi trên nước, xem lại clip gốc",
     "p0600 (dự phòng): người giơ điện thoại che gần hết mặt, soát phần còn lộ và người lạ",
     "v0596 đoạn đầu là cận lá sen: cảnh mở nên vào thẳng chỗ máy đã hướng lên mũi xuồng"
-   ]
+   ],
+   "id": "AGB-02"
   },
   {
    "ten": "Nghề ngồi ghế sau: đường tràm chưa tới nơi đã đáng đi",
@@ -267,7 +269,8 @@
     "v0639 quay lúc rời đi, chữ không được nói đó là lúc đang vào",
     "v0422 giây đầu và giây 12 nhoè, né ra",
     "Soát biển số xe bạn ở v0421"
-   ]
+   ],
+   "id": "AGB-03"
   },
   {
    "ten": "Biển ghi HỐ SÂU NGUY HIỂM, cá họp chợ ngay dưới",
@@ -338,7 +341,8 @@
     "p0305 và v0307 khổ ngang: biển ở sát mép trái, cắt dọc phải lia hoặc xếp khung để còn đủ chữ trên biển",
     "v0319 có người nhỏ ở bờ xa",
     "Clip cá chỉ khoảng 11 giây: giữ video ngắn, không kéo"
-   ]
+   ],
+   "id": "AGB-04"
   },
   {
    "ten": "Có cáp treo mà vẫn leo bộ 80 phút",
@@ -433,7 +437,8 @@
     "Đoạn leo chỉ có ảnh tĩnh, mỗi ảnh để ngắn và đẩy máy nhẹ"
    ],
    "trang_thai": "hoan",
-   "ly_do_bo": "Đoạn leo không có clip hay Live Photo nào, chỉ ba clip nhìn cảnh lúc đã tới nơi; dựng được chỉ khi có thêm clip leo."
+   "ly_do_bo": "Đoạn leo không có clip hay Live Photo nào, chỉ ba clip nhìn cảnh lúc đã tới nơi; dựng được chỉ khi có thêm clip leo.",
+   "id": "AGB-05"
   },
   {
    "ten": "Nhân sự quán trên núi: hồ sơ từng con",
@@ -495,7 +500,8 @@
    "canh_bao": [
     "p0152 có biển tên quán, chủ kênh quyết có để lộ không",
     "p0101 có người trong khung, soát mép ảnh"
-   ]
+   ],
+   "id": "AGB-06"
   },
   {
    "ten": "Đứng trên núi thấy đồng bằng phẳng lì, hôm sau chạy ở dưới",
@@ -591,7 +597,8 @@
     "v0648 quay ngang: giữ núi giữa khung, né xe tải có chữ và biển số ở đầu clip",
     "v0021 có biển hiệu ven đường và xe chạy phía trước, soát biển số",
     "v0660 có người đi xe lạ, đoạn chọn cần né"
-   ]
+   ],
+   "id": "AGB-07"
   }
  ],
  "yeu_thich_bo": {}
