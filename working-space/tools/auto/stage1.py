@@ -202,8 +202,8 @@ def main() -> int:
     ap.add_argument("--root", type=Path, default=HERE.parents[2])
     a = ap.parse_args()
     root, trip = a.root.resolve(), a.chuyen.strip()
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", trip):
-        raise SystemExit("Tên chuyến chỉ gồm chữ thường không dấu, số và gạch nối, ví dụ da-lat-2026")
+    if not re.fullmatch(r"[a-z0-9]+([-_][a-z0-9]+)*", trip):
+        raise SystemExit("Tên chuyến chỉ gồm chữ thường không dấu, số, gạch nối và gạch dưới, ví dụ da-lat-2026")
     if not (run_step.WORK / trip / "photos.json").is_file():
         raise SystemExit("Chưa nhập ảnh. Chạy photo/ingest.py trước")
     repo = Repo(root, not a.no_remote)

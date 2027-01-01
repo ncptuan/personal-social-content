@@ -250,8 +250,8 @@ def main() -> int:
     ap.add_argument("trip")
     ap.add_argument("--src", type=Path, help="lấy ảnh từ thư mục này thay cho R2")
     a = ap.parse_args()
-    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", a.trip):
-        raise SystemExit("Tên chuyến chỉ gồm chữ thường không dấu, số và gạch nối, ví dụ da-lat-2026")
+    if not re.fullmatch(r"[a-z0-9]+([-_][a-z0-9]+)*", a.trip):
+        raise SystemExit("Tên chuyến chỉ gồm chữ thường không dấu, số, gạch nối và gạch dưới, ví dụ da-lat-2026")
     work = Path(os.environ.get("TRIP_WORK", "/tmp/trip-photos")) / a.trip
     for d in ("previews", "strips"):
         (work / d).mkdir(parents=True, exist_ok=True)
