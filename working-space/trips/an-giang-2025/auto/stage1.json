@@ -33,6 +33,10 @@
   "ideas-vui": {
    "turns": 42,
    "secs": 106
+  },
+  "ideas-chuyen": {
+   "turns": 36,
+   "secs": 102
   }
  },
  "failed": {}
