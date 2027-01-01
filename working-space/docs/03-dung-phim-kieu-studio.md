@@ -47,6 +47,7 @@ Nguồn: [No Film School](https://nofilmschool.com/editing-techniques-better-tra
 | `tieng_to`, `nhac_to`, `nhac_duc` | To nhỏ của tiếng thật và nhạc, làm nhạc đục đi ở đoạn lắng |
 | `anh` (không kèm `kling`) | Ảnh tĩnh thật, tiến tới rất chậm, cùng màu với clip. `tien` chỉnh mức tiến |
 | `toi_dau` (cả video) | Mấy giây đầu tối đen, chỉ có tiếng và chữ |
+| `vien`, `xoay`, `am_hon` | Clip ngang nằm trong khung, xoay clip, kéo về ấm: xem [05](05-tu-lieu-chat-luong-kem.md#4-các-trường-trong-videojson) |
 | `sau_cay` | Chữ lớn nằm sau hàng cây, chỉ hợp khi trời sáng, cây tối |
 
 **Máy tự báo lỗi.** Có dòng nào dưới đây thì sửa trước khi giao:

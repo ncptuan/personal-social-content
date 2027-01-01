@@ -14,6 +14,8 @@ Bước này chỉ **nghĩ rộng**. Có phiên khác chấm và loại. Ý lạ
 3. Tìm cả ý **chạy ngang nhiều khoảnh khắc**: một màu, một đồ vật cứ xuất hiện lại, một câu hỏi được trả lời ở cuối chuyến.
 4. **Ý bắt đầu từ cảnh hoặc từ việc đã làm**, không từ nét mặt hay dáng chụp (mục 1.4 và 3.1 luật kênh). Tìm ảnh `mat_ro` không có trước: cảnh trống, bóng lưng, người nhỏ trong cảnh, bàn tay, đồ vật. Mỗi ý tối đa 1 ảnh lộ mặt và không đứng đầu.
 5. **Clip dài là mỏ cảnh:** một clip thuyền đi hay leo núi có thể nuôi nhiều ý, mỗi ý một khúc. Đọc `khuc` trong catalog, mở `strips/<mã>.jpg` của mọi clip đáng chú ý, và ghi khúc giây nào vào `y`.
+   **Đi hết danh sách clip trước khi nghĩ ý**: lọc mọi dòng `v` trong catalog, kể cả clip 2–3 điểm, clip xoay ngang, clip `nho`. Hỏi từng clip: nó làm cảnh mở, cảnh kết hay nhịp chen của ý nào? Clip trên đường về cuối chuyến hay bị quên nhất.
+   **Ghép tư liệu với nhau:** clip có người chụp ảnh với tấm ảnh cùng góc; cùng một nơi ở hai giờ; cùng một thứ nhìn từ xa và từ gần.
 6. **Mỗi ý có mở và kết.** Câu mở làm người ta muốn biết tiếp; cảnh cuối có thứ rời đi hoặc khép lại, và trả lời câu mở.
 7. Nhắm 12–20 ý cho chuyến 1000 ảnh. Hết ý thì dừng, không độn.
 

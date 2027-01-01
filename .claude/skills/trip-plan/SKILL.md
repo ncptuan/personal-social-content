@@ -23,7 +23,8 @@ description: Viết hoặc sửa plan tổng của chuyến đi, chủ yếu là
            {"id": "v0101", "khuc": [[0, 4.8]], "vai_tro": "kết: quay chậm, hai người đi xa"}],
    "cong_cu": [{"viec": "lam-net", "muc": "nen", "so_canh": 1, "giay": 3, "de_lam_gi": "p0018 là Live Photo ngang, cắt dọc bị mềm", "thay_the": "để cảnh ngắn"}],
    "du_phong": ["v0004"], "can_xac_nhan": [], "canh_bao": []}],
- "yeu_thich_bo": {"p0107": "gần trùng p0108, đã dùng tấm kia"}}
+ "yeu_thich_bo": {"p0107": "gần trùng p0108, đã dùng tấm kia"},
+ "clip_bo": {"v0031": "quay nhầm, nhoè hết"}}
 ```
 
 | Trường của video | Ghi gì |
@@ -33,6 +34,8 @@ description: Viết hoặc sửa plan tổng của chuyến đi, chủ yếu là
 | `kieu_mo`, `kieu_ket` | chọn từ bảng ở mục 3 của file 04, hoặc nghĩ kiểu mới |
 | `tieng` | tiếng thật nào làm nền, có nhạc hay không, cảm giác gì. Chưa chọn bài nhạc |
 | `khuc` | bắt buộc với clip: `[[từ, tới], …]` tính bằng giây |
+| `vien` | `true`: clip ngang đặt trong khung giữa màn hình. Bắt buộc với clip ngang nhỏ (máy có kiểm) |
+| `xoay` | `-90`, `90`, `180` cho clip bị nằm ngang, chép từ catalog |
 | `live` | `true` khi dùng phần chuyển động của Live Photo (ảnh có `motion`) |
 | `cong_cu` | công cụ ngoài đáng có, xem mục dưới. Bắt buộc có trường; không cần gì thì `[]` |
 
@@ -54,10 +57,19 @@ Chủ kênh cộng các mục này lại để biết nên mua gói nào, nên *
 
 ## Dựng plan theo thứ tự này
 
+0. **Lập danh sách mọi clip** (dòng `v` trong catalog) và mở `strips/` của từng clip. Cuối cùng clip nào cũng phải nằm trong một bài, hoặc có lý do ở `clip_bo`. Lý do phải là điều thấy trong hình ("lộ mặt suốt clip", "nhoè hết"), không phải "độ phân giải thấp" hay "phải xoay".
 1. **Kiểm tư liệu trước.** Với mỗi ý, đọc `khuc` trong catalog và **mở `strips/<mã>.jpg`** để chọn khúc. Không chọn khúc từ lưới khung ở bảng ảnh: lưới quá thưa, từng làm một clip leo núi ba phút bị xếp gần cuối.
 2. **Gộp ý mỏng.** Bài dưới khoảng 6 giây chuyển động, dùng chung cảnh, hoặc cùng nơi cùng buổi thì gộp. Thà 6 video dày hơn 14 bài mỏng.
 3. **Chọn khung, mở, kết.** Cảnh kết chọn trước, vì khó tìm nhất: thuyền xa, người quay lưng, nắng chiều, vật khép lại. Trừ khung B, cảnh kết phải dài gấp 2,5–4 lần cảnh thường.
 4. **Xếp thứ tự làm** (cũng là thứ tự đăng).
+
+## Tư liệu chất lượng kém
+
+Catalog có dòng `nho` thì đọc `working-space/docs/05-tu-lieu-chat-luong-kem.md` trước khi chọn khúc. Tóm tắt:
+- Clip dọc nhỏ: kín màn hình. Clip ngang nhỏ: `vien: true`, không cắt dọc.
+- Cảnh mảng lớn (trời, nước, ruộng, núi) làm cảnh chính và cảnh kết. Hàng cây, lá lướt nhanh chỉ làm nhịp 1 giây.
+- Không ghi cách dựng quay chậm cho clip nhỏ. Chen ảnh máy ảnh ở chỗ cần đẹp.
+- Còn có thể có bản gốc thì hỏi một lần ở `can_xac_nhan`. Plan vẫn phải làm được với bản đang có.
 
 ## Bài ảnh
 
@@ -78,7 +90,7 @@ Chủ kênh cộng các mục này lại để biết nên mua gói nào, nên *
 - **Một ảnh** chỉ mở đầu cho một bài, dùng tối đa ở 2 bài. Tư liệu `loai_bo` không được dùng, kể cả ở `du_phong`.
 - **Ảnh yêu thích** không dùng thì ghi lý do ở `yeu_thich_bo`.
 - **Số bài tuỳ lượng clip**, thường 5–12. Không độn.
-- Clip quay ngang: ghi vào `canh_bao` là phải cắt dọc, và thứ gì ở mép cần né.
+- Clip quay ngang: nét (từ 720p) thì cắt dọc được, nhỏ thì `vien`. Ghi vào `canh_bao` thứ gì ở mép cần né.
 - `canh_bao`: mặt người lạ hay trẻ em, biển số, số điện thoại, số nhà, giấy tờ; rượu bia. Nói loại, không chép số.
 - `can_xac_nhan`: địa danh, tên quán, chuyện mà hình không chứng minh được.
 - Đây là plan, chưa phải kịch bản. Không viết chữ từng cảnh, chú thích, hashtag.

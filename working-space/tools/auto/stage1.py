@@ -174,6 +174,9 @@ class Trip(Runner):
         rel, tag = f"working-space/trips/{self.id}", ("[CHẠY THỬ] " if self.dry else "") + ("[DỞ DANG] " if why else "")
         n = len(checks.photos(self.root, self.id))
         out = [f"**Chuyến {self.id}**: {n} ảnh và clip", ""]
+        clips = [p for p in checks.photos(self.root, self.id) if "secs" in p]
+        if tiny := sum(map(checks.small, clips)):
+            out += [f"**{tiny}/{len(clips)} clip là bản nhỏ (dưới 720p).** Còn bản gốc thì đưa lên R2 trước khi merge. Không còn thì vẫn làm được: máy tự khử vỡ khối và đặt clip ngang trong khung.", ""]
         count = 0
         if why:
             out += [f"**Chưa xong.** {why}", ""]

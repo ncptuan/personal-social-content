@@ -77,6 +77,9 @@ def render(root: Path, trip: str) -> list[str]:
            "| ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Tư liệu | Status | Link |", "|---|---|---|---|---|---|---|---|---|"]
     for n, c in enumerate(plan["noi_dung"], 1):
         now = old.get(c["id"], TODO)
+        before = folder / "contents" / c["id"] / "brief.md"   # brief còn dòng này nghĩa là chính plan đã bỏ hay hoãn, không phải chủ kênh sửa tay trong bảng
+        if alive(c) and now in (DROPPED, HELD) and before.is_file() and re.search(r"^\*\*(Tạm hoãn|Bỏ):\*\*", before.read_text(encoding="utf-8"), re.M):
+            now = TODO
         if c.get("trang_thai") == "bo" and now.startswith(("⬜", "⏸")):
             now = DROPPED
         if c.get("trang_thai") == "hoan" and now.startswith("⬜"):
@@ -94,7 +97,7 @@ def render(root: Path, trip: str) -> list[str]:
 def material(a: dict) -> str:
     """Một dòng tư liệu: mã, khúc giây, vai trò."""
     cuts = ", ".join(f"{x:g}–{y:g}" for x, y in a.get("khuc", []))
-    return f"`{a['id']}` " + (f"giây {cuts}: " if cuts else "(phần chuyển động) " if a.get("live") else "") + a.get("vai_tro", "")
+    return f"`{a['id']}` " + (f"giây {cuts}: " if cuts else "(phần chuyển động) " if a.get("live") else "") + a.get("vai_tro", "") + (f" **[xoay {a['xoay']} độ]**" if a.get("xoay") else "") + (" **[đặt trong khung, `vien`]**" if a.get("vien") else "")
 
 
 def tools(folder: Path, plan: dict) -> list[tuple[str, dict]]:

@@ -25,8 +25,10 @@ Thứ tự: **1. Phân tích → merge plan → 3. Làm video**.
 
 `chi_video: true` trong `config.json` (từ 31/12/2026): workflow 1 ưu tiên lập plan video. Bài ảnh được vào plan nếu có `nhac_goi_y` và `ly_do_anh`, tối đa một phần năm số bài, không đứng đầu; làm bằng workflow 2, chạy tay.
 
-- Nhập ảnh làm thêm `strips/<mã>.jpg` cho clip từ 10 giây: khung dày, ghi giây. Bước look ghi `khuc` dùng được và khúc lộ mặt.
+- Nhập ảnh làm thêm `strips/<mã>.jpg` cho clip dài hơn 4 giây: khung dày, ghi giây. Bước look ghi `khuc` dùng được và khúc lộ mặt.
 - Mỗi video trong plan có độ dài, khung, kiểu mở, kiểu kết, tiếng và khúc clip. `checks.py` bắt làm lại khi thiếu tư liệu, quá nhiều ảnh tĩnh, khúc lộ mặt, hoặc lặp khung, mở, kết, khúc.
+- **Tư liệu nhỏ** (clip dưới 720p, ảnh cạnh dài dưới 1600px): bảng ảnh có chữ `NHO`, Pull Request báo số lượng, clip ngang nhỏ phải đặt trong khung (`vien`). Cách xử lý: [docs/05](../../docs/05-tu-lieu-chat-luong-kem.md).
+- **Không bỏ sót clip:** clip nào không vào bài nào thì plan phải ghi lý do ở `clip_bo`, máy có kiểm.
 - Chuyến nhập trước ngày này chưa có `strips/`. Muốn có thì nhập lại từ đầu.
 
 ## Công cụ ngoài
@@ -52,7 +54,7 @@ uv run --script working-space/tools/photo/ingest.py da-lat-2026 --src ~/Anh/DaLa
 python3 working-space/tools/auto/stage1.py --chuyen da-lat-2026 --no-remote         # phân tích thật, tốn hạn mức; cần thư mục git sạch
 uv run --script working-space/tools/photo/plan_page.py da-lat-2026                  # trang xem plan
 python3 working-space/tools/auto/run_step.py look da-lat-2026 01                    # xem lời giao việc của một bước
-uv run --no-project --with pytest,pillow,pyyaml python -m pytest -q tests           # test
+uv run --no-project --with pytest,pytest-xdist,pillow,pyyaml python -m pytest -q -n 5 tests   # test, khoảng 1,5 phút
 ```
 
 ## File

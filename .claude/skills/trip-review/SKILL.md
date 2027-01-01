@@ -10,6 +10,8 @@ Bạn chưa thấy plan này bao giờ. Hãy là hai người: một người l�
 1. Xem các bảng ảnh **trước khi đọc plan**. Ghi ra 10 cảnh bạn muốn đăng nhất, ưu tiên khúc clip. Mở `strips/<mã>.jpg` của **mọi** clip dài, kể cả clip không ai dùng.
 2. Đọc `plan.json`, `ideas.json`, `moments.json`. Trả lời:
    - **Bỏ sót:** cảnh nào trong 10 cảnh của bạn, khoảnh khắc nào, không có mặt trong plan? Clip dọc nào có nhiều khúc tốt mà bị xếp thấp hay bỏ quên? Có lý do đáng không?
+   - **Clip bị bỏ oan:** đọc từng dòng `clip_bo` rồi mở lại `strips/` của clip đó. Lý do có đúng với hình không? "Phải xoay", "độ phân giải thấp", "giống clip kia" mà clip kia xấu hơn thì đưa vào plan.
+   - **Tư liệu nhỏ** (`nho` trong catalog): clip ngang đã có `vien` chưa? Cảnh chính, cảnh kết có rơi vào loại dễ bệt không? (`working-space/docs/05-tu-lieu-chat-luong-kem.md` mục 3) Clip có người giơ máy chụp đã ghép với tấm ảnh cùng góc chưa?
    - **Nhạt:** bài nào bạn sẽ lướt qua? Vì hai giây đầu, vì ý, hay vì câu mở?
    - **Trùng hoặc mỏng:** hai bài nào thật ra là một? Bài nào phải kéo dài mới đủ giây? Gộp lại.
    - **Khúc:** từng khúc trong `khuc` có đúng như `vai_tro` tả không, có lộ mặt, số điện thoại, hay hình vung nhoè không? Soi trên `strips/`, không tin lời plan.

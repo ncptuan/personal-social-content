@@ -123,7 +123,7 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
     d = tmp_path / "phim"
     for n, gio in enumerate(("06", "10", "12")):   # ba bài giả, mỗi bài hai clip và một ảnh
         ve(d / f"A{n}.JPG", n, f"2026:11:01 {gio}:30:00")
-    for n, co in enumerate(("360x640", "640x360", "360x640", "360x640", "640x360", "360x640")):
+    for n, co in enumerate(("360x640", "1280x720", "360x640", "360x640", "640x360", "360x640")):
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc=size={co}:rate=5:duration=12", "-metadata", f"creation_time=2026-11-01T0{n}:00:00Z", str(d / f"C{n}.MP4")], check=True)
     monkeypatch.setenv("TRIP_WORK", str(tmp_path / "w4")); chi_video(repo, True); git(repo, "commit", "-qam", "chỉ video")
     nhap(repo, d)
@@ -141,8 +141,9 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
     def bai(n, **k):
         return goc | {"id": f"DL-0{n}", "ten": f"bài {n}", "khung": "ABCD"[n % 4], "kieu_mo": f"m{n}", "kieu_ket": f"k{n}", "anh": [{"id": v[n], "khuc": [[0, 8]]}]} | k
     cu = [c | {"trang_thai": "bo"} for c in doc(repo, "plan.json")["noi_dung"] if c["id"] not in ("DL-01", "DL-02", "DL-03")]
+    quen = False
     def thu(*b):
-        plan_files.save(repo / DIR / "plan.json", {"noi_dung": [*b, *cu, *[bai(n, trang_thai="hoan") for n in (1, 2, 3) if f"DL-0{n}" not in {x["id"] for x in b}]], "yeu_thich_bo": {}})
+        plan_files.save(repo / DIR / "plan.json", {"noi_dung": [*b, *cu, *[bai(n, trang_thai="hoan") for n in (1, 2, 3) if f"DL-0{n}" not in {x["id"] for x in b}]], "yeu_thich_bo": {}, "clip_bo": {} if quen else dict.fromkeys(v, "giả")})
         try:
             checks.plan(repo, CH)
         except checks.NotMet as e:
@@ -165,6 +166,12 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
     assert "`kieu_ket` giống DL-01" in thu(bai(1), bai(2), bai(3, kieu_ket="K1")) and "cùng khung B" in thu(bai(1), bai(2, khung="B"))
     assert "dùng lại khúc của DL-01" in thu(bai(1), bai(2, anh=[{"id": v[2], "khuc": [[0, 8]]}, {"id": v[1], "khuc": [[6, 12]]}]))
     assert thu(bai(1), bai(2, anh=[{"id": v[2], "khuc": [[0, 8]]}, {"id": v[1], "khuc": [[8, 12]]}])) == ""
+    nho = next(x["id"] for x in doc(repo, "photos.json")["photos"] if x.get("secs") and x["h"] == 360)   # clip ngang nhỏ: phải đặt trong khung
+    assert "phóng 5.3 lần" in thu(bai(1, anh=[{"id": nho, "khuc": [[0, 8]]}])) and thu(bai(1, anh=[{"id": nho, "khuc": [[0, 8]], "vien": True}])) == ""
+    assert "`xoay` là" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]], "xoay": 45}])) and '"nho": "640x360"' in (repo / DIR / "catalog.jsonl").read_text()
+    quen = True; assert "lý do ở `clip_bo`" in thu(bai(1)); quen = False
+    thu(bai(1), bai(2, trang_thai="hoan", ly_do_bo="chờ")); plan_files.render(repo, CH); assert re.search(r"DL-02 .*⏸", (repo / DIR / "plan.md").read_text())
+    thu(bai(1), bai(2)); plan_files.render(repo, CH); assert re.search(r"DL-02 .*⬜", (repo / DIR / "plan.md").read_text())   # plan mở lại thì bảng mở theo
     f = repo / DIR / "catalog/part-01.json"; c = json.loads(f.read_text())
     f.write_text(json.dumps([r | ({"mat_ro": True, "khuc": [{"tu": 5, "den": 7, "co_gi": "mặt", "mat_ro": True}]} if r["id"] == v[1] else {}) for r in c]))
     assert "đè lên khúc lộ mặt" in thu(bai(1, anh=[{"id": v[1], "khuc": [[0, 8]], "ne_mat": True}]))
@@ -378,6 +385,9 @@ def test_lam_video_tu_plan_toi_pr(repo, tmp_path, monkeypatch):
     assert thu() == ""
     assert "ngoài khúc trong plan" in thu(canh=[*c[:2], c[2] | {"tu": 6, "nhanh": 2}]) and "không có trong brief" in thu(canh=[c[0] | {"clip": "v9999"}, *c[1:]])
     assert "kết phải êm" in thu(canh=[c[2], c[1], c[0] | {"dai": 3}]) and "không có trong nhac.json" in thu(nhac={"file": "la.mp3", "phach": .5})
+    info = {"id": "v1", "w": 568, "h": 320, "secs": 9}
+    assert "Dùng `vien`" in checks.boxed({"clip": "v1", "khung": [.5, 0, 1]}, info, "a")[0] and checks.boxed({"clip": "v1", "vien": True}, info, "a") == [] == checks.boxed({"clip": "v1", "khung": [.5, 0, 1], "xoay": 90}, info, "a")
+    assert checks.boxed({"clip": "v1", "vien": {"nen": "đỏ"}}, info, "a") and checks.boxed({"anh": "p1", "vien": True}, None, "a") and checks.boxed({"clip": "v1", "vien": True, "am_hon": 3}, info, "a")
     assert "chữa lành" in thu(chu_thich=["một ngày chữa lành", "b", "c"]) and "tối lâu hơn" in thu(toi_dau=3)
     assert "trầm" in thu(nhac={"file": "594.mp3", "phach": .5}) and thu(nhac={"file": "594.mp3", "phach": .5, "ly_do": "chủ kênh muốn"}) == "" == thu(nhac={"file": "13.mp3", "phach": .5})
     b = goc["bia"]
@@ -473,6 +483,11 @@ def test_dung_video(repo, tmp_path):
         {"clip": "v0002", "tu": 0, "phach": 2, "toc_do": [[0, 1], [1, 5]], "khung": [.5, 0, 1], "giat": .05, "am": [{"loai": "vut", "t": .5}, {"loai": "dap", "t": 0}]},
         {"clip": "v0002", "tu": 1, "phach": 2, "khung": [.5, 0, 1], "nhac_duc": True, "sau_cay": [{"t": 0, "y": .2, "chu": "ABC"}]}]}))
     assert "1.0 giây, 2 cảnh" in dung()
+    clip(work / "goc/v0003.mp4", "568x320"); clip(work / "goc/v0004.mp4", "320x568")   # clip nhỏ: đặt trong khung, xoay, làm ấm
+    f.write_text(json.dumps({"mau": "phim", "canh": [{"clip": "v0003", "tu": 0, "dai": .5, "vien": {"nen": "#FF0000"}}, {"clip": "v0004", "tu": 0, "dai": .5, "xoay": -90, "vien": True, "muot": .2, "am_hon": .5}]}))
+    assert "1.0 giây, 2 cảnh" in dung()
+    diem = subprocess.run(["ffmpeg", "-v", "error", "-i", str(ra), "-frames:v", "1", "-vf", "crop=20:20:500:100,scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    assert diem[0] > 220 and diem[1] < 40                              # nền màu ở trên, clip ở giữa
 
 
 def test_dung_video_ket_em(repo, tmp_path):
