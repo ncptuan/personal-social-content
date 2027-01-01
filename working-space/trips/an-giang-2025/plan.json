@@ -1,6 +1,95 @@
 {
  "noi_dung": [
   {
+   "ten": "Xuồng số 19 đuổi theo xuồng trước",
+   "loai": "video",
+   "khoanh_khac": [
+    "K27"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 5,
+    "khac": 5
+   },
+   "y_chinh": "Ngồi xuồng số 19 bám theo xuồng trước: có lúc đuổi kịp thật, rồi lại thấy nó ở tít đằng trước.",
+   "cam_xuc": "háo hức, cười",
+   "cau_mo": "Có đuổi kịp không?",
+   "dai": 22,
+   "khung": "A",
+   "kieu_mo": "đang đi luôn, đích ngay trước mặt: mũi số 19 và xuồng đỏ phía trước",
+   "kieu_ket": "xuồng trước lại chạy ở xa giữa đầm sen, hình tắt dần, tiếng nước ở lại sau nhạc",
+   "tieng": "tiếng nước rẽ mũi xuồng làm nền; nhạc có nhịp, tươi, kiểu đi chơi, không ngân dài",
+   "anh": [
+    {
+     "id": "v0596",
+     "khuc": [
+      [
+       1.5,
+       7.3
+      ]
+     ],
+     "vai_tro": "mở: máy hướng lên mũi xuồng số 19, xuồng áo phao đỏ ở phía trước"
+    },
+    {
+     "id": "v0591",
+     "khuc": [
+      [
+       0,
+       9.2
+      ]
+     ],
+     "vai_tro": "đuổi qua khúc nước rộng, hàng tràm trôi lại"
+    },
+    {
+     "id": "p0611",
+     "vai_tro": "đuổi kịp: xuồng trước nằm ngay cạnh mũi số 19, người bên kia giơ máy chụp lại; để ngắn"
+    },
+    {
+     "id": "v0616",
+     "khuc": [
+      [
+       0,
+       5.5
+      ],
+      [
+       5.5,
+       12.6
+      ]
+     ],
+     "vai_tro": "lại tụt: rẽ kênh giữa lá sen, xuồng đỏ nhỏ xíu phía xa; khúc sau là cảnh kết, xuồng trước vẫn đi trước"
+    }
+   ],
+   "cong_cu": [
+    {
+     "viec": "lam-net",
+     "muc": "nen",
+     "so_canh": 3,
+     "giay": 20,
+     "de_lam_gi": "v0616 và v0591 quay ngang, cắt dọc bị mềm",
+     "thay_the": "tăng nét nhẹ bằng máy dựng"
+    }
+   ],
+   "du_phong": [
+    "p0592",
+    "p0594",
+    "p0600",
+    "p0615"
+   ],
+   "can_xac_nhan": [
+    "Xuồng đỏ nhỏ phía xa trong v0596, v0616 có phải cùng chiếc xuồng được chụp gần ở p0611 không. Không chắc thì chữ chỉ nói \"xuồng trước\"",
+    "Chỗ này là rừng tràm Trà Sư đúng không",
+    "Chuyến trước đã có video thuyền ở rừng tràm; bài này khác ở chuyện đuổi nhau, đừng dùng lại câu đố \"đây là đâu\""
+   ],
+   "canh_bao": [
+    "p0611 thấy mặt hai người bạn, là ảnh lộ mặt duy nhất của bài: cảnh này là câu trả lời cho câu mở. Muốn không mặt thì dùng p0592, nhưng mất đoạn đuổi kịp",
+    "v0616 và v0591 quay ngang: mũi xuồng ở v0591 lúc đầu lệch phải, khung cắt phải theo mũi",
+    "v0596 đoạn đầu là cận lá sen, hơi nhoè: cảnh mở vào thẳng chỗ máy đã hướng lên mũi xuồng"
+   ],
+   "id": "AGB-02"
+  },
+  {
    "ten": "7:34 trắng xoá trên núi, 9:26 đã giữa đồng nắng",
    "loai": "video",
    "khoanh_khac": [
@@ -18,10 +107,10 @@
    "y_chinh": "Cùng một buổi sáng: trên núi sương trắng, chưa đầy hai tiếng sau đã phóng xe giữa ruộng vàng.",
    "cam_xuc": "háo hức, đã mắt",
    "cau_mo": "Hai tiếng trước còn không thấy gì.",
-   "dai": 26,
+   "dai": 22,
    "khung": "C",
    "kieu_mo": "cảnh sáng nhất lên đầu, kèm nhãn giờ, rồi giật ngược về sương",
-   "kieu_ket": "người quay lưng chạy xe đi xa giữa ruộng và thốt nốt",
+   "kieu_ket": "một chiếc xe vượt qua rồi ra khỏi khung, chỉ còn ruộng vàng và hàng thốt nốt",
    "tieng": "gió xe và máy xe làm nền; nhạc vui có trống, đoạn sương chỉ bớt nhạc cụ, không tắt nhịp, bung mạnh khi ra đồng",
    "anh": [
     {
@@ -40,237 +129,188 @@
        10.9
       ]
      ],
-     "vai_tro": "khúc 0–3 mở phim: ruộng vàng, thốt nốt, xe chạy ngang; hai khúc sau quay lại sau đoạn sương, 9:26: cây lướt, đường mở thẳng"
+     "vai_tro": "khúc 0–3 mở phim: ruộng vàng, thốt nốt, xe chạy ngang; hai khúc sau quay lại sau đoạn sương: cây lướt, máy quay về phía trước, đường mở thẳng"
     },
     {
      "id": "v0408",
      "khuc": [
       [
-       5,
-       8.5
+       5.5,
+       8
+      ],
+      [
+       11,
+       13.5
       ]
      ],
-     "vai_tro": "quay ngược 7:34: hàng thông trong sương"
-    },
-    {
-     "id": "p0406",
-     "vai_tro": "sương phủ bậc đất và nhà gỗ, chen ngắn, kéo sáng"
+     "vai_tro": "quay ngược 7:34: hàng thông trong sương, rồi khoảng rừng trắng xoá gần như không thấy gì"
     },
     {
      "id": "v0413",
      "khuc": [
       [
        4,
-       9
+       8
       ],
       [
        19.5,
-       21.5
+       21.3
       ],
       [
-       10,
-       14
+       10.8,
+       13.8
       ]
      ],
      "ne_mat": true,
-     "vai_tro": "cỏ cao lướt qua, đường giữa đồng; kết bằng khúc 10–14: người chạy xe quay lưng giữa ruộng và thốt nốt, làm chậm"
+     "vai_tro": "cỏ cao lướt qua, đường giữa đồng; kết bằng khúc 10.8–13.8 làm chậm một nửa: xe áo ca rô vượt qua, ra khỏi khung, còn lại ruộng và thốt nốt"
     }
    ],
    "cong_cu": [
     {
      "viec": "lam-net",
      "muc": "nen",
-     "so_canh": 4,
-     "giay": 16,
+     "so_canh": 6,
+     "giay": 18,
      "de_lam_gi": "v0418 và v0413 quay ngang, cắt dọc bị mềm",
      "thay_the": "chỉ tăng nét nhẹ bằng máy dựng, giữ cảnh ngắn"
     }
    ],
    "du_phong": [
+    "p0406",
     "p0398"
    ],
    "can_xac_nhan": [
-    "Thư mục chuyến an-giang cũ đã có các bản dựng cùng tư liệu: đã đăng bản nào chưa, để đổi đoạn clip, kiểu mở và kiểu kết cho khỏi trùng (áp dụng cho cả plan)"
+    "Thư mục chuyến an-giang cũ đã có các bản dựng cùng tư liệu: đã đăng bản nào chưa, để đổi đoạn clip, kiểu mở và kiểu kết cho khỏi trùng (áp dụng cho cả plan)",
+    "v0413 giây 15–18 có bạn ngồi sau giơ hai ngón tay chào, vui nhất chuyến nhưng thấy mặt (đeo khẩu trang). Kế hoạch đang né; chủ kênh muốn có thì cho phép một cảnh"
    ],
    "canh_bao": [
     "v0418 và v0413 quay ngang, phải cắt dọc: giữ thốt nốt và xe trong khung",
     "v0413 từ giây 14 tới 19 có mặt người rõ, không lấn vào; từ giây 22 tay che và máy xoay, không dùng",
-    "Soát biển số xe chạy ngang và người đi đường lạ trong v0418, v0413",
-    "v0408 chỉ dùng đoạn 5–8.5, đoạn đầu clip có người đứng"
+    "v0413 khúc kết: người áo ca rô có thể là người đi đường lạ, chỉ thấy lưng; đuôi xe lộ ở giây 12, soát biển số từng khung",
+    "v0413 giây 3 và giây 9 có cột lướt sát máy, nhoè, đã né",
+    "Soát biển số xe chạy ngang trong v0418",
+    "v0408 đầu clip có hai người đứng, không dùng; giây 11–13.5 có mái tôn tối ở mép trên, cắt khung thấp xuống",
+    "Đoạn sương tối đa khoảng 5 giây, kéo sáng"
    ],
    "id": "AGB-01"
   },
   {
-   "ten": "Xuồng số 19 đuổi xuồng trước, tiện thể đi tìm một bông sen",
+   "ten": "Chạy thẳng về phía núi, leo lên thì gặp hồ",
    "loai": "video",
    "khoanh_khac": [
-    "K27"
-   ],
-   "diem": {
-    "dung_luot": 4,
-    "cam_xuc": 4,
-    "rieng": 4,
-    "du_anh": 5,
-    "khac": 5
-   },
-   "y_chinh": "Ngồi xuồng số 19 bám theo xuồng trước giữa đầm sen, vừa đuổi vừa ngó tìm bông sen.",
-   "cam_xuc": "háo hức, cười",
-   "cau_mo": "Có đuổi kịp không?",
-   "dai": 26,
-   "khung": "A",
-   "kieu_mo": "đang đi luôn, đích ngay trước mặt: mũi số 19 và xuồng đỏ phía trước",
-   "kieu_ket": "bám theo xuồng phía trước giữa đầm sen mở rộng, tiếng nước ở lại sau nhạc",
-   "tieng": "tiếng nước rẽ mũi xuồng làm nền; nhạc có nhịp, tươi, kiểu đi chơi, không ngân dài",
-   "anh": [
-    {
-     "id": "v0596",
-     "khuc": [
-      [
-       0,
-       7.3
-      ]
-     ],
-     "vai_tro": "mở: từ lá sen hướng lên mũi xuồng 19 và xuồng đỏ phía trước"
-    },
-    {
-     "id": "v0616",
-     "khuc": [
-      [
-       0,
-       5.5
-      ],
-      [
-       5.5,
-       12.6
-      ]
-     ],
-     "vai_tro": "khúc 0–5.5 rẽ kênh giữa lá sen, bắt đầu đuổi; khúc 5.5–12.6 để cuối phim: đầm sen mở rộng, xuồng trước ngay phía trước"
-    },
-    {
-     "id": "v0591",
-     "khuc": [
-      [
-       0,
-       9.2
-      ]
-     ],
-     "vai_tro": "sang khúc nước rộng, hàng tràm trôi lại"
-    },
-    {
-     "id": "p0594",
-     "vai_tro": "một bông sen đứng giữa lá"
-    }
-   ],
-   "cong_cu": [
-    {
-     "viec": "lam-net",
-     "muc": "nen",
-     "so_canh": 3,
-     "giay": 20,
-     "de_lam_gi": "v0616 và v0591 quay ngang, cắt dọc bị mềm",
-     "thay_the": "tăng nét nhẹ bằng máy dựng"
-    }
-   ],
-   "du_phong": [
-    "p0592",
-    "p0600",
-    "p0615",
-    "p0614"
-   ],
-   "can_xac_nhan": [
-    "Xuồng phía trước có phải xuồng của hội mình không",
-    "Ảnh dự phòng p0600 có phải chiếc xuồng đang bị đuổi không",
-    "Chỗ này là rừng tràm Trà Sư đúng không"
-   ],
-   "canh_bao": [
-    "v0616 và v0591 quay ngang: mũi xuồng ở v0591 lệch phải, khung cắt phải theo mũi",
-    "Không viết chữ đếm '0 bông': v0591 có vật màu hồng nổi trên nước, xem lại clip gốc",
-    "p0600 (dự phòng): người giơ điện thoại che gần hết mặt, soát phần còn lộ và người lạ",
-    "v0596 đoạn đầu là cận lá sen: cảnh mở nên vào thẳng chỗ máy đã hướng lên mũi xuồng"
-   ],
-   "id": "AGB-02"
-  },
-  {
-   "ten": "Nghề ngồi ghế sau: đường tràm chưa tới nơi đã đáng đi",
-   "loai": "video",
-   "khoanh_khac": [
-    "K21",
-    "K22",
-    "K29"
+    "K02",
+    "K04",
+    "K05",
+    "K07",
+    "K16"
    ],
    "diem": {
     "dung_luot": 4,
     "cam_xuc": 4,
     "rieng": 3,
     "du_anh": 5,
-    "khac": 3
+    "khac": 4
    },
-   "y_chinh": "Người ngồi sau chỉ có một việc là ngắm, mà đường dưới hàng tràm đủ làm cả buổi.",
-   "cam_xuc": "phơi phới, thấy mình ngồi trên xe",
-   "cau_mo": "Việc của tôi hôm nay: ngồi sau.",
-   "dai": 27,
-   "khung": "D",
-   "kieu_mo": "cận trước, lộ con đường sau: gương và tay lái rồi hầm cây mở ra",
-   "kieu_ket": "xe nhỏ dần cuối đường rợp cây",
-   "tieng": "máy xe và gió làm nền; nhạc có nhịp chạy xe, vui, tăng dần khi xe bạn đuổi tới",
+   "y_chinh": "Sáng còn nhìn dãy núi từ dưới đường, leo một hồi thì đứng trên nhìn xuống hồ.",
+   "cam_xuc": "hăng hái rồi đã mắt",
+   "cau_mo": "Hôm nay leo lên chỗ đó.",
+   "dai": 26,
+   "khung": "A",
+   "kieu_mo": "đường thẳng chạy vào dãy núi, một câu nói tỉnh bơ",
+   "kieu_ket": "máy lia chậm qua mặt hồ rồi dừng hẳn ở một chiếc xuồng trống",
+   "tieng": "máy xe rồi tới gió và chim; nhạc vui có trống, dồn ở hai ảnh leo bậc, mở rộng khi hồ hiện ra",
    "anh": [
     {
-     "id": "v0421",
-     "khuc": [
-      [
-       4.5,
-       8
-      ],
-      [
-       16.5,
-       23
-      ]
-     ],
-     "vai_tro": "khúc 4.5–8 mở phim: tay lái, gương, hàng cây chạy tới; khúc 16.5–23 dùng giữa phim: xe bạn từ xa chạy tới gần"
-    },
-    {
-     "id": "v0639",
+     "id": "v0021",
      "khuc": [
       [
        1.5,
-       7
+       5
       ],
       [
-       16,
-       21.5
+       6,
+       9
+      ],
+      [
+       10,
+       13.5
       ]
      ],
-     "vai_tro": "ngồi sau giữa hai hàng cây, nắng đốm"
+     "vai_tro": "mở: chạy xe thẳng về dãy núi, cây lướt bên phải, tán lá sà sát máy"
     },
     {
-     "id": "v0422",
+     "id": "p0033",
+     "vai_tro": "cả nhóm quay lưng leo bậc đá, chen nhanh"
+    },
+    {
+     "id": "p0078",
+     "vai_tro": "dốc đứng nhìn từ chân, hai người nhỏ tít trên, chen nhanh"
+    },
+    {
+     "id": "v0122",
      "khuc": [
       [
-       3,
-       6.5
-      ],
-      [
-       13,
-       15
+       2.5,
+       8.5
       ]
      ],
-     "vai_tro": "đường thẳng hun hút sau lưng người lái; kết bằng khúc 13–15: xe nhỏ ở xa, làm chậm còn khoảng 5 giây"
+     "vai_tro": "tới nơi: lia qua tán cây, hồ và núi mở ra"
+    },
+    {
+     "id": "v0123",
+     "khuc": [
+      [
+       7,
+       11
+      ]
+     ],
+     "vai_tro": "con đập, vườn lá đỏ, bánh xe sắt"
+    },
+    {
+     "id": "v0127",
+     "khuc": [
+      [
+       5,
+       11.5
+      ]
+     ],
+     "vai_tro": "cảnh lắng: tán cây trôi vào che dần mặt hồ"
+    },
+    {
+     "id": "v0356",
+     "khuc": [
+      [
+       3.5,
+       7.5
+      ],
+      [
+       8,
+       12
+      ]
+     ],
+     "vai_tro": "xế chiều, một mặt hồ khác: nước xanh, tháp vàng xa; khúc 8–12 là cảnh kết, máy dừng ở chiếc xuồng trống"
     }
    ],
    "cong_cu": [],
    "du_phong": [
-    "p0425"
+    "p0069",
+    "p0073",
+    "p0121",
+    "p0188"
    ],
    "can_xac_nhan": [
-    "Chủ kênh có đúng là người ngồi sau không; nếu không thì đổi giọng kể",
-    "Đoạn đường này có nằm trong hay sát rừng tràm Trà Sư không"
+    "Dãy núi trong v0021 có phải ngọn đã leo không (giờ chụp khớp, hình không chứng minh được)",
+    "Núi này là Núi Cấm đúng không",
+    "Hồ có tháp vàng ở v0356 có nằm trên cùng ngọn núi không, và tên hai hồ"
    ],
    "canh_bao": [
-    "v0639 quay lúc rời đi, chữ không được nói đó là lúc đang vào",
-    "v0422 giây đầu và giây 12 nhoè, né ra",
-    "Soát biển số xe bạn ở v0421"
+    "v0021 từ giây 14 trở đi có bảng hiệu ven đường, không dùng; soát biển số xe chạy phía trước",
+    "Đầu v0122, v0123 nhoè, đầu v0356 đen, đã né",
+    "v0122 và v0123 lia cùng một cảnh theo hai chiều ngược nhau: chỉ dùng v0123 từ giây 7 để khỏi lặp",
+    "p0073 và p0121 là dự phòng; p0073 người leo cúi, soát mặt trước khi dùng",
+    "Hai ảnh leo là ảnh tĩnh, mỗi ảnh để ngắn"
    ],
-   "id": "AGB-03"
+   "id": "AGB-05"
   },
   {
    "ten": "Biển ghi HỐ SÂU NGUY HIỂM, cá họp chợ ngay dưới",
@@ -289,7 +329,7 @@
    "cam_xuc": "bật cười",
    "cau_mo": "Nguy hiểm. Cá không đọc.",
    "dai": 12,
-   "khung": "C",
+   "khung": "D",
    "kieu_mo": "cảnh mạnh nhất lên đầu: tấm biển và đàn cá trong một khung",
    "kieu_ket": "máy đứng yên, cá vẫn quẫy, chữ tắt dần để xem lặp",
    "tieng": "tiếng cá quẫy nước làm nền; nhạc nhịp nhanh, tinh nghịch",
@@ -306,7 +346,7 @@
        6.1
       ]
      ],
-     "vai_tro": "cá chen nhau, bàn tay thò vào"
+     "vai_tro": "cá chen nhau kín mép bờ; cắt khung bỏ bàn tay vịn thành ở mép phải"
     },
     {
      "id": "v0319",
@@ -316,7 +356,7 @@
        5.2
       ]
      ],
-     "vai_tro": "kết: cả đàn và mặt hồ, máy gần đứng yên"
+     "vai_tro": "kết: cả đàn và mặt hồ, máy gần đứng yên, mép biển xanh còn ló bên trái"
     }
    ],
    "cong_cu": [
@@ -324,129 +364,141 @@
      "viec": "lam-net",
      "muc": "nen",
      "so_canh": 1,
-     "giay": 4,
+     "giay": 6,
      "de_lam_gi": "v0307 hơi nhoè và rung, lại quay ngang phải cắt dọc",
-     "thay_the": "để cảnh ngắn, thêm một ảnh đàn cá"
+     "thay_the": "để cảnh ngắn, dồn thời lượng cho v0319"
     }
    ],
    "du_phong": [
     "p0300",
-    "p0318",
-    "v0329"
+    "p0318"
    ],
    "can_xac_nhan": [
     "Hồ này tên gì nếu muốn ghi lên hình"
    ],
    "canh_bao": [
     "p0305 và v0307 khổ ngang: biển ở sát mép trái, cắt dọc phải lia hoặc xếp khung để còn đủ chữ trên biển",
-    "v0319 có người nhỏ ở bờ xa",
+    "v0319 có bờ xa và đường đi phía trên, soát người nhỏ",
     "Clip cá chỉ khoảng 11 giây: giữ video ngắn, không kéo"
    ],
    "id": "AGB-04"
   },
   {
-   "ten": "Có cáp treo mà vẫn leo bộ 80 phút",
+   "ten": "Nghề ngồi ghế sau: bản mô tả công việc",
    "loai": "video",
    "khoanh_khac": [
-    "K04",
-    "K05",
-    "K07"
+    "K21",
+    "K29",
+    "K30"
    ],
    "diem": {
     "dung_luot": 4,
     "cam_xuc": 4,
-    "rieng": 5,
-    "du_anh": 3,
-    "khac": 4
+    "rieng": 3,
+    "du_anh": 5,
+    "khac": 3
    },
-   "y_chinh": "Cabin cáp treo lướt qua, còn mình thì leo bậc, bò dốc, và tới nơi mới được nhìn cảnh.",
-   "cam_xuc": "tự trào rồi đã",
-   "cau_mo": "Có cáp treo. Bọn này đi bộ.",
-   "dai": 27,
-   "khung": "A",
-   "kieu_mo": "vật nhỏ trong cảnh rộng: cabin đỏ trên đồi, rồi quay về chân dốc",
-   "kieu_ket": "tán cây trôi vào khép khung hồ như kéo rèm",
-   "tieng": "bước chân và hơi thở chen vào đoạn leo; nhạc vui có trống, nhịp dồn theo bậc, thoáng ra khi tới nơi",
+   "y_chinh": "Ngồi sau xe máy cũng là một nghề: trông đường, canh xe bạn, ngắm lúa, và giữ cái bóng của mình cho ngay.",
+   "cam_xuc": "phơi phới, thấy mình ngồi trên xe",
+   "cau_mo": "Việc của tôi hôm nay: ngồi sau.",
+   "dai": 22,
+   "khung": "B",
+   "kieu_mo": "cận trước, lộ con đường sau: gương và tay lái rồi hầm cây mở ra",
+   "kieu_ket": "một xe nhỏ ở cuối đường rợp cây, kết gọn",
+   "tieng": "máy xe và gió làm nền; nhạc có nhịp chạy xe, vui, mỗi đầu việc trúng một phách mạnh",
    "anh": [
     {
-     "id": "p0121",
-     "vai_tro": "mở: cabin cáp treo trên đồi xanh"
-    },
-    {
-     "id": "p0033",
-     "vai_tro": "cả nhóm quay lưng leo bậc đá"
-    },
-    {
-     "id": "p0069",
-     "vai_tro": "bậc phủ lá khô giữa rừng tre"
-    },
-    {
-     "id": "p0073",
-     "vai_tro": "chống tay bò lên, tay còn xách bịch nước"
-    },
-    {
-     "id": "p0078",
-     "vai_tro": "dốc đứng nhìn từ chân, hai người nhỏ"
-    },
-    {
-     "id": "v0122",
-     "khuc": [
-      [
-       2.5,
-       8
-      ]
-     ],
-     "vai_tro": "tới nơi: lia qua tán cây mở ra hồ và núi"
-    },
-    {
-     "id": "v0123",
+     "id": "v0421",
      "khuc": [
       [
        4.5,
-       11
+       8
+      ],
+      [
+       16.5,
+       23
       ]
      ],
-     "vai_tro": "lia tới đập, vườn lá đỏ"
+     "vai_tro": "khúc 4.5–8 mở phim: tay lái, gương, hàng cây chạy tới; khúc 16.5–23 là việc canh xe bạn: từ xa chạy tới gần"
     },
     {
-     "id": "v0127",
+     "id": "v0639",
      "khuc": [
       [
-       3,
-       11.5
+       1.5,
+       5
+      ],
+      [
+       16,
+       19.5
       ]
      ],
-     "vai_tro": "kết: tán cây che dần mặt hồ"
+     "vai_tro": "việc trông đường: hai hàng cây, nắng đốm, nhìn qua vai người lái"
+    },
+    {
+     "id": "v0644",
+     "khuc": [
+      [
+       9,
+       13
+      ]
+     ],
+     "vai_tro": "việc ngắm lúa: đường dài cạnh đồng lúa vàng, xoay khung; đổi hẳn màu so với hầm cây"
+    },
+    {
+     "id": "v0648",
+     "khuc": [
+      [
+       4.5,
+       9.2
+      ]
+     ],
+     "vai_tro": "bóng hai người ngồi xe chạy theo trên mặt đường, lúa vàng phía sau"
+    },
+    {
+     "id": "v0422",
+     "khuc": [
+      [
+       13,
+       15
+      ]
+     ],
+     "vai_tro": "kết: một xe nhỏ ở xa cuối đường"
     }
    ],
-   "cong_cu": [],
+   "cong_cu": [
+    {
+     "viec": "lam-net",
+     "muc": "nen",
+     "so_canh": 2,
+     "giay": 9,
+     "de_lam_gi": "v0644 phải xoay và v0648 quay ngang, cắt dọc bị mềm",
+     "thay_the": "tăng nét nhẹ bằng máy dựng, để cảnh ngắn"
+    }
+   ],
    "du_phong": [
-    "p0072",
-    "p0126",
-    "p0083",
-    "p0081"
+    "p0649"
    ],
    "can_xac_nhan": [
-    "Đi bộ mất khoảng 80 phút và cáp treo đi tới được cùng chỗ đó đúng không (hình chỉ có giờ chụp và cabin)",
-    "Núi này là Núi Cấm đúng không"
+    "Chủ kênh có đúng là người ngồi sau không; nếu không thì đổi giọng kể"
    ],
    "canh_bao": [
-    "p0073 người leo cúi, soát mặt trước khi dùng",
-    "p0072 và p0126 (dự phòng) thấy một phần mặt",
-    "p0072 có người đứng dưới cầm máy",
-    "Đoạn leo chỉ có ảnh tĩnh, mỗi ảnh để ngắn và đẩy máy nhẹ"
+    "Ba chặng đường khác giờ nhau (sáng, trưa, chiều): chữ kể theo đầu việc, không nói như một chặng liền",
+    "v0644 phải xoay 90 độ ngược kim đồng hồ",
+    "v0648 quay ngang: cắt khung theo hai cái bóng trên đường và ruộng lúa, núi chỉ lọt một phần; né xe tải có chữ ở đầu clip",
+    "v0422 giây đầu và giây 12 nhoè, né ra; v0639 giây 13 tay vung sát máy, né ra",
+    "Soát biển số xe bạn ở v0421, dừng trước giây 23"
    ],
-   "trang_thai": "hoan",
-   "ly_do_bo": "Đoạn leo không có clip hay Live Photo nào, chỉ ba clip nhìn cảnh lúc đã tới nơi; dựng được chỉ khi có thêm clip leo.",
-   "id": "AGB-05"
+   "id": "AGB-03"
   },
   {
-   "ten": "Nhân sự quán trên núi: hồ sơ từng con",
+   "ten": "Nhân sự trên núi: hồ sơ từng con",
    "loai": "bo-anh",
    "khoanh_khac": [
     "K06",
     "K08",
     "K10",
+    "K14",
     "K19"
    ],
    "diem": {
@@ -456,13 +508,13 @@
     "du_anh": 4,
     "khac": 5
    },
-   "y_chinh": "Mỗi con chó, con mèo gặp trên núi là một nhân viên quán, mỗi đứa một tính.",
+   "y_chinh": "Mỗi con chó, con mèo gặp trên núi là một nhân viên, mỗi đứa một tính.",
    "cam_xuc": "bật cười, muốn gửi bạn",
    "cau_mo": "Giới thiệu đội ngũ nhân viên.",
    "anh": [
     {
      "id": "p0101",
-     "vai_tro": "bìa: chó đen nhe răng, lễ tân"
+     "vai_tro": "bìa: chó đen nhe răng, mắt ngước lên, lễ tân"
     },
     {
      "id": "p0383",
@@ -477,29 +529,31 @@
      "vai_tro": "hai mèo đối mặt, họp nội bộ"
     },
     {
-     "id": "p0186",
-     "vai_tro": "mèo trắng liếm lông, đang bận"
-    },
-    {
      "id": "p0197",
      "vai_tro": "mèo vàng ngủ dưới ghế, nghỉ ca"
     },
     {
+     "id": "p0283",
+     "vai_tro": "chó con ngủ rớt đầu khỏi phiến gạch, thực tập sinh"
+    },
+    {
      "id": "p0152",
-     "vai_tro": "chốt: chó đen nằm nắng giữ quán"
+     "vai_tro": "chốt: chó đen nằm nắng, ngoái nhìn"
     }
    ],
    "nhac_goi_y": "funk hoặc bass vui, mỗi phách một ảnh; không dựa vào trend cụ thể nào",
    "ly_do_anh": "Đàn chó mèo chỉ có ảnh, và nét mặt đứng hình mới đủ thời gian để cười.",
    "du_phong": [
-    "p0109"
+    "p0186",
+    "p0027"
    ],
    "can_xac_nhan": [
-    "Các con này có cùng một quán không; chưa chắc thì chữ chỉ nói 'trên núi'"
+    "Các con này gặp ở nhiều chỗ khác nhau, chữ không nói cùng một quán; p0283 chụp gần chùa, có còn ở trên núi không"
    ],
    "canh_bao": [
+    "p0139 có thùng bia và thùng rượu ngay sau mèo, p0101 có thùng bia ở mép phải: cắt khung hoặc để chủ kênh quyết",
     "p0152 có biển tên quán, chủ kênh quyết có để lộ không",
-    "p0101 có người trong khung, soát mép ảnh"
+    "p0101 có chân người ở mép trái, cắt được"
    ],
    "id": "AGB-06"
   },
@@ -598,7 +652,9 @@
     "v0021 có biển hiệu ven đường và xe chạy phía trước, soát biển số",
     "v0660 có người đi xe lạ, đoạn chọn cần né"
    ],
-   "id": "AGB-07"
+   "id": "AGB-07",
+   "trang_thai": "bo",
+   "ly_do_bo": "đã gộp vào AGB-03 (v0644, v0648) và AGB-05 (v0021); đứng riêng thì là bài ngồi xe máy thứ ba, mở bằng ảnh tĩnh và đi lùi thời gian"
   }
  ],
  "yeu_thich_bo": {}
