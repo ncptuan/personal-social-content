@@ -1,0 +1,34 @@
+{
+ "ten": "Xuồng số 19 đuổi theo xuồng trước",
+ "ngay": "2027-01-01",
+ "chu_de": "Ngồi xuồng số 19 bám theo xuồng trước: có lúc kịp thật, rồi ngẩng lên lại thấy xuồng trước ở tít đằng xa",
+ "kieu_mo": "đang đi luôn, đích ngay trước mặt: mũi số 19 và xuồng đỏ phía trước",
+ "kieu_ket": "xuồng trước lại chạy ở xa giữa đầm sen, hình tắt dần, tiếng nước ở lại sau nhạc",
+ "mau": "phim",
+ "nhac": {"file": "840.mp3", "ten": "That's the Way of Life", "phach": 0.4348, "tu": 7.996, "to": -3, "tat": 3.5, "hien": 0.02},
+ "ket": {"hinh": 1.4, "tieng": 1.4},
+ "canh": [
+  {"clip": "v0596", "tu": 3.75, "phach": 5, "khung": [0.5, 0, 1], "tieng": {"clip": "v0596", "tu": 0, "to": 10}, "chu": [{"t": 0.05, "y": 0.17, "co": 108, "chu": "Có đuổi kịp|*không?*"}]},
+  {"clip": "v0591", "tu": 0.1, "phach": 3, "nhanh": 1.5, "vien": {"tam": 0.62, "ti_le": 1.33, "nen": "mo"}, "giat": 0.05, "tieng": {"clip": "v0591", "tu": 4.45, "to": 12}},
+  {"clip": "v0591", "tu": 2.6, "phach": 4, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}, "tieng": false},
+  {"anh": "p0592", "phach": 3.5, "khung": [0.56, 0, 1], "tien": 0.12, "giat": 0.06},
+  {"clip": "v0591", "tu": 4.6, "phach": 4.5, "nhanh": 1.3, "vien": {"tam": 0.45, "ti_le": 1.33, "nen": "mo"}, "tieng": false},
+  {"clip": "v0591", "tu": 7.8, "phach": 2, "nhanh": 1.4, "vien": {"tam": 0.42, "ti_le": 1.33, "nen": "mo"}, "giat": 0.05, "tieng": false, "am": [{"loai": "vut", "t": 0.87, "to": -4}]},
+  {"anh": "p0611", "phach": 4, "khung": [0.4, 0, 1], "tien": 0.01, "giat": 0.05, "am": [{"loai": "dap", "t": 0, "to": -3}], "chu": [{"t": 0.1, "y": 0.2, "co": 150, "chu": "*Kịp!*"}]},
+  {"clip": "v0616", "tu": 0.1, "phach": 4.5, "vien": {"tam": 0.45, "ti_le": 1.33, "nen": "mo"}, "tieng": {"clip": "v0596", "tu": 5.45, "to": 12}},
+  {"clip": "v0616", "tu": 2.9, "phach": 6.5, "mo": 0.5, "vien": {"tam": 0.45, "ti_le": 1.33, "nen": "mo"}, "tieng": false, "chu": [{"t": 0.3, "het": 2.4, "y": 0.2, "co": 96, "chu": "Ủa, xuồng trước|*xa dữ vậy?*"}]},
+  {"clip": "v0616", "tu": 7.8, "phach": 12, "nhanh": 0.9, "mo": 0.8, "vien": {"tam": 0.45, "ti_le": 1.33, "nen": "mo"}, "nhac_to": -3, "tieng": {"clip": "v0616", "tu": 0.1, "to": 18}, "tua": [{"t": 1.2, "y": 0.2, "co": 120, "chu": "AN GIANG", "nho": "Xuồng số 19"}]}
+ ],
+ "bia": [
+  {"anh": "p0592", "khung": [0.56, 0, 1], "y": 0.27, "co": 128, "chu": "Có đuổi kịp|*không?*"},
+  {"clip": "v0596", "tu": 4.8, "khung": [0.5, 0, 1], "y": 0.25, "co": 120, "chu": "*Bám theo*|xuồng trước"},
+  {"anh": "p0615", "khung": [0.41, 0, 1], "y": 0.27, "co": 128, "chu": "Sao lại|*xa vậy?*"}
+ ],
+ "chu_thich": [
+  "Đua xuồng mà cả hai bên đều bận chụp hình.",
+  "11:15 hai xuồng nằm sát nhau, bên này giơ máy, bên kia cũng giơ máy. 11:18 ngẩng lên, phía trước còn đúng một chấm đỏ giữa đầm sen.",
+  "Đi chơi theo nhóm, bạn hay ngồi xuồng chạy trước hay xuồng chạy sau?"
+ ],
+ "hashtag": ["#angiang", "#dulichangiang", "#mientay", "#rungtram"],
+ "dang": {"gio": "tối thứ Sáu, 19–21 giờ", "ly_do": "Sát cuối tuần, lúc hội bạn đang rủ nhau đi đâu đó; đây là gợi ý để thử, kênh chưa có số liệu."}
+}
