@@ -1,0 +1,35 @@
+{
+ "ten": "Bản đồ nói 4 phút",
+ "ngay": "2026-12-31",
+ "chu_de": "10:38 bản đồ báo 4 phút; 11:18 còn ở đầu con dốc dài, 12:04 vẫn đang đi trên đường",
+ "kieu_mo": "cảnh mạnh kèm đồng hồ: dòng 4 phút, rồi 10:38",
+ "kieu_ket": "đồng hồ dừng, đường trống",
+ "mau": "phim",
+ "nhac": {"file": "963.mp3", "ten": "Just Keep Walking", "phach": 0.6252, "tu": 10.623, "to": -4, "tat": 2.5, "hien": 0.02},
+ "ket": {"hinh": 1.0, "tieng": 1.6},
+ "canh": [
+  {"clip": "v0012", "tu": 25.0, "phach": 5, "khung": [0.5, 0, 1], "tieng": {"clip": "v0012", "tu": 2.0}, "dong_ho": {"tu": "10:38", "toi": "11:18", "y": 0.12}, "chu": [{"t": 0.05, "het": 1.9, "y": 0.6, "co": 128, "chu": "Bản đồ báo|*4 phút.*"}]},
+  {"clip": "v0012", "tu": 14.5, "phach": 3, "khung": [0.5, 0, 1], "giat": 0.05},
+  {"clip": "v0014", "tu": 9.2, "phach": 4, "khung": [0.5, 0, 1], "tieng": {"clip": "v0012", "tu": 6.0}, "dong_ho": {"tu": "11:18", "toi": "12:04", "y": 0.12}},
+  {"clip": "v0014", "tu": 17.6, "phach": 1.6, "khung": [0.5, 0, 1], "tieng": false},
+  {"clip": "v0014", "tu": 35.5, "phach": 2.4, "khung": [0.5, 0, 1], "tieng": false, "chu": [{"t": 0.05, "y": 0.22, "co": 128, "chu": "Vẫn|*đang đi.*"}]},
+  {"clip": "v0014", "tu": 51.9, "phach": 2.5, "khung": [0.5, 0, 1], "muot": 0.3, "giat": 0.05},
+  {"clip": "v0014", "tu": 57.0, "phach": 3, "khung": [0.5, 0, 1], "tieng": false},
+  {"clip": "v0014", "tu": 60.8, "phach": 3, "khung": [0.5, 0, 1], "muot": 0.3, "tieng": false},
+  {"clip": "v0014", "tu": 91.6, "phach": 4.5, "khung": [0.5, 0, 1], "muot": 0.3, "tieng": {"clip": "v0014", "tu": 88.6}, "chu": [{"t": 0.4, "het": 2.6, "y": 0.62, "co": 128, "chu": "4 phút|*của ai?*"}]},
+  {"clip": "v0014", "tu": 110.9, "dai": 5.6, "nhanh": 0.7, "mo": 0.7, "khung": [0.5, 0, 1], "muot": 0.3, "tieng": {"clip": "v0014", "tu": 62.6}, "dong_ho": {"tu": "12:04", "toi": "12:04", "y": 0.12}, "tua": [{"t": 1.3, "y": 0.68, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang", "nen": 0.35}]}
+ ],
+ "bia": [
+  {"clip": "v0012", "tu": 25.2, "khung": [0.5, 0, 1], "y": 0.62, "co": 140, "chu": "4 phút|*thật không?*"},
+  {"clip": "v0014", "tu": 58.0, "khung": [0.5, 0, 1], "y": 0.28, "co": 140, "chu": "Vẫn|*đang đi*"},
+  {"clip": "v0014", "tu": 92.0, "khung": [0.5, 0, 1], "y": 0.6, "co": 136, "chu": "Bản đồ nói|*4 phút*"}
+ ],
+ "chu_thich": [
+  "Bản đồ không sai. Chỉ là nó không biết mình đi với hội nào.",
+  "10:38 mở bản đồ. 11:18 đứng ở đầu một con dốc dài. 12:04 vẫn ở trên đường, được cái trời xanh. Nói cho công bằng, con số kia là tính cho ô tô, xe máy.",
+  "Lần gần nhất bản đồ báo vài phút mà bạn đi mãi không tới là ở đâu?"
+ ],
+ "hashtag": ["#nuicam", "#angiang", "#mientay", "#dibo"],
+ "dang": {"gio": "tối thứ Sáu, 19–21 giờ", "ly_do": "Sát cuối tuần, lúc nhiều người sắp mở bản đồ tìm chỗ đi; kênh chưa có số liệu nên đây chỉ là giờ để thử."},
+ "cong_cu": []
+}
