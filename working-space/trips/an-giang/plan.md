@@ -11,7 +11,7 @@
 | AG-18 | 3 | 18 | Khách không mời, ngồi rất lịch sự | Video dọc | Lẩu và xiên nướng | 3 | ✅ đã duyệt | [brief](contents/AG-18/brief.md) |
 | AG-22 | 4 | 22 | Bản đồ nói 4 phút | Video dọc | Coi bản đồ, nghỉ chân dưới bụi tre, Đi bộ xuống đường dốc | 3 | ✅ đã duyệt | [brief](contents/AG-22/brief.md) |
 | AG-09 | 5 | 21 | Cùng một chỗ, trưa nắng, chiều mưa | Video dọc | Đi bộ xuống đường dốc, Nhìn đồng bằng từ trên cao, Mây mưa kéo tới | 4 | ✅ đã duyệt | [brief](contents/AG-09/brief.md) |
-| AG-03 | 6 | 23 | Cảnh thì đủ, pin thì hết | Video dọc | Ngắm rừng từ trên tháp | 4 | ⬜ chưa làm | [brief](contents/AG-03/brief.md) |
+| AG-03 | 6 | 23 | Cảnh thì đủ, pin thì hết | Video dọc | Ngắm rừng từ trên tháp | 4 | ✅ đã duyệt | [brief](contents/AG-03/brief.md) |
 | AG-10 | 7 | 21 | Đi chơi gặp mưa, nhặt được con chim non | Video dọc | Lên thuyền vào kênh rừng, Chim non trên khăn giấy | 3 | ⏸ tạm hoãn | [brief](contents/AG-10/brief.md) |
 | AG-17 | 8 | 19 | Chui qua cầu tre | Video dọc | Lên thuyền vào kênh rừng | 1 | ❌ bỏ | [brief](contents/AG-17/brief.md) |
 | AG-02 | 9 | 18 | Phim tài liệu Núi Cấm, bản không cắt | Video dọc | Đi bộ xuống đường dốc, Leo bậc đá buổi sáng, Nhìn đồng bằng từ trên cao | 3 | ❌ bỏ | [brief](contents/AG-02/brief.md) |
