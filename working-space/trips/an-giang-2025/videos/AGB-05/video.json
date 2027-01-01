@@ -1,0 +1,35 @@
+{
+ "ten": "Leo một hồi, ra cái hồ",
+ "ngay": "2027-01-01",
+ "chu_de": "Buổi sáng chạy xe về phía núi, leo một cái dốc đứng, rồi thấy hồ mở ra trước mặt; chiều kết bên chiếc xuồng trống",
+ "kieu_mo": "đường thẳng chạy vào dãy núi, một câu nói tỉnh bơ",
+ "kieu_ket": "máy lia chậm qua mặt hồ rồi dừng hẳn ở một chiếc xuồng trống",
+ "mau": "phim",
+ "nhac": {"file": "519.mp3", "ten": "Motivation Gets in the Way", "phach": 0.5455, "tu": 15.304, "to": -3, "tat": 3.5, "hien": 0.02},
+ "ket": {"hinh": 1.4, "tieng": 1.8},
+ "canh": [
+  {"clip": "v0021", "tu": 3.1, "phach": 4, "khung": [0.5, 0, 1], "chu": [{"t": 0.05, "y": 0.21, "co": 104, "chu": "Hôm nay|đi leo *núi.*"}]},
+  {"clip": "v0021", "tu": 6.0, "phach": 2, "nhanh": 1.3, "khung": [0.5, 0, 1], "giat": 0.05},
+  {"clip": "v0021", "tu": 10.1, "phach": 3, "nhanh": 1.5, "khung": [0.5, 0, 1], "giat": 0.05},
+  {"anh": "p0078", "phach": 3, "khung": [0.53, 0, 1], "tien": 0.08, "giat": 0.07, "tieng": {"clip": "v0123", "tu": 0.5, "to": 10}, "chu": [{"t": 0.05, "y": 0.22, "co": 104, "chu": "Ai rủ|*vậy trời?*"}], "am": [{"loai": "vut", "t": 1.6, "to": -3}]},
+  {"clip": "v0122", "tu": 4.0, "phach": 7, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": {"clip": "v0122", "tu": 0.5, "to": 12}, "am": [{"loai": "dap", "t": 0, "to": -2}], "chu": [{"t": 0.55, "het": 3.4, "y": 0.18, "co": 96, "chu": "Leo một *hồi*|ra cái *hồ.*"}]},
+  {"clip": "v0123", "tu": 8.8, "phach": 3.5, "khung": [0.5, 0, 1], "tieng_to": 12},
+  {"clip": "v0127", "tu": 5.0, "phach": 4.5, "khung": [0.5, 0, 1], "sang": 0.45, "nhac_to": -3, "tieng": {"clip": "v0123", "tu": 4.2, "to": 14}},
+  {"clip": "v0661", "tu": 0.3, "phach": 3, "khung": [0.33, 0, 1], "am_hon": 0.5, "tieng_to": 3},
+  {"anh": "p0325", "phach": 2.5, "khung": [0.62, 0, 1], "giat": 0.07, "sang": 0.46, "tieng": {"clip": "v0661", "tu": 2.6, "to": 3}, "am": [{"loai": "dap", "t": 0, "to": -5}]},
+  {"clip": "v0356", "tu": 3.6, "dai": 3.0, "nhanh": 0.85, "mo": 0.5, "khung": [0.5, 0, 1], "tieng": {"clip": "v0356", "tu": 2.0, "to": 12}},
+  {"clip": "v0356", "tu": 7.95, "dai": 4.7, "nhanh": 0.8, "mo": 0.8, "khung": [0.5, 0, 1], "nhac_to": -3, "tieng": {"clip": "v0356", "tu": 7.0, "to": 14}, "tua": [{"t": 1.1, "y": 0.17, "co": 120, "chu": "AN GIANG", "nho": "Một ngày đi leo núi"}]}
+ ],
+ "bia": [
+  {"anh": "p0078", "khung": [0.53, 0, 1], "y": 0.26, "co": 132, "chu": "Ai rủ|*vậy trời?*"},
+  {"clip": "v0122", "tu": 5.6, "khung": [0.5, 0, 1], "y": 0.25, "co": 112, "chu": "Leo một *hồi*|ra cái *hồ*"},
+  {"clip": "v0021", "tu": 11.4, "khung": [0.47, 0, 0.92], "y": 0.27, "co": 132, "chu": "Hôm nay|đi leo *núi*"}
+ ],
+ "chu_thich": [
+  "Đi leo núi mà hình mang về toàn là nước.",
+  "09:26 còn ngồi sau xe máy nhìn núi. 11:09 đứng dưới chân một cái dốc. 11:25 thì mặt nước nằm ngay trước mắt.",
+  "Leo bậc thang lúc 11 giờ trưa nắng để được nhìn cảnh này, bạn đi không hay ở dưới uống cà phê?"
+ ],
+ "hashtag": ["#angiang", "#dulichangiang", "#leonui", "#mientay"],
+ "dang": {"gio": "tối thứ Năm, 19–21 giờ", "ly_do": "Gần cuối tuần, lúc người ta đang tính đi đâu; đây là gợi ý để thử, kênh chưa có số liệu."}
+}
