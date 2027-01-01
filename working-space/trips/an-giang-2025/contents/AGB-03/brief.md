@@ -1,6 +1,6 @@
-# AGB-03 – Nghề ngồi ghế sau: đường tràm chưa tới nơi đã đáng đi
+# AGB-03 – Nghề ngồi ghế sau: bản mô tả công việc
 
-**Ý chính:** Người ngồi sau chỉ có một việc là ngắm, mà đường dưới hàng tràm đủ làm cả buổi.
+**Ý chính:** Ngồi sau xe máy cũng là một nghề: trông đường, canh xe bạn, ngắm lúa, và giữ cái bóng của mình cho ngay.
 **Cảm xúc để lại:** phơi phới, thấy mình ngồi trên xe
 **Định dạng:** Video dọc
 **Câu mở (nháp):** Việc của tôi hôm nay: ngồi sau.
@@ -8,29 +8,36 @@
 
 ## Cách dựng
 
-- **Dài:** khoảng 27 giây
-- **Khung:** D, một chỗ, một thay đổi
+- **Dài:** khoảng 22 giây
+- **Khung:** B, đếm danh sách
 - **Mở:** cận trước, lộ con đường sau: gương và tay lái rồi hầm cây mở ra
-- **Kết:** xe nhỏ dần cuối đường rợp cây
-- **Tiếng:** máy xe và gió làm nền; nhạc có nhịp chạy xe, vui, tăng dần khi xe bạn đuổi tới
+- **Kết:** một xe nhỏ ở cuối đường rợp cây, kết gọn
+- **Tiếng:** máy xe và gió làm nền; nhạc có nhịp chạy xe, vui, mỗi đầu việc trúng một phách mạnh
 
 ## Tư liệu, theo thứ tự
 
-1. `v0421` giây 4.5–8, 16.5–23: khúc 4.5–8 mở phim: tay lái, gương, hàng cây chạy tới; khúc 16.5–23 dùng giữa phim: xe bạn từ xa chạy tới gần
-2. `v0639` giây 1.5–7, 16–21.5: ngồi sau giữa hai hàng cây, nắng đốm
-3. `v0422` giây 3–6.5, 13–15: đường thẳng hun hút sau lưng người lái; kết bằng khúc 13–15: xe nhỏ ở xa, làm chậm còn khoảng 5 giây
+1. `v0421` giây 4.5–8, 16.5–23: khúc 4.5–8 mở phim: tay lái, gương, hàng cây chạy tới; khúc 16.5–23 là việc canh xe bạn: từ xa chạy tới gần
+2. `v0639` giây 1.5–5, 16–19.5: việc trông đường: hai hàng cây, nắng đốm, nhìn qua vai người lái
+3. `v0644` giây 9–13: việc ngắm lúa: đường dài cạnh đồng lúa vàng, xoay khung; đổi hẳn màu so với hầm cây
+4. `v0648` giây 4.5–9.2: bóng hai người ngồi xe chạy theo trên mặt đường, lúa vàng phía sau
+5. `v0422` giây 13–15: kết: một xe nhỏ ở xa cuối đường
 
 ## Ảnh dự bị
 
-- `p0425`
+- `p0649`
 
 ## Cần bạn xác nhận
 
 - Chủ kênh có đúng là người ngồi sau không; nếu không thì đổi giọng kể
-- Đoạn đường này có nằm trong hay sát rừng tràm Trà Sư không
 
 ## Lưu ý
 
-- v0639 quay lúc rời đi, chữ không được nói đó là lúc đang vào
-- v0422 giây đầu và giây 12 nhoè, né ra
-- Soát biển số xe bạn ở v0421
+- Ba chặng đường khác giờ nhau (sáng, trưa, chiều): chữ kể theo đầu việc, không nói như một chặng liền
+- v0644 phải xoay 90 độ ngược kim đồng hồ
+- v0648 quay ngang: cắt khung theo hai cái bóng trên đường và ruộng lúa, núi chỉ lọt một phần; né xe tải có chữ ở đầu clip
+- v0422 giây đầu và giây 12 nhoè, né ra; v0639 giây 13 tay vung sát máy, né ra
+- Soát biển số xe bạn ở v0421, dừng trước giây 23
+
+## Công cụ ngoài
+
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 2 cảnh, 9 giây: v0644 phải xoay và v0648 quay ngang, cắt dọc bị mềm. Không có thì: tăng nét nhẹ bằng máy dựng, để cảnh ngắn

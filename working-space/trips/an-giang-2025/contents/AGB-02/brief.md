@@ -1,6 +1,6 @@
-# AGB-02 – Xuồng số 19 đuổi xuồng trước, tiện thể đi tìm một bông sen
+# AGB-02 – Xuồng số 19 đuổi theo xuồng trước
 
-**Ý chính:** Ngồi xuồng số 19 bám theo xuồng trước giữa đầm sen, vừa đuổi vừa ngó tìm bông sen.
+**Ý chính:** Ngồi xuồng số 19 bám theo xuồng trước: có lúc đuổi kịp thật, rồi lại thấy nó ở tít đằng trước.
 **Cảm xúc để lại:** háo hức, cười
 **Định dạng:** Video dọc
 **Câu mở (nháp):** Có đuổi kịp không?
@@ -8,38 +8,37 @@
 
 ## Cách dựng
 
-- **Dài:** khoảng 26 giây
+- **Dài:** khoảng 22 giây
 - **Khung:** A, một chuyến đi liền mạch
 - **Mở:** đang đi luôn, đích ngay trước mặt: mũi số 19 và xuồng đỏ phía trước
-- **Kết:** bám theo xuồng phía trước giữa đầm sen mở rộng, tiếng nước ở lại sau nhạc
+- **Kết:** xuồng trước lại chạy ở xa giữa đầm sen, hình tắt dần, tiếng nước ở lại sau nhạc
 - **Tiếng:** tiếng nước rẽ mũi xuồng làm nền; nhạc có nhịp, tươi, kiểu đi chơi, không ngân dài
 
 ## Tư liệu, theo thứ tự
 
-1. `v0596` giây 0–7.3: mở: từ lá sen hướng lên mũi xuồng 19 và xuồng đỏ phía trước
-2. `v0616` giây 0–5.5, 5.5–12.6: khúc 0–5.5 rẽ kênh giữa lá sen, bắt đầu đuổi; khúc 5.5–12.6 để cuối phim: đầm sen mở rộng, xuồng trước ngay phía trước
-3. `v0591` giây 0–9.2: sang khúc nước rộng, hàng tràm trôi lại
-4. `p0594` một bông sen đứng giữa lá
+1. `v0596` giây 1.5–7.3: mở: máy hướng lên mũi xuồng số 19, xuồng áo phao đỏ ở phía trước
+2. `v0591` giây 0–9.2: đuổi qua khúc nước rộng, hàng tràm trôi lại
+3. `p0611` đuổi kịp: xuồng trước nằm ngay cạnh mũi số 19, người bên kia giơ máy chụp lại; để ngắn
+4. `v0616` giây 0–5.5, 5.5–12.6: lại tụt: rẽ kênh giữa lá sen, xuồng đỏ nhỏ xíu phía xa; khúc sau là cảnh kết, xuồng trước vẫn đi trước
 
 ## Ảnh dự bị
 
 - `p0592`
+- `p0594`
 - `p0600`
 - `p0615`
-- `p0614`
 
 ## Cần bạn xác nhận
 
-- Xuồng phía trước có phải xuồng của hội mình không
-- Ảnh dự phòng p0600 có phải chiếc xuồng đang bị đuổi không
+- Xuồng đỏ nhỏ phía xa trong v0596, v0616 có phải cùng chiếc xuồng được chụp gần ở p0611 không. Không chắc thì chữ chỉ nói "xuồng trước"
 - Chỗ này là rừng tràm Trà Sư đúng không
+- Chuyến trước đã có video thuyền ở rừng tràm; bài này khác ở chuyện đuổi nhau, đừng dùng lại câu đố "đây là đâu"
 
 ## Lưu ý
 
-- v0616 và v0591 quay ngang: mũi xuồng ở v0591 lệch phải, khung cắt phải theo mũi
-- Không viết chữ đếm '0 bông': v0591 có vật màu hồng nổi trên nước, xem lại clip gốc
-- p0600 (dự phòng): người giơ điện thoại che gần hết mặt, soát phần còn lộ và người lạ
-- v0596 đoạn đầu là cận lá sen: cảnh mở nên vào thẳng chỗ máy đã hướng lên mũi xuồng
+- p0611 thấy mặt hai người bạn, là ảnh lộ mặt duy nhất của bài: cảnh này là câu trả lời cho câu mở. Muốn không mặt thì dùng p0592, nhưng mất đoạn đuổi kịp
+- v0616 và v0591 quay ngang: mũi xuồng ở v0591 lúc đầu lệch phải, khung cắt phải theo mũi
+- v0596 đoạn đầu là cận lá sen, hơi nhoè: cảnh mở vào thẳng chỗ máy đã hướng lên mũi xuồng
 
 ## Công cụ ngoài
 

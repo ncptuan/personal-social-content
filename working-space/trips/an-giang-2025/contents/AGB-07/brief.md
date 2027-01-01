@@ -14,6 +14,8 @@
 - **Kết:** ngoái nhìn núi đứng giữa đồng, lúa trôi qua
 - **Tiếng:** gió và máy xe làm nền; nhạc có nhịp, mở rộng, bung khi xuống tới đường
 
+**Bỏ:** đã gộp vào AGB-03 (v0644, v0648) và AGB-05 (v0021); đứng riêng thì là bài ngồi xe máy thứ ba, mở bằng ảnh tĩnh và đi lùi thời gian
+
 ## Tư liệu, theo thứ tự
 
 1. `p0188` mở: người quay lưng ngắm đồng bằng
