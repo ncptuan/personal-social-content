@@ -1,0 +1,30 @@
+{
+ "ten": "Dự báo hôm nay: nắng. Đính chính.",
+ "ngay": "2027-01-01",
+ "chu_de": "Bản tin thời tiết Núi Cấm: 12:22 báo nắng, khỏi mang áo mưa; 16:38 cùng khung hình đó mưa kéo tới, phải đính chính",
+ "kieu_mo": "giọng bản tin: giờ và một chữ 'nắng' trên trời xanh",
+ "kieu_ket": "quay về đúng khung hình đầu, khác thời tiết",
+ "mau": "phim",
+ "nhac": {"file": "606.mp3", "ten": "Drawing the Sky", "phach": 0.6, "tu": 36.42, "to": -3, "tat": 2.5, "hien": 0.02},
+ "ket": {"hinh": 1.2, "tieng": 1.8},
+ "canh": [
+  {"clip": "v0016", "tu": 0, "phach": 3.5, "nhanh": 0.7, "khung": [0.565, 0, 0.94], "tieng": false, "dong_ho": {"tu": "12:22", "toi": "12:22", "y": 0.07}, "chu": [{"t": 0.05, "y": 0.28, "co": 104, "chu": "Dự báo hôm nay:|*nắng.*"}]},
+  {"clip": "v0014", "tu": 79.3, "phach": 2.5, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": false},
+  {"clip": "v0019", "tu": 0.2, "phach": 3, "khung": [0.68, 0, 1], "giat": 0.05, "tieng": false, "chu": [{"t": 0.05, "y": 0.2, "co": 120, "chu": "Khỏi mang|*áo mưa.*"}]},
+  {"anh": "p0017", "anh_cuoi": "p0071", "phach": 7, "khung": [0.565, 0, 0.9], "tien": 0.03, "tieng": {"clip": "v0072", "tu": 0, "to": 8}, "dong_ho": {"tu": "12:22", "toi": "16:38", "y": 0.07}},
+  {"clip": "v0072", "tu": 0, "dai": 4.0, "nhanh": 0.7, "mo": 0.5, "khung": [0.552, 0.045, 0.89], "tieng": {"clip": "v0019", "tu": 0, "to": 10}, "chu": [{"t": 0.3, "het": 2.9, "y": 0.2, "co": 120, "chu": "Đính chính:|*nên mang.*"}], "tua": [{"t": 0.9, "hien": 0.7, "y": 0.67, "co": 120, "chu": "NÚI CẤM", "nho": "An Giang", "nen": 0.35}]}
+ ],
+ "bia": [
+  {"anh": "p0017", "khung": [0.565, 0, 0.94], "y": 0.315, "co": 136, "chu": "Dự báo:|*nắng*"},
+  {"anh": "p0071", "khung": [0.54, 0, 1], "y": 0.25, "co": 140, "chu": "Ai nói|*nắng?*"},
+  {"anh": "p0018", "khung": [0.68, 0, 0.95], "y": 0.25, "co": 132, "chu": "Khỏi mang|*áo mưa?*"}
+ ],
+ "chu_thich": [
+  "Bản tin thời tiết do người không có chuyên môn thực hiện. Sai số: một cơn mưa.",
+  "Hai tấm chụp cách nhau 4 tiếng 16 phút, gần như cùng một chỗ trên Núi Cấm. Con kênh với khoảnh đất trắng vẫn nằm đó, chỉ có trời là đổi ý.",
+  "Đi núi bạn có mang áo mưa không, hay cũng nhìn trời rồi tin như mình?"
+ ],
+ "hashtag": ["#nuicam", "#angiang", "#mientay", "#thoitiet"],
+ "dang": {"gio": "tối thứ Năm, 19–21 giờ", "ly_do": "Gần cuối tuần, lúc nhiều người coi thời tiết để tính đi chơi; kênh chưa có số liệu nên đây chỉ là giờ để thử."},
+ "cong_cu": []
+}
