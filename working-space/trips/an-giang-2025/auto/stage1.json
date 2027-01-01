@@ -25,6 +25,10 @@
   "map": {
    "turns": 16,
    "secs": 62
+  },
+  "ideas-dep": {
+   "turns": 51,
+   "secs": 130
   }
  },
  "failed": {}
