@@ -13,13 +13,13 @@
   {"clip": "v0660", "tu": 5.0, "phach": 4, "nhanh": 0.85, "xoay": -90, "vien": {"tam": 0.44, "ti_le": 1.33, "nen": "mo"}, "tieng_to": -3, "chu": [{"t": 0.05, "y": 0.2, "co": 112, "chu": "Việc 1:|*trông núi.*"}]},
   {"anh": "p0659", "phach": 3, "khung": [0.5, 0, 1], "tien": 0.07, "giat": 0.05, "tieng": {"clip": "v0660", "tu": 1.5, "to": -3}},
   {"clip": "v0639", "tu": 1.55, "phach": 2, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": {"clip": "v0639", "tu": 5.0, "to": 3}},
-  {"clip": "v0421", "tu": 18.4, "phach": 3, "khung": [0.5, 0, 1], "giat": 0.05, "chu": [{"t": 0.05, "y": 0.24, "co": 112, "chu": "Việc 2:|*canh xe bạn.*"}]},
-  {"clip": "v0639", "tu": 16.6, "phach": 2, "khung": [0.5, 0, 1], "giat": 0.06, "tieng_to": 3},
-  {"clip": "v0648", "tu": 3.6, "phach": 12, "nhanh": 0.89, "mo": 0.5, "vien": {"tam": 0.58, "ti_le": 1.33, "nen": "mo"}, "nhac_to": -2, "tieng_to": -3, "chu": [{"t": 0.5, "het": 3.1, "y": 0.2, "co": 112, "chu": "Việc 3: giữ *bóng*|cho *ngay.*"}], "tua": [{"t": 3.3, "y": 0.21, "co": 120, "chu": "AN GIANG", "nho": "Ca chiều, ghế sau"}]}
+  {"clip": "v0421", "tu": 18.4, "phach": 3.5, "khung": [0.5, 0, 1], "giat": 0.05, "chu": [{"t": 0.05, "y": 0.24, "co": 112, "chu": "Việc 2:|*canh xe bạn.*"}]},
+  {"clip": "v0639", "tu": 16.95, "phach": 1.5, "khung": [0.5, 0, 1], "giat": 0.06, "tieng_to": 3},
+  {"clip": "v0648", "tu": 3.6, "phach": 12, "nhanh": 0.89, "giat": 0.05, "vien": {"tam": 0.58, "ti_le": 1.33, "nen": "mo"}, "nhac_to": -2, "tieng_to": -3, "chu": [{"t": 0.05, "het": 3.1, "y": 0.2, "co": 112, "chu": "Việc 3: giữ *bóng*|cho *ngay.*"}], "tua": [{"t": 3.3, "y": 0.21, "co": 120, "chu": "AN GIANG", "nho": "Ca chiều, ghế sau"}]}
  ],
  "bia": [
   {"anh": "p0649", "khung": [0.6, 0, 1], "y": 0.27, "co": 128, "chu": "Nghề:|*ngồi sau*"},
-  {"clip": "v0639", "tu": 16.9, "khung": [0.5, 0, 1], "y": 0.25, "co": 116, "chu": "Ghế sau *có việc*"},
+  {"clip": "v0644", "tu": 12.6, "xoay": -90, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}, "y": 0.25, "co": 116, "chu": "Ghế sau *có việc*"},
   {"anh": "p0659", "khung": [0.5, 0, 1], "y": 0.25, "co": 128, "chu": "Việc 1:|*trông núi*"}
  ],
  "chu_thich": [
