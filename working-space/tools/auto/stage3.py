@@ -166,7 +166,7 @@ class Film(Runner):
     def covers(self, items: list[dict]) -> list[str]:
         """Ba ảnh bìa đặt cạnh nhau. Link theo mã commit, để sửa ảnh thì PR không hiện ảnh cũ trong bộ nhớ đệm."""
         base = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/raw/{self.repo.git('rev-parse', 'HEAD')}/{self.folder.relative_to(self.root).as_posix()}"
-        said = [c["chu"].replace("|", " ").replace("*", "") for c in items]
+        said = [(c.get("chu") or "không chữ").replace("|", " ").replace("*", "") for c in items]
         return ["| " + " | ".join(f"{n}. {x}" for n, x in enumerate(said, 1)) + " |", "|" + "---|" * len(said),
                 "| " + " | ".join(f'<img src="{base}/bia-{n}.jpg" width="220">' for n in range(1, len(said) + 1)) + " |"]
 

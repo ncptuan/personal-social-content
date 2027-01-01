@@ -1,6 +1,6 @@
 # Luật kênh
 
-> Bản 0.5, ngày 31/12/2026. Mới nhất: video phải tươi sáng, có động lực và nhiệt huyết tuổi trẻ (mục 1.6); bài ảnh được hạn chế chứ không cấm (mục 1.5). Kênh tập trung làm video (mục 1.5). Hướng nội dung ở mục 1.4, giới hạn lộ mặt ở mục 3.1. Màu và giọng ở phần 5. Mới: không lặp lại chính mình (4.3) và kết êm (5.5).
+> Bản 0.6, ngày 02/01/2027. Mới nhất: chữ trên video chỉ có khi cần, và phải tự nhiên như người nói (mục 5.6). Trước đó: video phải tươi sáng, có động lực và nhiệt huyết tuổi trẻ (mục 1.6); bài ảnh được hạn chế chứ không cấm (mục 1.5). Kênh tập trung làm video (mục 1.5). Hướng nội dung ở mục 1.4, giới hạn lộ mặt ở mục 3.1. Màu và giọng ở phần 5. Mới: không lặp lại chính mình (4.3) và kết êm (5.5).
 
 ## 1. Kênh là gì
 
@@ -48,3 +48,8 @@
 3. Hình: kiểu màu "Nắng gắt" (chủ kênh chọn 29/12/2026): sáng, ấm, rực như máy phim du lịch, da thật. Tránh tông hồng phấn, làm mờ mịn da, sticker dễ thương, khung hoa, chữ viết tay uốn lượn. Chữ trên hình dùng phông không chân, dày, gọn, màu trắng, từ nhấn màu vàng, bật ra từng từ, như V01c (chủ kênh chọn 31/12/2026). Riêng tên nơi chốn ở cảnh cuối thì hiện mờ dần.
 4. Vật màu hồng hay hoa sen vẫn dùng được, miễn là kể bằng giọng tỉnh.
 5. **Kết êm, không cụt** (chủ kênh chốt 31/12/2026). Cảnh cuối dài hơn hẳn cảnh thường, có thứ gì đó rời đi hoặc khép lại; hình, chữ và tiếng tắt dần cùng nhau. Riêng video đếm danh sách thì kết gọn. Công thức: `working-space/docs/04-chung-cat-7-kenh.md`, mục 2.
+6. **Chữ trên video chỉ có khi cần** (chủ kênh chốt 02/01/2027, sau khi chê chữ của AGB-03 cứng và không buồn cười). Mặc định là không chữ: hình và nhạc tự kể.
+   - Chỉ thêm khi có một trong ba lý do: **muốn hỏi** người xem, **muốn làm rõ** điều nhìn hình không hiểu, **muốn giới thiệu** một nơi, một món, một việc. Video chỉ chạy xe ngắm cảnh, không có gì để hỏi hay giải thích, thì chỉ ghép nhạc.
+   - Không thêm cho đủ: không cần câu mở, không cần tên nơi ở cuối, không có số câu tối thiểu. Ảnh bìa cũng được để không chữ.
+   - Đã viết thì phải tự nhiên và hài hước, như nói với bạn thân. Đọc to lên mà không ai nói vậy thì bỏ. Cố cho buồn cười mà không buồn cười thì cũng bỏ.
+   - Câu đã bị chê, đừng viết kiểu này: "Nghề hôm nay: ngồi sau.", "Việc 1: trông núi.", "Việc 2: canh xe bạn.", "Việc 3: giữ bóng cho ngay." Lỗi: đánh số như bản báo cáo, gán một ý tưởng lên cảnh, câu cụt không ai nói ngoài đời.
