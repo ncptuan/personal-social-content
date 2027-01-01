@@ -17,7 +17,7 @@
 ## Tư liệu, theo thứ tự
 
 1. `p0305` mở: biển xanh cạnh đàn cá cam, lia từ biển sang cá
-2. `v0307` giây 0–6.1: cá chen nhau kín mép bờ; cắt khung bỏ bàn tay vịn thành ở mép phải
+2. `v0307` giây 0–6.1: cá chen nhau kín mép bờ; đặt trong khung, `tam` lệch trái để bỏ bàn tay vịn thành ở mép phải **[đặt trong khung, `vien`]**
 3. `v0319` giây 0–5.2: kết: cả đàn và mặt hồ, máy gần đứng yên, mép biển xanh còn ló bên trái
 
 ## Ảnh dự bị
@@ -31,10 +31,12 @@
 
 ## Lưu ý
 
-- p0305 và v0307 khổ ngang: biển ở sát mép trái, cắt dọc phải lia hoặc xếp khung để còn đủ chữ trên biển
+- p0305 khổ ngang, biển ở sát mép trái: chọn `khung` để còn đủ chữ trên biển
+- v0307 đặt trong khung, lệch trái
 - v0319 có bờ xa và đường đi phía trên, soát người nhỏ
 - Clip cá chỉ khoảng 11 giây: giữ video ngắn, không kéo
+- Bản gốc không còn (chủ kênh xác nhận 01/01/2027): clip của bài chỉ 320×568, trừ clip ghi khác. Đây là tư liệu tốt nhất, đừng chờ bản khác
 
 ## Công cụ ngoài
 
-- **Làm nét, khử nhiễu (Topaz…)**, nên có, 1 cảnh, 6 giây: v0307 hơi nhoè và rung, lại quay ngang phải cắt dọc. Không có thì: để cảnh ngắn, dồn thời lượng cho v0319
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 1 cảnh, 6 giây: v0307 là clip ngang nhỏ, hơi nhoè và rung. Không có thì: đặt clip ngang trong khung, cắt cảnh ngắn; máy tự khử vỡ khối và thêm hạt mịn

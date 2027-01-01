@@ -9,7 +9,7 @@
 ## Cách dựng
 
 - **Dài:** khoảng 22 giây
-- **Khung:** A, một chuyến đi liền mạch
+- **Khung:** D, một chỗ, một thay đổi
 - **Mở:** đang đi luôn, đích ngay trước mặt: mũi số 19 và xuồng đỏ phía trước
 - **Kết:** xuồng trước lại chạy ở xa giữa đầm sen, hình tắt dần, tiếng nước ở lại sau nhạc
 - **Tiếng:** tiếng nước rẽ mũi xuồng làm nền; nhạc có nhịp, tươi, kiểu đi chơi, không ngân dài
@@ -17,9 +17,9 @@
 ## Tư liệu, theo thứ tự
 
 1. `v0596` giây 1.5–7.3: mở: máy hướng lên mũi xuồng số 19, xuồng áo phao đỏ ở phía trước
-2. `v0591` giây 0–9.2: đuổi qua khúc nước rộng, hàng tràm trôi lại
+2. `v0591` giây 0–9.2: đuổi qua khúc nước rộng, hàng tràm trôi lại **[đặt trong khung, `vien`]**
 3. `p0611` đuổi kịp: xuồng trước nằm ngay cạnh mũi số 19, người bên kia giơ máy chụp lại; để ngắn
-4. `v0616` giây 0–5.5, 5.5–12.6: lại tụt: rẽ kênh giữa lá sen, xuồng đỏ nhỏ xíu phía xa; khúc sau là cảnh kết, xuồng trước vẫn đi trước
+4. `v0616` giây 0–5.5, 5.5–12.6: lại tụt: rẽ kênh giữa lá sen, xuồng đỏ nhỏ xíu phía xa; khúc sau là cảnh kết, xuồng trước vẫn đi trước **[đặt trong khung, `vien`]**
 
 ## Ảnh dự bị
 
@@ -37,9 +37,10 @@
 ## Lưu ý
 
 - p0611 thấy mặt hai người bạn, là ảnh lộ mặt duy nhất của bài: cảnh này là câu trả lời cho câu mở. Muốn không mặt thì dùng p0592, nhưng mất đoạn đuổi kịp
-- v0616 và v0591 quay ngang: mũi xuồng ở v0591 lúc đầu lệch phải, khung cắt phải theo mũi
 - v0596 đoạn đầu là cận lá sen, hơi nhoè: cảnh mở vào thẳng chỗ máy đã hướng lên mũi xuồng
+- v0591, v0616 đặt trong khung; mũi xuồng ở v0591 lúc đầu lệch phải, chỉnh `tam` theo mũi
+- Bản gốc không còn (chủ kênh xác nhận 01/01/2027): clip của bài chỉ 320×568, trừ clip ghi khác. Đây là tư liệu tốt nhất, đừng chờ bản khác
 
 ## Công cụ ngoài
 
-- **Làm nét, khử nhiễu (Topaz…)**, nên có, 3 cảnh, 20 giây: v0616 và v0591 quay ngang, cắt dọc bị mềm. Không có thì: tăng nét nhẹ bằng máy dựng
+- **Làm nét, khử nhiễu (Topaz…)**, nên có, 3 cảnh, 20 giây: v0616 và v0591 là clip ngang nhỏ, trong khung vẫn hơi mềm. Không có thì: đặt clip ngang trong khung, cắt cảnh ngắn; máy tự khử vỡ khối và thêm hạt mịn

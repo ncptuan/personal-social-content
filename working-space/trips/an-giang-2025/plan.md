@@ -6,11 +6,11 @@
 
 | ID | # | Điểm | Câu chuyện | Loại | Khoảnh khắc | Tư liệu | Status | Link |
 |---|---|---|---|---|---|---|---|---|
-| AGB-02 | 1 | 22 | Xuồng số 19 đuổi theo xuồng trước | Video dọc | Đi xuồng giữa đầm sen dưới tán tràm | 4 | ⬜ chưa làm | [brief](contents/AGB-02/brief.md) |
-| AGB-01 | 2 | 21 | 7:34 trắng xoá trên núi, 9:26 đã giữa đồng nắng | Video dọc | Sáng hôm sau trên núi, Ăn sáng giữa sương, Phóng xe giữa đồng thốt nốt | 3 | ⬜ chưa làm | [brief](contents/AGB-01/brief.md) |
-| AGB-05 | 3 | 20 | Chạy thẳng về phía núi, leo lên thì gặp hồ | Video dọc | Chạy xe về phía núi, Leo bậc đá xuyên rừng, Bò lên dốc đứng bên con đập, Nhìn xuống hồ và cáp treo, Gặp tượng Phật cười bên hồ | 7 | ⏸ tạm hoãn | [brief](contents/AGB-05/brief.md) |
+| AGB-05 | 1 | 20 | Chạy thẳng về phía núi, leo lên thì gặp hồ | Video dọc | Chạy xe về phía núi, Bò lên dốc đứng bên con đập, Nhìn xuống hồ và cáp treo, Đàn cá kín mép hồ, Gặp tượng Phật cười bên hồ, Hai người đứng chụp hồ | 8 | ⬜ chưa làm | [brief](contents/AGB-05/brief.md) |
+| AGB-02 | 2 | 22 | Xuồng số 19 đuổi theo xuồng trước | Video dọc | Đi xuồng giữa đầm sen dưới tán tràm | 4 | ⬜ chưa làm | [brief](contents/AGB-02/brief.md) |
+| AGB-03 | 3 | 19 | Nghề ngồi ghế sau: bản mô tả công việc | Video dọc | Phóng xe giữa đồng thốt nốt, Lên xe rời đi, Đường về chiều: núi và đồng lúa | 5 | ⬜ chưa làm | [brief](contents/AGB-03/brief.md) |
 | AGB-04 | 4 | 20 | Biển ghi HỐ SÂU NGUY HIỂM, cá họp chợ ngay dưới | Video dọc | Đàn cá kín mép hồ | 3 | ⬜ chưa làm | [brief](contents/AGB-04/brief.md) |
-| AGB-03 | 5 | 19 | Nghề ngồi ghế sau: bản mô tả công việc | Video dọc | Phóng xe giữa đồng thốt nốt, Lên xe rời đi, Đường về chiều: núi và đồng lúa | 5 | ⬜ chưa làm | [brief](contents/AGB-03/brief.md) |
+| AGB-01 | 5 | 21 | 7:34 trắng xoá trên núi, 9:26 đã giữa đồng nắng | Video dọc | Sáng hôm sau trên núi, Ăn sáng giữa sương, Phóng xe giữa đồng thốt nốt | 3 | ⬜ chưa làm | [brief](contents/AGB-01/brief.md) |
 | AGB-06 | 6 | 22 | Nhân sự trên núi: hồ sơ từng con | Bộ ảnh một ý | Tới quán trên núi: gương, chó đen, đàn guitar, Cả hội nghỉ trưa với đàn mèo, Nhà gỗ giữa đá, đồng bằng dưới chân, Đàn cá kín mép hồ, Sáng hôm sau trên núi | 7 | ⬜ chưa làm | [brief](contents/AGB-06/brief.md) |
 | AGB-07 | 7 | 19 | Đứng trên núi thấy đồng bằng phẳng lì, hôm sau chạy ở dưới | Video dọc | Chạy xe về phía núi, Nhà gỗ giữa đá, đồng bằng dưới chân, Đường về chiều: núi và đồng lúa | 5 | ❌ bỏ | [brief](contents/AGB-07/brief.md) |
 
@@ -20,4 +20,4 @@
 
 | Công cụ | Video cần | Video nên có | Số cảnh | Số giây | Ở đâu |
 |---|---|---|---|---|---|
-| Làm nét, khử nhiễu (Topaz…) | 0/6 | 4/6 | 12 | 53 | AGB-02, AGB-01, AGB-04, AGB-03 |
+| Làm nét, khử nhiễu (Topaz…) | 0/6 | 4/6 | 14 | 59 | AGB-02, AGB-03, AGB-04, AGB-01 |

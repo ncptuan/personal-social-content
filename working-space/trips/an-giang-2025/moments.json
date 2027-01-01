@@ -28,5 +28,6 @@
   {"id": "K27", "ten": "Đi xuồng giữa đầm sen dưới tán tràm", "tu_anh": "p0588", "ke_gi": "đội nón lá hoa ngồi xuồng, lướt qua sen và bèo, xuồng trước ngoái lại chụp xuồng sau", "noi": "Rừng tràm Trà Sư"},
   {"id": "K28", "ten": "Nghỉ chân trước khi rời rừng tràm", "tu_anh": "p0618", "ke_gi": "ngồi xích đu và ghế gỗ xem lại ảnh, gặp khỉ đột rơm, leo cầu gỗ", "noi": "Cầu Kiều Trà"},
   {"id": "K29", "ten": "Lên xe rời đi", "tu_anh": "p0638", "ke_gi": "chạy xe trên đường quê dưới hàng cây, ngang đồng cỏ có núi xa", "noi": ""},
-  {"id": "K30", "ten": "Đường về chiều: núi và đồng lúa", "tu_anh": "p0642", "ke_gi": "chạy trên đường lớn, ngắm núi đứng giữa đồng, lúa chín dần, ruộng đã gặt và bông lau", "noi": ""}
+  {"id": "K30", "ten": "Đường về chiều: núi và đồng lúa", "tu_anh": "p0642", "ke_gi": "chạy trên đường lớn, ngắm núi đứng giữa đồng, lúa chín dần, ruộng đã gặt và bông lau", "noi": ""},
+  {"id": "K31", "ten": "Hai người đứng chụp hồ", "tu_anh": "v0661", "ke_gi": "clip chủ kênh gửi thêm, không có giờ chụp: giơ máy chụp mặt hồ lấp lánh có tháp chùa phía xa", "noi": ""}
 ]}
