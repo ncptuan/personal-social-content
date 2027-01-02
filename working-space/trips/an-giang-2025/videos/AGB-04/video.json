@@ -1,0 +1,28 @@
+{
+ "ten": "Biển ghi HỐ SÂU NGUY HIỂM, cá họp chợ ngay dưới",
+ "ngay": "2027-01-02",
+ "chu_de": "Tấm biển cảnh báo hố sâu nguy hiểm, còn cả đàn cá thì chen nhau ngay cạnh biển",
+ "kieu_mo": "cảnh mạnh nhất lên đầu: tấm biển và đàn cá trong một khung",
+ "kieu_ket": "máy đứng yên, cá vẫn quẫy bên mặt hồ rộng, hình tắt dần để xem lặp",
+ "mau": "phim",
+ "nhac": {"file": "47.mp3", "ten": "Punked Up Fun", "phach": 0.4616, "tu": 7.7256, "to": -3, "tat": 3, "hien": 0.02},
+ "ket": {"hinh": 1.2, "tieng": 1.6},
+ "canh": [
+  {"anh": "p0305", "phach": 5.5, "khung": [0.211, 0, 1], "tien": 0.14, "giat": 0.04, "tieng": {"clip": "v0307", "tu": 0.5}},
+  {"clip": "v0307", "tu": 0.5, "phach": 6.5, "vien": {"tam": 0.4, "ti_le": 1.33, "nen": "mo"}, "tieng": false, "chu": [{"t": 0.15, "y": 0.2, "co": 92, "chu": "Biển ghi vậy chứ|cá có *biết chữ* đâu."}]},
+  {"clip": "v0307", "tu": 3.7, "phach": 3, "vien": {"tam": 0.42, "ti_le": 1.0, "nen": "mo"}, "giat": 0.06, "tieng": {"clip": "v0319", "tu": 0.3, "to": 3}},
+  {"clip": "v0319", "tu": 0.1, "phach": 12, "nhanh": 0.9, "mo": 0.5, "khung": [0.5, 0, 1], "tieng": false}
+ ],
+ "bia": [
+  {"anh": "p0305", "khung": [0.211, 0, 1]},
+  {"anh": "p0300", "khung": [0.45, 0, 1]},
+  {"anh": "p0318", "khung": [0.5, 0, 1], "y": 0.27, "co": 116, "chu": "Chỗ này|*cá họp chợ*"}
+ ],
+ "chu_thich": [
+  "Người ta cắm biển đàng hoàng, chữ in hoa, có cả dấu chấm than. Cá vẫn kéo nhau ra đúng chỗ đó.",
+  "Gần ba rưỡi chiều đứng bên hồ, nhìn xuống thấy cá cam cá đen chen nhau kín mép bờ, ngay cạnh cái biển báo hố sâu.",
+  "Đố bạn đếm được trong này có bao nhiêu con cá?"
+ ],
+ "hashtag": ["#angiang", "#dulichangiang", "#mientay", "#hoca"],
+ "dang": {"gio": "tối thứ Sáu, 19–21 giờ", "ly_do": "Video ngắn, xem cho vui lúc nghỉ cuối tuần; đây là gợi ý để thử, kênh chưa có số liệu."}
+}
