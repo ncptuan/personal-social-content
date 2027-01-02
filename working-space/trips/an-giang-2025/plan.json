@@ -425,6 +425,60 @@
    "id": "AGB-04"
   },
   {
+   "ten": "Thành phố Bồ Câu: nhà trắng, dân cư có cánh",
+   "loai": "bo-anh",
+   "khoanh_khac": [
+    "K23",
+    "K25",
+    "K26"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 3,
+    "rieng": 4,
+    "du_anh": 4,
+    "khac": 5
+   },
+   "y_chinh": "Ở Trà Sư, bồ câu có hẳn một thành phố: nhà trắng trên cọc, cổng hoa, cầu tre, và cư dân bay khắp sân.",
+   "cam_xuc": "thích mắt, muốn lưu lại để đi",
+   "cau_mo": "Ở Trà Sư, bồ câu có hẳn một thành phố.",
+   "anh": [
+    {
+     "id": "p0555",
+     "vai_tro": "mở: cụm nhà trắng mái nhọn trên cọc giữa nước, một con đang đậu xuống"
+    },
+    {
+     "id": "p0463",
+     "vai_tro": "cổng vào: bậc gỗ, hoa giấy hai bên, đèn lồng đỏ, khách quay lưng đi lên"
+    },
+    {
+     "id": "p0536",
+     "vai_tro": "cầu tre dốc lên giữa bốn tháp chuồng chim, không một bóng người"
+    },
+    {
+     "id": "p0444",
+     "vai_tro": "tháp cao treo đèn lồng đỏ trên nền trời xanh trơn"
+    },
+    {
+     "id": "p0567",
+     "vai_tro": "kết: người quay lưng cho chim ăn, cả đàn vỗ cánh quanh chân"
+    }
+   ],
+   "nhac_goi_y": "nhạc vui, trong, có vỗ tay hoặc guitar nhịp nhanh, mỗi phách một ảnh; không dựa vào trend cụ thể nào",
+   "ly_do_anh": "Chỗ này không có clip nào, mà ảnh thì sáng, nhiều màu và tấm nào cũng khác bố cục.",
+   "du_phong": [
+    "p0561",
+    "p0562"
+   ],
+   "can_xac_nhan": [],
+   "canh_bao": [
+    "p0555 có biển hiệu một tiệm ở phía sau, chọn khung cắt để né",
+    "p0567: khẩu pháo tre ở mép phải kéo mắt khỏi đàn chim, cắt bớt",
+    "p0561 và p0562 là bản nhỏ (cạnh dài 836px), chỉ dùng trong khung"
+   ],
+   "id": "AGB-08"
+  },
+  {
    "ten": "7:34 trắng xoá trên núi, 9:26 đã giữa đồng nắng",
    "loai": "video",
    "khoanh_khac": [
@@ -598,6 +652,74 @@
     "p0101 có chân người ở mép trái, cắt được"
    ],
    "id": "AGB-06"
+  },
+  {
+   "ten": "Cả hội luôn đi trước, ảnh toàn thấy lưng",
+   "loai": "bo-anh",
+   "khoanh_khac": [
+    "K09",
+    "K10",
+    "K12",
+    "K17",
+    "K24",
+    "K25"
+   ],
+   "diem": {
+    "dung_luot": 4,
+    "cam_xuc": 4,
+    "rieng": 4,
+    "du_anh": 5,
+    "khac": 4
+   },
+   "y_chinh": "Người cầm máy luôn đi sau, nên cả chuyến là những cái lưng, mỗi cái lưng đứng trước một cảnh khác hẳn.",
+   "cam_xuc": "bật cười, muốn gửi cho hội bạn",
+   "cau_mo": "Đi chung cả chuyến, về xem lại ảnh toàn thấy lưng.",
+   "anh": [
+    {
+     "id": "p0188",
+     "vai_tro": "mở: một mình trước đồng bằng mênh mông, trời rộng"
+    },
+    {
+     "id": "p0162",
+     "vai_tro": "đi vào lối giữa hai luống lá đỏ rực"
+    },
+    {
+     "id": "p0495",
+     "vai_tro": "giương cung giữa vách rơm vàng nắng"
+    },
+    {
+     "id": "p0236",
+     "vai_tro": "đứng ngắm tượng Phật trắng bên kia hồ, trời xanh"
+    },
+    {
+     "id": "p0517",
+     "vai_tro": "bước thăng bằng trên cầu thân tre"
+    },
+    {
+     "id": "p0367",
+     "vai_tro": "một mình dưới vòm tre xanh"
+    },
+    {
+     "id": "p0366",
+     "vai_tro": "kết: cả năm người bước đều, đi xa dần"
+    }
+   ],
+   "nhac_goi_y": "nhạc đi đường có nhịp bước chân, hát theo được, hai phách một ảnh; không dựa vào trend cụ thể nào",
+   "ly_do_anh": "Trò vui nằm ở chỗ lặp lại: bảy cái lưng, bảy màu. Ảnh đứng yên thì người xem mới kịp thấy.",
+   "du_phong": [
+    "p0304",
+    "p0232",
+    "p0126"
+   ],
+   "can_xac_nhan": [
+    "Chủ kênh có đúng là người chụp các tấm này không; nếu không thì đổi câu ở ảnh đầu"
+   ],
+   "canh_bao": [
+    "p0236 thấy nghiêng một bên má",
+    "p0366 năm người trải gần hết khung, để nguyên tấm trong khung",
+    "p0495 bia và người cách xa nhau, cắt dọc phải giữ cả hai"
+   ],
+   "id": "AGB-09"
   },
   {
    "ten": "Đứng trên núi thấy đồng bằng phẳng lì, hôm sau chạy ở dưới",
