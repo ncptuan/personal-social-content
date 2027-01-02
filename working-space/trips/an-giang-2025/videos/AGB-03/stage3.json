@@ -9,6 +9,10 @@
   "check-1": {
    "turns": 44,
    "secs": 181
+  },
+  "fix-1": {
+   "turns": 17,
+   "secs": 52
   }
  },
  "failed": {}

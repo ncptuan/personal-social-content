@@ -1,31 +1,31 @@
 {
  "ten": "Nghề ngồi ghế sau",
  "ngay": "2027-01-01",
- "chu_de": "Ngồi sau xe máy cũng là một nghề, có đầu việc đàng hoàng: trông núi, canh xe bạn, giữ cái bóng của mình cho ngay",
- "kieu_mo": "vào thẳng con đường dài giữa đồng lúa, cây dừa lướt qua sát bên, giao việc như tin tuyển dụng",
+ "chu_de": "Ngồi sau xe máy chạy giữa đồng lúa An Giang: đường thẳng, núi xa, hầm cây, và cái bóng chạy theo trên mặt đường",
+ "kieu_mo": "vào thẳng con đường dài giữa đồng lúa, cây dừa lướt qua sát bên, không chữ, nhạc to ngay từ phách đầu",
  "kieu_ket": "bóng hai người ngồi xe chạy theo trên mặt đường, núi đứng yên giữa lúa, kết gọn",
  "mau": "phim",
  "nhac": {"file": "770.mp3", "ten": "Autofahren", "phach": 0.5128, "tu": 32.366, "to": -3, "tat": 3, "hien": 0.02},
  "ket": {"hinh": 1.2, "tieng": 1.6},
  "canh": [
-  {"clip": "v0644", "tu": 6.3, "phach": 4, "nhanh": 0.82, "xoay": -90, "vien": {"tam": 0.42, "ti_le": 1.33, "nen": "mo"}, "tieng_to": -3, "chu": [{"t": 0.05, "y": 0.2, "co": 112, "chu": "Nghề hôm nay:|*ngồi sau.*"}]},
-  {"clip": "v0644", "tu": 12.1, "phach": 6, "xoay": -90, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}, "giat": 0.05, "tieng_to": -3},
-  {"clip": "v0660", "tu": 5.0, "phach": 4, "nhanh": 0.85, "xoay": -90, "vien": {"tam": 0.44, "ti_le": 1.33, "nen": "mo"}, "tieng_to": -3, "chu": [{"t": 0.05, "y": 0.2, "co": 112, "chu": "Việc 1:|*trông núi.*"}]},
-  {"anh": "p0659", "phach": 3, "khung": [0.5, 0, 1], "tien": 0.07, "giat": 0.05, "tieng": {"clip": "v0660", "tu": 1.5, "to": -3}},
-  {"clip": "v0639", "tu": 1.55, "phach": 2, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": {"clip": "v0639", "tu": 5.0, "to": 3}},
-  {"clip": "v0421", "tu": 18.4, "phach": 3.5, "khung": [0.5, 0, 1], "giat": 0.05, "chu": [{"t": 0.05, "y": 0.24, "co": 112, "chu": "Việc 2:|*canh xe bạn.*"}]},
-  {"clip": "v0639", "tu": 16.95, "phach": 1.5, "khung": [0.5, 0, 1], "giat": 0.06, "tieng_to": 3},
-  {"clip": "v0648", "tu": 3.6, "phach": 12, "nhanh": 0.89, "giat": 0.05, "vien": {"tam": 0.58, "ti_le": 1.33, "nen": "mo"}, "nhac_to": -2, "tieng_to": -3, "chu": [{"t": 0.05, "het": 3.1, "y": 0.2, "co": 112, "chu": "Việc 3: giữ *bóng*|cho *ngay.*"}], "tua": [{"t": 3.3, "y": 0.21, "co": 120, "chu": "AN GIANG", "nho": "Ca chiều, ghế sau"}]}
+  {"clip": "v0644", "tu": 6.3, "phach": 4, "nhanh": 0.82, "xoay": -90, "vien": {"tam": 0.42, "ti_le": 1.33, "nen": "mo"}, "tieng": false},
+  {"clip": "v0644", "tu": 12.1, "phach": 6, "xoay": -90, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}, "giat": 0.05, "tieng": false},
+  {"clip": "v0660", "tu": 5.0, "phach": 4, "nhanh": 0.85, "xoay": -90, "vien": {"tam": 0.44, "ti_le": 1.33, "nen": "mo"}, "tieng": false},
+  {"anh": "p0659", "phach": 3, "khung": [0.5, 0, 1], "tien": 0.07, "giat": 0.05, "tieng": false},
+  {"clip": "v0639", "tu": 1.55, "phach": 2, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": false},
+  {"clip": "v0421", "tu": 18.4, "phach": 3.5, "khung": [0.5, 0, 1], "giat": 0.05, "tieng": false},
+  {"clip": "v0639", "tu": 16.95, "phach": 1.5, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": false},
+  {"clip": "v0648", "tu": 3.6, "phach": 12, "nhanh": 0.89, "giat": 0.05, "vien": {"tam": 0.58, "ti_le": 1.33, "nen": "mo"}, "tieng": false}
  ],
  "bia": [
-  {"anh": "p0649", "khung": [0.6, 0, 1], "y": 0.27, "co": 128, "chu": "Nghề:|*ngồi sau*"},
-  {"clip": "v0644", "tu": 12.6, "xoay": -90, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}, "y": 0.25, "co": 116, "chu": "Ghế sau *có việc*"},
-  {"anh": "p0659", "khung": [0.5, 0, 1], "y": 0.25, "co": 128, "chu": "Việc 1:|*trông núi*"}
+  {"anh": "p0649", "khung": [0.6, 0, 1]},
+  {"clip": "v0644", "tu": 12.6, "xoay": -90, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}},
+  {"anh": "p0659", "khung": [0.5, 0, 1]}
  ],
  "chu_thich": [
-  "Bản mô tả công việc: không cần kinh nghiệm, không được ngủ gật. Lương trả bằng gió.",
+  "Đường đẹp, trời xanh, lúa vàng. Mỗi tội cái nón bảo hiểm phía trước chiếm mất một phần ba khung hình.",
   "09:29 đường rợp bóng cây, 11:58 vẫn rợp bóng cây, 15:48 ra tới đồng lúa thì nắng xiên đủ để thấy bóng hai đứa chạy theo trên mặt đường.",
-  "Đi xe máy đường dài, bạn nhận ca cầm lái hay ca ngồi sau?"
+  "Đi xe máy đường dài, bạn thích cầm lái hay ngồi sau ngắm cảnh hơn?"
  ],
  "hashtag": ["#angiang", "#dulichangiang", "#mientay", "#dixemay"],
  "dang": {"gio": "sáng thứ Bảy, 8–10 giờ", "ly_do": "Lúc nhiều người đang tính xách xe chạy đâu đó; đây là gợi ý để thử, kênh chưa có số liệu."}
