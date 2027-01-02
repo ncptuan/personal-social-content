@@ -23,7 +23,7 @@ Thứ tự: **1. Phân tích → merge plan → 3. Làm video**.
 
 ## Plan toàn video
 
-`chi_video: true` trong `config.json` (từ 31/12/2026): workflow 1 ưu tiên lập plan video. Bài ảnh được vào plan nếu có `nhac_goi_y` và `ly_do_anh`, tối đa một phần năm số bài, không đứng đầu; làm bằng workflow 2, chạy tay.
+`chi_video: true` trong `config.json` (từ 31/12/2026): workflow 1 ưu tiên lập plan video. Bài ảnh được vào plan nếu có `nhac_goi_y` và `ly_do_anh`, tối đa 40% số bài, không đứng đầu; làm bằng workflow 2, chạy tay.
 
 - Nhập ảnh làm thêm `strips/<mã>.jpg` cho clip dài hơn 4 giây: khung dày, ghi giây. Bước look ghi `khuc` dùng được và khúc lộ mặt.
 - Mỗi video trong plan có độ dài, khung, kiểu mở, kiểu kết, tiếng và khúc clip. `checks.py` bắt làm lại khi thiếu tư liệu, quá nhiều ảnh tĩnh, khúc lộ mặt, hoặc lặp khung, mở, kết, khúc.

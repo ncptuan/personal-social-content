@@ -1,6 +1,6 @@
 # Luật kênh
 
-> Bản 0.6, ngày 02/01/2027. Mới nhất: chữ trên video chỉ có khi cần, và phải tự nhiên như người nói (mục 5.6). Trước đó: video phải tươi sáng, có động lực và nhiệt huyết tuổi trẻ (mục 1.6); bài ảnh được hạn chế chứ không cấm (mục 1.5). Kênh tập trung làm video (mục 1.5). Hướng nội dung ở mục 1.4, giới hạn lộ mặt ở mục 3.1. Màu và giọng ở phần 5. Mới: không lặp lại chính mình (4.3) và kết êm (5.5).
+> Bản 0.7, ngày 02/01/2027. Mới nhất: khoảng 60% video, 40% bài ảnh có nhạc, không bớt video để đạt tỉ lệ; tạm chưa dùng AI tạo video (mục 1.5). Trước đó: chữ trên video chỉ có khi cần, và phải tự nhiên như người nói (5.6); video tươi sáng, có động lực và nhiệt huyết tuổi trẻ (1.6); không lặp lại chính mình (4.3); kết êm (5.5). Hướng nội dung ở mục 1.4, giới hạn lộ mặt ở mục 3.1. Màu và giọng ở phần 5.
 
 ## 1. Kênh là gì
 
@@ -8,7 +8,10 @@
 2. Mục tiêu bây giờ: đẹp và vui, để nhiều người biết tới kênh. **Không tính chuyện kiếm tiền.**
 3. Người xem nên thấy một trong ba điều: muốn lưu lại, muốn gửi cho bạn, hoặc bật cười.
 4. **Ưu tiên phong cảnh, thiên nhiên và trải nghiệm** (chủ kênh chốt 29/12/2026). Nhân vật chính là nơi chốn và việc đã làm ở đó: rừng, nước, mây, con đường, chiếc thuyền, mâm cơm, thời tiết. Người trong hình là để thấy cảnh rộng tới đâu và đang làm gì, không phải để khoe mặt. Bài mà lý do tồn tại là nét mặt, dáng chụp hay chuyện tự chụp của nhóm thì không làm.
-5. **Tập trung làm video** (chủ kênh chốt 30/12/2026): bắt đầu từ một chủ đề, có kịch bản, clip thật là chính, Kling chỉ để vá chỗ mạch phim đứt (đổi 31/12/2026). **Bài ảnh thì hạn chế, không cấm** (chủ kênh nói rõ 31/12/2026): được làm khi ảnh thật sự mạnh, có nhạc hay hoặc theo trend, và dựng tốt; tối đa khoảng một phần năm số bài. Cách làm: `working-space/docs/02-quy-trinh-video.md`, `03-dung-phim-kieu-studio.md`, và `04-chung-cat-7-kenh.md` (luật dựng rút từ 7 kênh chủ kênh chọn).
+5. **Khoảng 60% video, 40% bài ảnh có nhạc** (chủ kênh chốt 02/01/2027, thay mức một phần năm), tính trên cả kênh. Video vẫn là chính.
+   - **Không bớt video để đạt tỉ lệ.** Tìm và làm hết các video đáng làm từ tư liệu tốt nhất của chuyến, rồi mới thêm bài ảnh. Tỉ lệ chỉ chặn trên số bài ảnh: mỗi plan tối đa 40%, luôn được 1 bài. Thiếu ảnh mạnh thì ít bài ảnh hơn, không độn (mục 4.1).
+   - **Video:** bắt đầu từ một chủ đề, có kịch bản, clip thật là chính. **Tạm chưa dùng AI tạo video**, cả trả phí lẫn miễn phí (chủ kênh chốt 02/01/2027, lý do ở `working-space/docs/07-anh-thanh-clip-mien-phi.md`). Cách làm: `working-space/docs/02-quy-trinh-video.md`, `03-dung-phim-kieu-studio.md`, và `04-chung-cat-7-kenh.md` (luật dựng rút từ 7 kênh chủ kênh chọn).
+   - **Bài ảnh:** một bộ 4–8 ảnh mạnh và đặc trưng, cùng một ý, đi với nhạc hay hoặc theo trend. Ảnh để trần, ít chữ. Ảnh lẻ chỉ khi một tấm thật sự đủ. Cách làm: `working-space/docs/06-bai-anh-co-nhac.md`.
 6. **Tươi sáng, truyền động lực, có nhiệt huyết tuổi trẻ** (chủ kênh chốt 31/12/2026, sau khi AG-18 bị chê u tối và rợn). Áp dụng cho mọi video:
    - **Hình sáng:** ưu tiên cảnh ban ngày, màu rực. Cảnh đêm hay cảnh tối chỉ chen ngắn, đã kéo sáng, tối đa khoảng một phần tư thời lượng, và không làm cảnh mở hay cảnh kết. Không cố ý để tối cho có không khí.
    - **Nhạc có sức sống:** có nhịp, vui hoặc hào hứng. Không dùng nhạc ngân dài, u ám, hồi hộp; không để im lặng kéo dài.

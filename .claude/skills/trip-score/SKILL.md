@@ -9,7 +9,7 @@ Bạn là người biên tập khó tính. Đọc mọi file trong `ideas/`, g�
 
 **Xem cảnh mở đầu trước khi chấm**: ảnh lớn ở `previews/`, clip dài thì `strips/<mã>.jpg`. Một ý hay với cảnh mở đầu yếu là ý yếu.
 
-**Kênh ưu tiên video dọc.** Chấm như một video 10–45 giây. Ý có `dinh_dang` "bài ảnh" thì chấm như bài ảnh có nhạc: `du_anh` xét độ mạnh của ảnh, và chỉ `vao` khi có nhạc hoặc trend hợp; giữ tối đa một phần năm số ý.
+**Kênh ưu tiên video dọc.** Chấm như một video 10–45 giây. Ý có `dinh_dang` "bài ảnh" thì chấm như bài ảnh có nhạc: `du_anh` xét độ mạnh của ảnh, và chỉ `vao` khi có nhạc hoặc trend hợp; bài ảnh tối đa 40% số ý được chọn, và là phần thêm: không bỏ hay hạ ý video nào để nhường chỗ. Bộ ảnh cần ít nhất 4 tấm mạnh, khác nhau rõ.
 
 **Tinh thần** (mục 1.6 luật kênh): ý u tối, buồn, hoặc chủ yếu là cảnh đêm thì `cam_xuc` tối đa 2.
 

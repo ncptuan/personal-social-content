@@ -4,12 +4,14 @@ Ngày: 28/12/2026. **Đọc file này trước**, rồi tới [plan thực hiệ
 
 > **Đổi hướng 30/12/2026: chỉ làm video, bắt đầu từ chủ đề chủ kênh đưa ra. Từ 31/12: clip thật là chính, Kling chỉ để vá, dồn sức vào [khâu dựng](../../working-space/docs/03-dung-phim-kieu-studio.md).** Đọc [quy trình video](../../working-space/docs/02-quy-trinh-video.md) và [bản chưng cất từ 7 kênh mẫu](../../working-space/docs/04-chung-cat-7-kenh.md) trước; chỗ nào ở dưới nói về bài ảnh thì tạm dừng.
 
+> **Cập nhật 02/01/2027: khoảng 60% video, 40% [bài ảnh có nhạc](../../working-space/docs/06-bai-anh-co-nhac.md). Không bớt video để đạt tỉ lệ. [Tạm chưa dùng AI tạo video](../../working-space/docs/07-anh-thanh-clip-mien-phi.md), cả trả phí lẫn miễn phí.**
+
 ## 1. Đã chốt
 
 - **Phi lợi nhuận ở giai đoạn này.** Không tính chuyện tiền; mục tiêu là nội dung đẹp, vui, và nhiều người biết đến kênh.
-- Tư liệu: ảnh và trải nghiệm cá nhân. Clip thật là nguồn chính, Kling chỉ vá chỗ đứt mạch (đổi 31/12/2026).
+- Tư liệu: ảnh và trải nghiệm cá nhân. Clip thật là nguồn chính của video. Tạm chưa dùng AI tạo video (chốt 02/01/2027).
 - **Ưu tiên phong cảnh, thiên nhiên, trải nghiệm; ít lộ mặt** (chốt lại 29/12/2026 sau khi xem AG-01). Bóng lưng thì thoải mái. Giới hạn cụ thể: mục 1.4 và 3.1 của `working-space/rules/channel-rules.md`.
-- Video tươi sáng, truyền động lực, có nhiệt huyết tuổi trẻ; bài ảnh hạn chế chứ không cấm (chốt 31/12/2026).
+- Video tươi sáng, truyền động lực, có nhiệt huyết tuổi trẻ; khoảng 60% video, tối đa 40% bài ảnh có nhạc, không bớt video để đạt tỉ lệ (chốt 02/01/2027).
 - Mỗi video kết êm, và không lặp lại nhạc hay nội dung của video trước (chốt 31/12/2026).
 - Tiếng Việt.
 - AI làm hết sức: phân tích, chọn, chỉnh, dàn trang, viết. **Bạn duyệt một lần ở cuối** rồi tự đăng.
@@ -77,3 +79,9 @@ Chưa biết: chỉnh ảnh bằng code đẹp tới đâu so với chỉnh tay.
 - Workflow 1 ưu tiên plan video, bài ảnh tối đa một phần năm (`chi_video` trong `config.json`), có dải khung dày để chọn khúc clip.
 - Workflow `3. Làm video` dựng video trên GitHub Actions. Workflow 2 chỉ cho bài ảnh, chạy tay.
 - Chưa có: gọi Kling tự động, giọng đọc.
+
+## Tiến độ 02/01/2027
+
+- Chủ kênh chốt tỉ lệ khoảng 60% video, 40% bài ảnh có nhạc, thay mức một phần năm. Đã đối chiếu nguồn ngoài và ảnh thật của hai chuyến. Máy kiểm trần 40% cho mỗi plan.
+- Tạm chưa dùng AI tạo video. DepthFlow (miễn phí) đã thử, chủ kênh xem hai clip và chưa ưng.
+- Plan `an-giang-2025`: 5 video giữ nguyên, thêm hai bài ảnh AGB-08 (bồ câu Trà Sư) và AGB-09 (cả hội nhìn từ sau lưng).

@@ -16,6 +16,7 @@ Trả lời, rồi sửa thẳng vào `post.json` (cách ghi các trường: ski
 - **Lộ mặt:** ảnh nào thấy rõ mặt mà bỏ đi bài vẫn đủ chuyện thì bỏ. Slide 1 không lộ mặt.
 - **Giọng:** câu nào sến, bánh bèo, tả lại ảnh, hoặc cố hài? Viết lại hoặc xoá.
 - **Thật:** câu nào nói điều ảnh và brief không cho biết? Xoá.
-- **Slide thừa:** bỏ đi mà bài không mất gì thì bỏ.
+- **Slide thừa:** bỏ đi mà bài không mất gì thì bỏ. Hai slide gần giống nhau thì giữ một.
+- **Chữ thừa:** từ slide 2, bỏ chữ mà ảnh vẫn đủ ý thì để trống `chu` và `nhan`.
 
 Không có gì đáng sửa thì để nguyên. Không viết file nào khác.

@@ -24,7 +24,7 @@ Chuyến thử đầu tiên có 87 ảnh và **73 clip** (khoảng 30 phút, cli
 
 | Thư viện | Nhận xét |
 |---|---|
-| DepthFlow | Biến ảnh tĩnh thành chuyển động 2.5D theo chiều sâu, miễn phí, có thể thay một phần Kling. Giấy phép AGPL, bản mới nhất mình thấy từ 2024. Thử cùng lúc với Kling |
+| DepthFlow | Biến ảnh tĩnh thành chuyển động 2.5D theo chiều sâu, miễn phí, có thể thay một phần Kling. Giấy phép AGPL, bản mới nhất mình thấy từ 2024. Đã thử 02/01/2027, chủ kênh chưa ưng: [kết quả](../../working-space/docs/07-anh-thanh-clip-mien-phi.md) |
 | Bảng màu Fujifilm trong open-fuji | CC BY-NC-SA: không dùng cho mục đích thương mại. Kênh bây giờ phi lợi nhuận, nhưng sau này có thể kiếm tiền, nên tránh ngay từ đầu |
 | FujifilmCameraProfiles (abpy) | Bảng màu tốt, chưa rõ giấy phép |
 | darktable | Dành cho RAW của X-E4, khi có |
