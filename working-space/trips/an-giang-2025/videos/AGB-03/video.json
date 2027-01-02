@@ -11,9 +11,9 @@
   {"clip": "v0644", "tu": 6.3, "phach": 4, "nhanh": 0.82, "xoay": -90, "vien": {"tam": 0.42, "ti_le": 1.33, "nen": "mo"}, "tieng": false},
   {"clip": "v0644", "tu": 12.1, "phach": 6, "xoay": -90, "vien": {"tam": 0.6, "ti_le": 1.33, "nen": "mo"}, "giat": 0.05, "tieng": false},
   {"clip": "v0660", "tu": 5.0, "phach": 4, "nhanh": 0.85, "xoay": -90, "vien": {"tam": 0.44, "ti_le": 1.33, "nen": "mo"}, "tieng": false},
-  {"anh": "p0659", "phach": 3, "khung": [0.5, 0, 1], "tien": 0.07, "giat": 0.05, "tieng": false},
+  {"anh": "p0659", "phach": 4, "khung": [0.5, 0, 1], "tien": 0.07, "giat": 0.05, "tieng": false},
   {"clip": "v0639", "tu": 1.55, "phach": 2, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": false},
-  {"clip": "v0421", "tu": 18.4, "phach": 3.5, "khung": [0.5, 0, 1], "giat": 0.05, "tieng": false},
+  {"clip": "v0421", "tu": 18.4, "phach": 2.5, "khung": [0.5, 0, 1], "giat": 0.05, "tieng": false},
   {"clip": "v0639", "tu": 16.95, "phach": 1.5, "khung": [0.5, 0, 1], "giat": 0.06, "tieng": false},
   {"clip": "v0648", "tu": 3.6, "phach": 12, "nhanh": 0.89, "giat": 0.05, "vien": {"tam": 0.58, "ti_le": 1.33, "nen": "mo"}, "tieng": false}
  ],
@@ -24,7 +24,7 @@
  ],
  "chu_thich": [
   "Đường đẹp, trời xanh, lúa vàng. Mỗi tội cái nón bảo hiểm phía trước chiếm mất một phần ba khung hình.",
-  "09:29 đường rợp bóng cây, 11:58 vẫn rợp bóng cây, 15:48 ra tới đồng lúa thì nắng xiên đủ để thấy bóng hai đứa chạy theo trên mặt đường.",
+  "Chín rưỡi sáng chạy dưới bóng cây, đúng trưa vẫn bóng cây. Gần bốn giờ chiều ra giữa đồng lúa, nắng xiên, thấy bóng hai đứa chạy theo trên mặt đường.",
   "Đi xe máy đường dài, bạn thích cầm lái hay ngồi sau ngắm cảnh hơn?"
  ],
  "hashtag": ["#angiang", "#dulichangiang", "#mientay", "#dixemay"],

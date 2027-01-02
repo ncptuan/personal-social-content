@@ -12,7 +12,12 @@
   },
   "fix-1": {
    "turns": 17,
-   "secs": 52
+   "secs": 52,
+   "y": "video AGB-03 này đang bị thêm chữ vô nghĩa. Mình muốn gỡ hết cho video này, chỉ cài nhạc hay thôi. Mình cũng có update lại skill liên quan đến phàn phụ đề và chữ"
+  },
+  "recheck-1": {
+   "turns": 30,
+   "secs": 49
   }
  },
  "failed": {}
