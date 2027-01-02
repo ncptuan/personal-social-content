@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|---|
 | AGB-05 | 1 | 20 | Chạy thẳng về phía núi, leo lên thì gặp hồ | Video dọc | Chạy xe về phía núi, Bò lên dốc đứng bên con đập, Nhìn xuống hồ và cáp treo, Đàn cá kín mép hồ, Gặp tượng Phật cười bên hồ, Hai người đứng chụp hồ | 8 | ✅ đã duyệt | [brief](contents/AGB-05/brief.md) |
 | AGB-02 | 2 | 22 | Xuồng số 19 đuổi theo xuồng trước | Video dọc | Đi xuồng giữa đầm sen dưới tán tràm | 4 | ✅ đã duyệt | [brief](contents/AGB-02/brief.md) |
-| AGB-03 | 3 | 19 | Nghề ngồi ghế sau: bản mô tả công việc | Video dọc | Phóng xe giữa đồng thốt nốt, Lên xe rời đi, Đường về chiều: núi và đồng lúa | 5 | ⬜ chưa làm | [brief](contents/AGB-03/brief.md) |
+| AGB-03 | 3 | 19 | Nghề ngồi ghế sau: bản mô tả công việc | Video dọc | Phóng xe giữa đồng thốt nốt, Lên xe rời đi, Đường về chiều: núi và đồng lúa | 5 | ✅ đã duyệt | [brief](contents/AGB-03/brief.md) |
 | AGB-04 | 4 | 20 | Biển ghi HỐ SÂU NGUY HIỂM, cá họp chợ ngay dưới | Video dọc | Đàn cá kín mép hồ | 3 | ⬜ chưa làm | [brief](contents/AGB-04/brief.md) |
 | AGB-08 | 5 | 20 | Thành phố Bồ Câu: nhà trắng, dân cư có cánh | Bộ ảnh một ý | Cầu tháp bồ câu và tượng rơm, Đi thăng bằng cầu tre, ngồi xích đu, Bồ câu đậu kín tay | 5 | ⬜ chưa làm | [brief](contents/AGB-08/brief.md) |
 | AGB-01 | 6 | 21 | 7:34 trắng xoá trên núi, 9:26 đã giữa đồng nắng | Video dọc | Sáng hôm sau trên núi, Ăn sáng giữa sương, Phóng xe giữa đồng thốt nốt | 3 | ⬜ chưa làm | [brief](contents/AGB-01/brief.md) |
