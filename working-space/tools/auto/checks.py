@@ -156,8 +156,8 @@ def videos(root: Path, trip: str, live: list[dict]) -> list[str]:
     info, bad, taken = {p["id"]: p for p in photos(root, trip)}, [], []
     cut = {r["id"]: r.get("khuc") or [] for part in parts(root, trip) for r in load(trip_dir(root, trip) / f"catalog/part-{part}.json")}
     moving = any("secs" in p or p.get("motion") for p in info.values())
-    if (still_posts := sum(r.get("loai") != "video" for r in live)) > (most := max(1, len(live) // 5)):
-        bad.append(f"{still_posts} bài ảnh trên {len(live)} bài, tối đa {most}: kênh ưu tiên video. Giữ bài ảnh mạnh nhất, còn lại chuyển thành video hoặc đặt `bo`")
+    if (still_posts := sum(r.get("loai") != "video" for r in live)) > (most := max(1, len(live) * 2 // 5)):
+        bad.append(f"{still_posts} bài ảnh trên {len(live)} bài, tối đa {most}: video là chính, bài ảnh không quá 40%. Giữ bài ảnh mạnh nhất, còn lại chuyển thành video hoặc đặt `bo`")
     for n, r in enumerate(live):
         w = r.get("id") or f"nội dung {n + 1}"
         if r.get("loai") != "video":

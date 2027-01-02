@@ -3,6 +3,8 @@
 Ngày: 30/12/2026. Xuất phát từ việc AG-01 và AG-03 đều chưa vừa ý. Tài liệu này bổ sung cho [08-thu-vien-ngoai.md](../../docs/planning/08-thu-vien-ngoai.md).
 
 > Cập nhật 30/12/2026: đã chuyển sang chỉ làm video, xem [02](02-quy-trinh-video.md). Phần bài ảnh ở dưới để tham khảo.
+>
+> Cập nhật 02/01/2027: làm lại bài ảnh, tối đa 40% số bài, kiểu bộ ảnh để trần đi với nhạc. Cách làm: [06](06-bai-anh-co-nhac.md).
 
 ## 1. Kết luận
 

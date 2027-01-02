@@ -4,6 +4,8 @@ Ngày: 31/12/2026. Chủ kênh xem V01 và chốt: **thích bản toàn clip th�
 
 ## 1. Kling chỉ để vá
 
+> Tạm dừng từ 02/01/2027: chưa dùng AI tạo video, cả trả phí lẫn miễn phí. Chỗ đứt mạch thì vá bằng clip thật, Live Photo hoặc ảnh tĩnh. Lý do và những thứ đã thử: [07](07-anh-thanh-clip-mien-phi.md).
+
 Dùng Kling khi đủ cả ba điều:
 
 1. Mạch phim đứt: thiếu một cảnh nối giữa hai cảnh thật.

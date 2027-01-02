@@ -154,7 +154,9 @@ def test_plan_toan_video(repo, tmp_path, monkeypatch):
     hinh = {"loai": "carousel", "anh": [{"id": i} for i in p], "nhac_goi_y": "vui", "ly_do_anh": "ảnh mạnh"}
     assert "`cau_mo`" in thu(bai(1), bai(2, **hinh, cau_mo=""))
     assert thu(bai(1), bai(2, **hinh), bai(3)) == "" and "phải là video" in thu(bai(1, **hinh)) and "`ly_do_anh`" in thu(bai(1), bai(2, **hinh | {"ly_do_anh": None}))
-    assert "2 bài ảnh trên 3 bài, tối đa 1" in thu(bai(1), bai(2, **hinh), bai(3, **hinh | {"loai": "mot-anh", "anh": [{"id": p[1]}]}))
+    mot = hinh | {"loai": "mot-anh", "anh": [{"id": p[1]}]}   # trần 40%: 1 trên 3, 2 trên 5
+    assert "2 bài ảnh trên 3 bài, tối đa 1" in thu(bai(1), bai(2, **hinh), bai(3, **mot))
+    assert thu(bai(1), bai(2, **hinh), bai(3), bai(0, **mot), bai(5)) == "" and "3 bài ảnh trên 5 bài, tối đa 2" in thu(bai(1), bai(2, **hinh), bai(3, **mot), bai(0, **mot), bai(5))
     assert "chỉ gồm ảnh" in thu(bai(1), bai(2, **hinh | {"anh": [{"id": i} for i in [*p[:2], v[2]]]}))
     assert "cần `khuc`" in thu(bai(1, anh=[{"id": v[1]}])) and "cần `khuc`" in thu(bai(1, anh=[{"id": v[1], "khuc": [[5, 40]]}]))
     assert "không đủ cho video 30" in thu(bai(1, dai=30))

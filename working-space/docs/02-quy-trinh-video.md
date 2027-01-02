@@ -4,6 +4,8 @@ Ngày: 30/12/2026. Chủ kênh chốt: **tập trung làm video, dùng Kling nga
 
 > **Cập nhật 31/12/2026:** clip thật là chính, Kling chỉ để vá chỗ đứt mạch. Luật dựng: [03](03-dung-phim-kieu-studio.md). Học từ 7 kênh mẫu, cách kết êm và cách không lặp lại: [04](04-chung-cat-7-kenh.md).
 
+> **Cập nhật 02/01/2027:** tạm chưa dùng AI tạo video, cả trả phí lẫn miễn phí: [07](07-anh-thanh-clip-mien-phi.md). Các mục về Kling ở dưới chỉ để tra. Khoảng 60% video, 40% bài ảnh có nhạc: [06](06-bai-anh-co-nhac.md).
+
 > **Chạy trên GitHub:** Actions > `3. Làm video`, gõ mã trong plan. Claude viết kịch bản, code dựng, Claude soát, rồi mở Pull Request; bạn duyệt một lần khi đã có video. Chi tiết: `working-space/tools/auto/readme.md`.
 
 ## 1. Các bước
@@ -74,6 +76,6 @@ Các trường thêm sau này (nhạc, chữ yên, kết êm, chống rung) ở 
 
 ## 6. Làm tiếp khi bạn ưng V01
 
-1. Nối Kling API.
+1. Nối Kling API: tạm dừng từ 02/01/2027, xem [07](07-anh-thanh-clip-mien-phi.md).
 2. Đã xong 31/12/2026: cả quy trình chạy trên GitHub Actions, workflow `3. Làm video`.
 3. Workflow 2 (bài ảnh) chạy tay, khi plan có bài ảnh. Hai PR bài ảnh cũ đã đóng.

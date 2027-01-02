@@ -5,7 +5,7 @@ description: Viết hoặc sửa plan tổng của chuyến đi, chủ yếu là
 
 # Plan tổng của chuyến đi
 
-**Kênh ưu tiên video dọc; bài ảnh hạn chế, không cấm** (mục 1.5 luật kênh, và mục "Bài ảnh" dưới đây). Từ các ý được chọn, viết `plan.json`. Code sẽ đặt mã, làm bảng `plan.md` và `brief.md` cho từng video; **đừng tự viết hai loại file đó**.
+**Video dọc là chính, bài ảnh có nhạc tối đa 40%** (mục 1.5 luật kênh, và mục "Bài ảnh" dưới đây). Từ các ý được chọn, viết `plan.json`. Code sẽ đặt mã, làm bảng `plan.md` và `brief.md` cho từng video; **đừng tự viết hai loại file đó**.
 
 Đọc trước: `working-space/rules/channel-rules.md`, và `working-space/docs/04-chung-cat-7-kenh.md` mục 2 (kết êm), 3 (không lặp lại), 9 (bốn khung).
 
@@ -62,7 +62,8 @@ Chủ kênh cộng các mục này lại để biết nên mua gói nào, nên *
 1. **Kiểm tư liệu trước.** Với mỗi ý, đọc `khuc` trong catalog và **mở `strips/<mã>.jpg`** để chọn khúc. Không chọn khúc từ lưới khung ở bảng ảnh: lưới quá thưa, từng làm một clip leo núi ba phút bị xếp gần cuối.
 2. **Gộp ý mỏng.** Bài dưới khoảng 6 giây chuyển động, dùng chung cảnh, hoặc cùng nơi cùng buổi thì gộp. Thà 6 video dày hơn 14 bài mỏng.
 3. **Chọn khung, mở, kết.** Cảnh kết chọn trước, vì khó tìm nhất: thuyền xa, người quay lưng, nắng chiều, vật khép lại. Trừ khung B, cảnh kết phải dài gấp 2,5–4 lần cảnh thường.
-4. **Xếp thứ tự làm** (cũng là thứ tự đăng).
+4. **Tìm bộ ảnh, sau khi đã chốt hết video đáng làm.** Lọc mọi ảnh từ 4 điểm mà chưa bài nào dùng, gom theo ý, mở từng tấm trong `previews/` rồi mới chọn bộ. Không bớt video để nhường chỗ.
+5. **Xếp thứ tự làm** (cũng là thứ tự đăng).
 
 ## Tư liệu chất lượng kém
 
@@ -74,7 +75,9 @@ Catalog có dòng `nho` thì đọc `working-space/docs/05-tu-lieu-chat-luong-ke
 
 ## Bài ảnh
 
-Được làm khi đủ cả ba: ảnh mạnh tới mức đứng một mình vẫn làm người ta dừng tay; có nhạc hoặc trend hợp để đi kèm; và kể bằng ảnh hay hơn kể bằng clip. Tối đa một phần năm số bài (luôn được 1), không đứng đầu plan. Không có ý nào đạt thì không cần có.
+Một bộ ảnh đẹp, đặc trưng, đăng kèm nhạc. Cách chọn và ghép bộ: `working-space/docs/06-bai-anh-co-nhac.md`, mục 5. Được làm khi đủ cả ba: ảnh mạnh tới mức đứng một mình vẫn làm người ta dừng tay; có nhạc hoặc trend hợp để đi kèm; và kể bằng ảnh hay hơn kể bằng clip. Tối đa 40% số bài (luôn được 1, máy có kiểm), không đứng đầu plan, xếp xen giữa các video. 40% là trần: không có ý nào đạt thì không cần có.
+
+Mỗi bộ một ý, 4–8 ảnh, không hai tấm nào gần giống nhau. `mot-anh` chỉ khi một tấm thật sự đủ.
 
 `loai` là `carousel`, `bo-anh` (3–20 ảnh) hoặc `mot-anh` (1 ảnh), chỉ gồm ảnh. Không cần các trường của video, nhưng bắt buộc:
 - `nhac_goi_y`: kiểu nhạc, hoặc trend nào và bài đi theo nó ra sao. Không chắc trend còn nóng thì nói rõ, và ghi vào `can_xac_nhan`; không bịa tên trend.
@@ -91,7 +94,7 @@ Catalog có dòng `nho` thì đọc `working-space/docs/05-tu-lieu-chat-luong-ke
 - **Không lặp lại** (máy có kiểm): hai bài liền nhau khác khung; ba bài liền nhau khác kiểu mở và kiểu kết; một khúc clip chỉ dùng ở một bài. Hai bài liền nhau cũng nên khác loại cảnh.
 - **Một ảnh** chỉ mở đầu cho một bài, dùng tối đa ở 2 bài. Tư liệu `loai_bo` không được dùng, kể cả ở `du_phong`.
 - **Ảnh yêu thích** không dùng thì ghi lý do ở `yeu_thich_bo`.
-- **Số bài tuỳ lượng clip**, thường 5–12. Không độn.
+- **Số video tuỳ lượng clip**, thường 5–12. Bài ảnh tính thêm, không lấy chỗ của video nào. Không độn.
 - Clip quay ngang: nét (từ 720p) thì cắt dọc được, nhỏ thì `vien`. Ghi vào `canh_bao` thứ gì ở mép cần né.
 - `canh_bao`: mặt người lạ hay trẻ em, biển số, số điện thoại, số nhà, giấy tờ; rượu bia. Nói loại, không chép số.
 - `can_xac_nhan`: địa danh, tên quán, chuyện mà hình không chứng minh được.
